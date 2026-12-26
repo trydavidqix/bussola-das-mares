@@ -18,15 +18,15 @@ With Godot 4.8 on your path, from the repository root:
 
 ```sh
 godot --headless --path . --import
-godot --headless --path . --script res://testes/correr.gd
+godot --headless --path . --script res://tests/test_core.gd
 ```
 
-Each `testes/correr_*.gd` file covers one part of the game: `correr_pesca.gd` is fishing, `correr_vila.gd` is the village, and so on. Run the one for the part you changed. GitHub runs all of them on your pull request.
+Each `tests/test_*.gd` file covers one part of the game: `test_fishing.gd` is fishing, `test_village.gd` is the village, and so on. Run the one for the part you changed. GitHub runs all of them on your pull request.
 
 ## Code
 
 - GDScript with explicit types.
-- Existing names are in Portuguese. New names can be in English, and we will match them during review.
+- Use English for new names and comments. Older variables and comments are in Portuguese; you do not need to translate them.
 - New features come with a test.
 - AI tools are fine, as long as you understand, test and can explain what you send.
 
