@@ -6,7 +6,7 @@
 
 **A 3D sailing adventure in third person. A boy and a golden lion tamarin leave their fishing village to follow an old compass.**
 
-[![Tests](https://github.com/trydavidqix/bussola-das-mares/actions/workflows/tests.yml/badge.svg)](https://github.com/trydavidqix/bussola-das-mares/actions/workflows/tests.yml)
+[![Tests](https://github.com/trydavidqix/tide-compass/actions/workflows/tests.yml/badge.svg)](https://github.com/trydavidqix/tide-compass/actions/workflows/tests.yml)
 ![Godot](https://img.shields.io/badge/Godot-4.8-478cbf)
 ![PC](https://img.shields.io/badge/PC-in%20development-1f8a83)
 
@@ -31,7 +31,7 @@
 You need [Godot 4.8](https://godotengine.org/download), the standard version without .NET.
 
 ```sh
-git clone --depth 1 https://github.com/trydavidqix/bussola-das-mares.git
+git clone --depth 1 https://github.com/trydavidqix/tide-compass.git
 ```
 
 1. Open Godot and choose **Import**.
@@ -52,7 +52,7 @@ git clone --depth 1 https://github.com/trydavidqix/bussola-das-mares.git
 
 ## Contribute
 
-There are small tasks in code, modelling, translation and accessibility, labelled [`good first issue`](https://github.com/trydavidqix/bussola-das-mares/labels/good%20first%20issue). The [guide](CONTRIBUTING.md) explains how to pick one, run the tests and send your work.
+There are small tasks in code, modelling, translation and accessibility, labelled [`good first issue`](https://github.com/trydavidqix/tide-compass/labels/good%20first%20issue). The [guide](CONTRIBUTING.md) explains how to pick one, run the tests and send your work.
 
 ## Project layout
 

@@ -4,7 +4,7 @@ Thanks for your interest in Tide Compass.
 
 ## Getting started
 
-1. Pick a task labelled [`good first issue`](https://github.com/trydavidqix/bussola-das-mares/labels/good%20first%20issue) or [`help wanted`](https://github.com/trydavidqix/bussola-das-mares/labels/help%20wanted) and comment on it, so two people don't do the same work.
+1. Pick a task labelled [`good first issue`](https://github.com/trydavidqix/tide-compass/labels/good%20first%20issue) or [`help wanted`](https://github.com/trydavidqix/tide-compass/labels/help%20wanted) and comment on it, so two people don't do the same work.
 2. Have another idea? Open an issue before you start.
 3. Fork the repository, create a branch and change only what the task needs.
 4. Run the game and the tests.
