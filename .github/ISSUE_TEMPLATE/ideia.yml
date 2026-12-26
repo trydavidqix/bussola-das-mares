@@ -1,0 +1,22 @@
+name: Ideia / Idea
+description: Uma melhoria para o jogo / An improvement for the game
+labels: [enhancement]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual é a ideia? / What is the idea?
+    validations:
+      required: true
+  - type: textarea
+    id: porque
+    attributes:
+      label: Em que ela melhora o jogo? / How does it improve the game?
+    validations:
+      required: true
+  - type: checkboxes
+    id: fazer
+    attributes:
+      label: Contribuição / Contribution
+      options:
+        - label: Quero fazer esta mudança / I would like to work on this

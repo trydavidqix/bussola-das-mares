@@ -1,0 +1,52 @@
+# Testes do jogo em paralelo, em cada pull request e no main.
+name: Testes
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  GODOT: 4.8-stable
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT }}
+      - name: Godot
+        run: |
+          [ -x ~/godot/godot ] && exit 0
+          mkdir -p ~/godot && cd ~/godot
+          curl -fsSLo g.zip "https://github.com/godotengine/godot/releases/download/$GODOT/Godot_v${GODOT}_linux.x86_64.zip"
+          unzip -q g.zip && rm g.zip && mv Godot_v* godot && chmod +x godot
+      - uses: actions/cache@v4
+        with:
+          path: .godot
+          key: import-${{ env.GODOT }}-${{ hashFiles('**/*.import', '**/*.glb') }}
+      - name: Importar
+        run: ~/godot/godot --headless --path . --import > $RUNNER_TEMP/importar.log 2>&1 || { tail -40 $RUNNER_TEMP/importar.log; exit 1; }
+      - name: Testes
+        run: |
+          um() {
+            n=$(basename "$1" .gd); s=$SECONDS
+            XDG_DATA_HOME=$RUNNER_TEMP/dados/$n timeout 280 ~/godot/godot --headless --fixed-fps 60 --path . --script "res://testes/$n.gd" > "$RUNNER_TEMP/$n.log" 2>&1; c=$?
+            echo "$([ $c = 0 ] && echo OK || echo FALHOU) $n codigo $c $((SECONDS-s))s $(grep -E '^TESTES' "$RUNNER_TEMP/$n.log" | tail -1)" >> $RUNNER_TEMP/resumo.txt
+          }
+          export -f um
+          ls testes/correr*.gd | awk "NR%6==${{ matrix.parte }}" | xargs -P 3 -I{} bash -c 'um {}'
+          sort $RUNNER_TEMP/resumo.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          for n in $(awk '/^FALHOU/{print $2}' $RUNNER_TEMP/resumo.txt); do echo "== $n"; grep -E "FALH|SCRIPT ERR|not found|Failed" "$RUNNER_TEMP/$n.log" | head -8; done
+          ! grep -q '^FALHOU' $RUNNER_TEMP/resumo.txt
