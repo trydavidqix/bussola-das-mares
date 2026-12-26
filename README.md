@@ -6,7 +6,7 @@
 
 **A 3D sailing adventure in third person. A boy and a golden lion tamarin leave their fishing village to follow an old compass.**
 
-[![Tests](https://github.com/trydavidqix/bussola-das-mares/actions/workflows/testes.yml/badge.svg)](https://github.com/trydavidqix/bussola-das-mares/actions/workflows/testes.yml)
+[![Tests](https://github.com/trydavidqix/bussola-das-mares/actions/workflows/tests.yml/badge.svg)](https://github.com/trydavidqix/bussola-das-mares/actions/workflows/tests.yml)
 ![Godot](https://img.shields.io/badge/Godot-4.8-478cbf)
 ![PC](https://img.shields.io/badge/PC-in%20development-1f8a83)
 
@@ -56,17 +56,17 @@ There are small tasks in code, modelling, translation and accessibility, labelle
 
 ## Project layout
 
-Folder and code names are in Portuguese.
-
 | Folder | What it holds |
 |---|---|
-| `jogador`, `companheiro`, `dupla` | Movement, camera, input and switching between the boy and the tamarin |
-| `personagens` | Character models, animation and faces |
-| `mundo`, `ambiente`, `ceu`, `arte` | Village, islands, city, wildlife, time of day and shaders |
-| `barco`, `navegar` | Wind, sail, chart and compass |
-| `pesca`, `peixe`, `festa` | Fishing and the tavern party |
-| `historia`, `livro`, `medalhao`, `oficina_pai`, `casa` | Story scenes and puzzles |
-| `testes` | Automated tests and screenshot scripts |
+| `player`, `companion`, `duo` | Movement, camera, input and switching between the boy and the tamarin |
+| `characters` | Character models, animation and faces |
+| `world`, `wildlife`, `sky`, `art` | Village, islands, city, wildlife, time of day and shaders |
+| `boat`, `sailing` | Wind, sail, chart and compass |
+| `fishing`, `fish`, `party` | Fishing and the tavern party |
+| `story`, `book`, `medallion`, `dad_workshop`, `house` | Story scenes and puzzles |
+| `tests` | Automated tests and screenshot scripts |
+
+Folders, scripts, scenes and shaders have English names. Variables, comments and some model file names are still in Portuguese.
 
 Part of the code and art is made with AI assistance and reviewed by the author.
 
