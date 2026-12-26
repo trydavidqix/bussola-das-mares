@@ -15,18 +15,18 @@ The boy's walk was adjusted with [walk_fit](https://github.com/syrma0001-ui/walk
 
 All third-party sources below are [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
 
-|Code|Source|Files used|
+|Used for|Source|Files used|
 |---|---|---|
-|cal2|Poly Haven, [Painted Plaster Wall](https://polyhaven.com/a/painted_plaster_wall)|materiais/cal2_*.jpg|
-|pedra|Poly Haven, [Rock Face 03](https://polyhaven.com/a/rock_face_03)|materiais/pedra_*.jpg|
-|madeira2|Poly Haven, [Rough Wood](https://polyhaven.com/a/rough_wood)|materiais/madeira2_*.jpg|
-|barro|Poly Haven, [Clay Plaster](https://polyhaven.com/a/clay_plaster)|materiais/barro_*.jpg|
-|areia|Poly Haven, [Coast Sand 01](https://polyhaven.com/a/coast_sand_01)|materiais/areia_*.jpg|
-|falesia|Poly Haven, [Cliff Side](https://polyhaven.com/a/cliff_side)|materiais/falesia_*.jpg|
-|erva2|Poly Haven, [Grass Ground](https://polyhaven.com/a/grass_ground)|materiais/erva2_*.jpg|
-|lajes2|Stylized Textures, Stylized Stone Floor 002|livres/lajes2/Stylized_Stone_Floor_002_*.png|
-|rochas2|Stylized Textures, Stylized Rocks 002|livres/rochas2/Stylized_Rocks_002_*.png|
-|aquarela|Jonas Voland, Hand-Painted Watercolor Terrain Texture Pack, distributed by Voxel Core Lab GmbH|livres/aquarela/Dirt_03.png, Grass_03.png, Stone_01.png and Water_01.png|
+|plaster|Poly Haven, [Painted Plaster Wall](https://polyhaven.com/a/painted_plaster_wall)|colour, relief and occlusion maps|
+|rock|Poly Haven, [Rock Face 03](https://polyhaven.com/a/rock_face_03)|colour, relief and occlusion maps|
+|wood|Poly Haven, [Rough Wood](https://polyhaven.com/a/rough_wood)|colour, relief and occlusion maps|
+|clay|Poly Haven, [Clay Plaster](https://polyhaven.com/a/clay_plaster)|colour, relief and occlusion maps|
+|sand|Poly Haven, [Coast Sand 01](https://polyhaven.com/a/coast_sand_01)|colour, relief and occlusion maps|
+|cliff|Poly Haven, [Cliff Side](https://polyhaven.com/a/cliff_side)|colour, relief and occlusion maps|
+|grass|Poly Haven, [Grass Ground](https://polyhaven.com/a/grass_ground)|colour, relief and occlusion maps|
+|stone floor|Stylized Textures, Stylized Stone Floor 002|Stylized_Stone_Floor_002_*.png|
+|rocks|Stylized Textures, Stylized Rocks 002|Stylized_Rocks_002_*.png|
+|watercolour|Jonas Voland, Hand-Painted Watercolor Terrain Texture Pack, distributed by Voxel Core Lab GmbH|Dirt_03.png, Grass_03.png, Stone_01.png and Water_01.png|
 
 The painted look uses the relief, colour and occlusion of these maps to form areas of tone, smoothed with a Kuwahara filter and layered with brush strokes and stains generated in code.
 
