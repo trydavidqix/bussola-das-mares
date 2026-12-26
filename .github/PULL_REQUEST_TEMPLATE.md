@@ -1,16 +1,16 @@
-## O que muda / What changes
+## What changes
 
-Resolve #
+Closes #
 
-## Como testei / How I tested it
+## How I tested it
 
-- [ ] Rodei o jogo / I ran the game
-- [ ] Rodei o teste da parte que mudei / I ran the test for the part I changed:
+- [ ] I ran the game
+- [ ] I ran the test for the part I changed:
 
-## Imagens / Images
+## Images
 
-Só em mudança visual: antes e depois. / Visual changes only: before and after.
+Visual changes only: before and after.
 
-## Modelos, texturas ou código de terceiros / Third-party assets or code
+## Third-party assets or code
 
-Autor, link e licença, ou "nenhum". / Author, link and license, or "none".
+Author, link and license, or "none".

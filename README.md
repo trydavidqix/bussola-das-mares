@@ -1,80 +1,80 @@
 <div align="center">
 
-<img src="docs/imagens/bussola-capa.webp" alt="O menino e o mico na vila do porto" width="100%">
+<img src="docs/images/cover.webp" alt="The boy and the tamarin in the harbour village" width="100%">
 
-# Bússola das Marés
+# Tide Compass
 
-**Aventura marítima 3D em terceira pessoa. Um menino e um mico-leão-dourado saem de uma vila de pescadores para seguir uma bússola antiga.**
+**A 3D sailing adventure in third person. A boy and a golden lion tamarin leave their fishing village to follow an old compass.**
 
-[![Testes](https://github.com/trydavidqix/bussola-das-mares/actions/workflows/testes.yml/badge.svg)](https://github.com/trydavidqix/bussola-das-mares/actions/workflows/testes.yml)
+[![Tests](https://github.com/trydavidqix/bussola-das-mares/actions/workflows/testes.yml/badge.svg)](https://github.com/trydavidqix/bussola-das-mares/actions/workflows/testes.yml)
 ![Godot](https://img.shields.io/badge/Godot-4.8-478cbf)
-![PC](https://img.shields.io/badge/PC-em%20desenvolvimento-1f8a83)
+![PC](https://img.shields.io/badge/PC-in%20development-1f8a83)
 
-[Rodar](#rodar) · [Controles](#controles) · [Contribuir](CONTRIBUTING.md) · [Licença](#licença) · [Créditos](CREDITOS.md)
+[Run it](#run-it) · [Controls](#controls) · [Contribute](CONTRIBUTING.md) · [License](#license) · [Credits](CREDITS.md)
 
 </div>
 
-> Projeto pessoal, em desenvolvimento. Ainda não há versão pronta para baixar: por enquanto o jogo roda pelo Godot.
+> A personal project in development, originally titled *Bússola das Marés*. There is no download yet: for now the game runs from the Godot editor, and its text is in Brazilian Portuguese.
 
-**English:** *Tide Compass* is a 3D sailing adventure made with Godot 4.8. A boy and a golden lion tamarin leave a fishing village to follow an old compass. Contributors are welcome, and issues and pull requests in English are fine. Start with [CONTRIBUTING.md](CONTRIBUTING.md#english).
+## What you can do so far
 
-## O que já dá para fazer
+- Walk around the harbour village with the boy and the tamarin
+- Climb, glide, swim and dive
+- Catch five fish species and keep your records in a notebook
+- Sail with wind, canvas and a nautical chart
+- Visit the lighthouse island, the reef and the port city
 
-- Andar pela vila do porto com o menino e o mico
-- Escalar, planar, nadar e mergulhar
-- Pescar cinco espécies e guardar os recordes no caderno
-- Navegar com vento, vela e carta náutica
-- Visitar a ilha do farol, o recife e a cidade portuária
+<img src="docs/images/city.webp" alt="The port city" width="100%">
 
-<img src="docs/imagens/bussola-cidade.webp" alt="A cidade portuária" width="100%">
+## Run it
 
-## Rodar
-
-Precisa do [Godot 4.8](https://godotengine.org/download), a versão padrão, sem .NET.
+You need [Godot 4.8](https://godotengine.org/download), the standard version without .NET.
 
 ```sh
 git clone --depth 1 https://github.com/trydavidqix/bussola-das-mares.git
 ```
 
-1. Abra o Godot e escolha **Importar**.
-2. Selecione `project.godot`.
-3. Espere a primeira importação e aperte <kbd>F5</kbd>.
+1. Open Godot and choose **Import**.
+2. Select `project.godot`.
+3. Wait for the first import and press <kbd>F5</kbd>.
 
-## Controles
+## Controls
 
-| Ação | Teclado e mouse | Controle |
+| Action | Keyboard and mouse | Controller |
 |---|---|---|
-| Andar | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ou setas | Analógico esquerdo |
-| Correr | <kbd>Shift</kbd> | B ou ○ |
-| Pular | <kbd>Espaço</kbd> | A ou ✕ |
-| Agir | <kbd>E</kbd> ou <kbd>F</kbd> | X ou □ |
-| Câmera | Mouse | Analógico direito |
-| Centralizar a câmera | <kbd>R</kbd> | Apertar o analógico direito |
-| Pular uma cena | <kbd>Esc</kbd> | Start ou Options |
+| Move | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows | Left stick |
+| Run | <kbd>Shift</kbd> | B or ○ |
+| Jump | <kbd>Space</kbd> | A or ✕ |
+| Interact | <kbd>E</kbd> or <kbd>F</kbd> | X or □ |
+| Camera | Mouse | Right stick |
+| Center the camera | <kbd>R</kbd> | Press the right stick |
+| Skip a scene | <kbd>Esc</kbd> | Start or Options |
 
-## Contribuir
+## Contribute
 
-Há tarefas pequenas de código, modelagem, tradução e acessibilidade, separadas com a etiqueta [`good first issue`](https://github.com/trydavidqix/bussola-das-mares/labels/good%20first%20issue). O [guia](CONTRIBUTING.md) explica como escolher uma, rodar os testes e enviar.
+There are small tasks in code, modelling, translation and accessibility, labelled [`good first issue`](https://github.com/trydavidqix/bussola-das-mares/labels/good%20first%20issue). The [guide](CONTRIBUTING.md) explains how to pick one, run the tests and send your work.
 
-## Organização
+## Project layout
 
-| Pasta | O que tem |
+Folder and code names are in Portuguese.
+
+| Folder | What it holds |
 |---|---|
-| `jogador`, `companheiro`, `dupla` | Movimento, câmera, controles e troca entre o menino e o mico |
-| `personagens` | Modelos, animação e rosto |
-| `mundo`, `ambiente`, `ceu`, `arte` | Vila, ilhas, cidade, bichos, hora do dia e shaders |
-| `barco`, `navegar` | Vento, vela, carta e bússola |
-| `pesca`, `peixe`, `festa` | Pescaria e festa na taverna |
-| `historia`, `livro`, `medalhao`, `oficina_pai`, `casa` | Cenas e enigmas |
-| `testes` | Testes automáticos e scripts de foto |
+| `jogador`, `companheiro`, `dupla` | Movement, camera, input and switching between the boy and the tamarin |
+| `personagens` | Character models, animation and faces |
+| `mundo`, `ambiente`, `ceu`, `arte` | Village, islands, city, wildlife, time of day and shaders |
+| `barco`, `navegar` | Wind, sail, chart and compass |
+| `pesca`, `peixe`, `festa` | Fishing and the tavern party |
+| `historia`, `livro`, `medalhao`, `oficina_pai`, `casa` | Story scenes and puzzles |
+| `testes` | Automated tests and screenshot scripts |
 
-Parte do código e da arte é feita com ajuda de IA, com revisão do autor.
+Part of the code and art is made with AI assistance and reviewed by the author.
 
-## Licença
+## License
 
-O **código** escrito para este projeto está sob a [licença MIT](LICENSE).
+The **code** written for this project is under the [MIT license](LICENSE).
 
-A MIT **não** cobre:
+MIT does **not** cover:
 
-- **Personagens, história, falas e imagens do jogo:** todos os direitos reservados.
-- **Modelos, texturas e sons:** cada um segue a licença indicada nos [créditos](CREDITOS.md). Sem licença indicada, todos os direitos reservados.
+- **Characters, story, dialogue and game images:** all rights reserved.
+- **Models, textures and sounds:** each follows the license listed in the [credits](CREDITS.md). If none is listed, all rights reserved.
