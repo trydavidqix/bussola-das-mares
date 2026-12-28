@@ -16,6 +16,12 @@
 
 > A father-and-son project in development, originally titled *Bússola das Marés*. There is no download yet: for now the game runs from the Godot editor, and its text is in Brazilian Portuguese.
 
+## Teaser
+
+<a href="docs/video/teaser.mp4"><img src="docs/images/teaser.webp" alt="The boy and the tamarin climb a mossy mound, which wakes up as a giant stone creature, leaps after them and falls asleep again" width="100%"></a>
+
+*Made with the game's own engine and characters. Select it to watch in Full HD, 17 seconds, no sound. The stone creature is not in the playable version yet.*
+
 ## What you can do so far
 
 - Walk around the harbour village with the boy and the tamarin

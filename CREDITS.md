@@ -4,6 +4,7 @@ The project's code is under the [MIT license](LICENSE). Models, textures and ima
 
 - Engine: [Godot](https://godotengine.org/license), MIT.
 - Characters: original drawings made with AI assistance and 3D shapes generated locally with [TripoSG](https://github.com/VAST-AI-Research/TripoSG) (MIT), then remodelled, painted and animated for this game.
+- Teaser video: the stone creature and the tamarin started as original drawings made with AI assistance, with 3D shapes generated in Hyper3D and Voyager. The creature was rigged and animated in Blender.
 
 ## Character movement
 
