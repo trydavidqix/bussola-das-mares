@@ -18,7 +18,7 @@
 
 ## Teaser
 
-<a href="docs/video/teaser.mp4"><img src="docs/images/teaser.webp" alt="The boy and the tamarin climb a mossy mound, which wakes up as a giant stone creature, leaps after them and falls asleep again" width="100%"></a>
+<a href="https://cdn.jsdelivr.net/gh/trydavidqix/tide-compass@main/docs/video/teaser.mp4"><img src="docs/images/teaser.webp" alt="The boy and the tamarin climb a mossy mound, which wakes up as a giant stone creature, leaps after them and falls asleep again" width="100%"></a>
 
 *Made with the game's own engine and characters. Select it to watch in Full HD, 17 seconds, no sound. The stone creature is not in the playable version yet.*
 
