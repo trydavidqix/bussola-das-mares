@@ -14,7 +14,7 @@
 
 </div>
 
-> A personal project in development, originally titled *Bússola das Marés*. There is no download yet: for now the game runs from the Godot editor, and its text is in Brazilian Portuguese.
+> A father-and-son project in development, originally titled *Bússola das Marés*. There is no download yet: for now the game runs from the Godot editor, and its text is in Brazilian Portuguese.
 
 ## What you can do so far
 
@@ -53,6 +53,17 @@ git clone --depth 1 https://github.com/trydavidqix/tide-compass.git
 ## Contribute
 
 There are small tasks in code, modelling, translation and accessibility, labelled [`good first issue`](https://github.com/trydavidqix/tide-compass/labels/good%20first%20issue). The [guide](CONTRIBUTING.md) explains how to pick one, run the tests and send your work.
+
+**Want to help? Start here:**
+
+- [Gameplay & input: camera sensitivity and inverted Y (#2)](https://github.com/trydavidqix/tide-compass/issues/2)
+- [Accessibility: subtitle size and background (#5)](https://github.com/trydavidqix/tide-compass/issues/5)
+- [3D art: fishing props (#9)](https://github.com/trydavidqix/tide-compass/issues/9)
+- [Testing: one command to run every test (#13)](https://github.com/trydavidqix/tide-compass/issues/13)
+
+You don't need to be an expert in every part of the game. A reproducible bug report, tested change, accessibility suggestion or small model with a compatible license is welcome.
+
+If the project interests you, a star is a simple way to follow its progress. Feedback from people who actually try the game is even more valuable.
 
 ## Project layout
 
