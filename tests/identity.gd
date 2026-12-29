@@ -18,7 +18,14 @@ func avaliar(nome:String,modelo:Node,ver:Callable):
 	altura=1250. if menino else 620.
 	corte=965. if menino else 397.
 	teste=ver
-	var arquivo:=FileAccess.open(OS.get_environment("BUSSOLA_PROVA")+"/"+nome+".bin",FileAccess.READ)
+	var reference_dir: String = OS.get_environment("BUSSOLA_PROVA")
+	if reference_dir.is_empty():
+		print("SKIP IDENTITY: ", nome, " (BUSSOLA_PROVA not set; original reference unavailable)")
+		return
+	var arquivo:=FileAccess.open(reference_dir.path_join(nome+".bin"),FileAccess.READ)
+	if arquivo == null:
+		ver.call(false, nome+" original identity reference could not be opened")
+		return
 	var nv:=arquivo.get_32()
 	var nf:=arquivo.get_32()
 	vertices=arquivo.get_buffer(nv*12).to_vector3_array()

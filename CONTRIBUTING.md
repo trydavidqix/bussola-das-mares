@@ -23,6 +23,12 @@ godot --headless --path . --script res://tests/test_core.gd
 
 Each `tests/test_*.gd` file covers one part of the game: `test_fishing.gd` is fishing, `test_village.gd` is the village, and so on. Run the one for the part you changed. GitHub runs all of them on your pull request.
 
+To reproduce the CI test command on Linux, use `--fixed-fps 60` and give each test a separate, fresh `XDG_DATA_HOME` (the workflow also limits each script to 280 seconds). Keep the import log and the output of each test. A zero exit code alone is not proof of success: inspect the output for `SCRIPT ERROR` and report any missing prerequisites.
+
+`test_main_characters.gd` includes an identity comparison against original reference meshes. Those reference binaries (`menino.bin` and `mico.bin`) are not included in this repository. A maintainer who has the approved reference files can set `BUSSOLA_PROVA` to their directory and rerun the test. If the variable is unset, the test reports `SKIP IDENTITY` for each unavailable comparison. If it is set but a reference cannot be opened, the test reports a failure. A skipped identity comparison remains unverified even if all other checks pass. Do not substitute the generated game meshes for the original references.
+
+Headless tests do not verify GPU rendering, physical controllers or a native exported build. Report those separately when relevant. Do not include automatically generated `.godot/` or reimport changes in a test-only patch.
+
 ## Code
 
 - GDScript with explicit types.
