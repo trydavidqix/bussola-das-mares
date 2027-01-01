@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bvsbay010m4fi"
-path="res://.godot/imported/arco.glb-fb06673aa587077df7a527156d31eacd.scn"
+path="res://.godot/imported/arco.glb-731d86721fc22b1ec17386707aec614b.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/arco.glb"
-dest_files=["res://.godot/imported/arco.glb-fb06673aa587077df7a527156d31eacd.scn"]
+dest_files=["res://.godot/imported/arco.glb-731d86721fc22b1ec17386707aec614b.scn"]
 
 [params]
 

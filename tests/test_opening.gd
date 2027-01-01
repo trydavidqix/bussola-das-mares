@@ -56,9 +56,9 @@ func _initialize() -> void:
 		await physics_frame; k += 1
 		if fotos.size() and "/" in fotos[0] and k % 110 == 0 and DisplayServer.get_name() != "headless" and n < 12: root.get_texture().get_image().save_jpg("%s/b%02d.jpg" % [fotos[0], n], .88); n += 1
 	larga(); print("passeio: ", k / 60.0, " s, menino ", m.position, " papai ", pai.position)
-	ver(acabou[1] == 1, "chegou_taverna uma vez"); ver(m.position.distance_to(Vector3(0, 1.62, 0)) < 6.5, "menino junto da taverna"); ver("vov" in p.tela.alvo.text, "objetivo da pesca")
+	ver(acabou[1] == 1, "chegou_taverna uma vez"); ver(m.position.distance_to(p.vila.ponto("tavern",0,0)) < 6.5, "menino junto da taverna"); ver("vov" in p.tela.alvo.text, "objetivo da pesca")
 	for q in 600: await physics_frame
-	ver(pai.position.x > 4, "o papai segue para a forja %s" % pai.position)
+	ver((p.vila.lotes.tavern.to_local(pai.position)).x > 4, "o papai segue para a forja %s" % pai.position)
 	ver(p.pesca != null and p.pesca.menino == p.vila.menino, "a pesca esta ligada")
 	p.pesca.terminou.emit(0); ver("Pesque" in p.tela.alvo.text, "sem peixe, continua a pedir: " + p.tela.alvo.text)
 	p.pesca.terminou.emit(1); for q in 200: await process_frame
@@ -78,7 +78,7 @@ func aperta() -> void:
 func _festa() -> void:
 	var m: CharacterBody3D = p.vila.menino; var f: Node3D = p.festa; ver(f != null and f.modo == "fora", "a taverna espera pelo peixe")
 	if f == null: return
-	m.global_position = p.vila.get_node("taverna").global_position + Vector3(0, .2, 1.6); m.velocity = Vector3.ZERO; m.reset_physics_interpolation()
+	m.global_position = p.vila.get_node("taverna").global_position + p.vila.converter("tavern",Vector3(0,.2,1.6),true); m.velocity = Vector3.ZERO; m.reset_physics_interpolation()
 	for q in 20: await physics_frame
 	ver(f.pista() == "entrar", "convite para entrar"); await aperta(); ver(f.modo == "sala" and "Cozinhe" in p.tela.alvo.text, "dentro da taverna: " + p.tela.alvo.text); ver(not p.pesca.can_process(), "a pesca descansa")
 	f.cozinhar(p._peixe)

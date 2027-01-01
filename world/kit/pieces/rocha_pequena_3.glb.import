@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dt4btou3u1vnl"
-path="res://.godot/imported/rocha_pequena_3.glb-0aefb9296d5b3b422af596bfdc8726ae.scn"
+path="res://.godot/imported/rocha_pequena_3.glb-f5cb1c74b5109845ce0cfd17370b9429.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/rocha_pequena_3.glb"
-dest_files=["res://.godot/imported/rocha_pequena_3.glb-0aefb9296d5b3b422af596bfdc8726ae.scn"]
+dest_files=["res://.godot/imported/rocha_pequena_3.glb-f5cb1c74b5109845ce0cfd17370b9429.scn"]
 
 [params]
 

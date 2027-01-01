@@ -1,0 +1,25 @@
+name: Partnership
+description: Publishing, tools, art, sound, translation, press or another way to work together
+title: "Partnership: "
+labels: ["partnership"]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Please leave out anything confidential.
+  - type: input
+    id: who
+    attributes:
+      label: Who you are
+      placeholder: Name, company or project, and a link
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you have in mind
+    validations:
+      required: true
+  - type: textarea
+    id: next
+    attributes:
+      label: A good next step

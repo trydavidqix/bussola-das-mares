@@ -475,7 +475,7 @@ static func ceu(pai:Node) -> void:
 	a.background_mode=Environment.BG_SKY
 	a.sky=Sky.new()
 	var m:=ShaderMaterial.new()
-	m.shader=preload("res://sky/horizon.gdshader")
+	m.shader=preload("res://wildlife/sky/horizon.gdshader")
 	a.sky.sky_material=m
 	a.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
 	a.ambient_light_color=Color("b4cbd0")

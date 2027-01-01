@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://be8w3skcly0eu"
-path="res://.godot/imported/menino_acoes.glb-5c82edc54ec0057fa0d405d33f413f21.scn"
+path="res://.godot/imported/menino_acoes.glb-b5fa2c5ec28e1506df2a64c959230efb.scn"
 
 [deps]
 
 source_file="res://characters/motions/menino_acoes.glb"
-dest_files=["res://.godot/imported/menino_acoes.glb-5c82edc54ec0057fa0d405d33f413f21.scn"]
+dest_files=["res://.godot/imported/menino_acoes.glb-b5fa2c5ec28e1506df2a64c959230efb.scn"]
 
 [params]
 

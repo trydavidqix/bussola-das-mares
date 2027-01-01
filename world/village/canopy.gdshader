@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, specular_disabled, world_vertex_coords;
+#include "res://art/shaders/lens.gdshaderinc"
 
 uniform sampler2D mapa : source_color, filter_linear_mipmap, repeat_disable;
 uniform bool palma = false;
@@ -23,6 +24,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (tapa_lente((INV_VIEW_MATRIX * vec4(VERTEX, 1.)).xyz, FRAGCOORD.xy)) discard;
 	vec2 st = palma ? UV : vec2(.001 + UV.x*.498,UV.y);
 	vec4 pigmento = texture(mapa,st);
 	float afasta = smoothstep(13.,71.,length(VERTEX));

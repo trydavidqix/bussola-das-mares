@@ -13,6 +13,19 @@ func ver(certo: bool, texto: String) -> void:
 	if not certo: falhas += 1; print("FALHA ", texto)
 
 
+## A cena sai, mas o autoload continua vivo durante a passagem para silêncio.
+func conferir_saida() -> void:
+	p.queue_free()
+	await quadros(105)
+	var musica := root.get_node("Musica")
+	for leitor: AudioStreamPlayer in musica.get_children():
+		ver(not leitor.playing, "a música termina ao sair do capítulo")
+	# --fixed-fps acelera a cena. O mixer libera os blocos em tempo real.
+	for i in 8:
+		OS.delay_msec(16)
+		await process_frame
+
+
 func quadros(k: int) -> void:
 	for q in k: await physics_frame
 
@@ -33,11 +46,16 @@ func foto(nome: String) -> void:
 
 
 ## Anda em linha reta ate ao ponto; salta quando pedido ou quando fica preso
+# Para trechos a nado ou em rampa, seguir o plano da ilha sem exigir piso horizontal.
+func _percorrer_ilha(pontos: Array, raio := .55) -> void:
+	for q: Vector2 in pontos:
+		if not await vai(n._ilha(Vector3(q.x,-100,q.y)), "caminho %s" % q, raio): return
+
 func vai(para: Vector3, texto: String, perto := .5, salta := false, limite := 1800) -> bool:
 	var costas := 0; var k := 0; var preso := 0; var saltos := 0; var ate := 0; var desvio := 0.0; var antes: Vector3 = n._quem().global_position
 	while k < limite and not (para_na_fala and n._falando):
 		var q: Vector3 = n._quem().global_position; var d := Vector2(para.x - q.x, para.z - q.z)
-		if d.length() < perto and absf(q.y - para.y) < .9 and n._quem().is_on_floor(): break
+		if d.length() < perto and (para.y == -100 or (absf(q.y - para.y) < .9 and n._quem().is_on_floor())): break
 		p.vila.camera._guinada = atan2(-d.x, -d.y) + (desvio if k < ate else 0.0); p.vila.camera._tempo_sem_mexer = 0.0
 		if d.length() > perto * .5: Input.action_press(&"mover_frente")
 		else: Input.action_release(&"mover_frente")
@@ -61,33 +79,36 @@ func _initialize() -> void:
 	while p.em_cena: await process_frame
 	await quadros(20); p.relogio.hora(p.porto, 2.0, 0.0); if p.vila.dentro: p.vila.mudar(false)
 	var m: Node3D = load("res://story/sea.gd").new(); m.historia = p; p.add_child(m); await quadros(2); m.comecar(); await quadros(20)
-	m.barco.position = Vector3(-36, 0, 385); await quadros(20)
+	m.barco.position = m.FAROL; await quadros(20)
 	n = load("res://story/lighthouse.gd").new(); n.historia = p; n.mar = m; p.add_child(n); await quadros(2)
 	var visto := [0, 0, 0, 0]; n.achou_marca.connect(func() -> void: visto[0] += 1); n.entrou_farol.connect(func() -> void: visto[1] += 1); n.achou_medalhao.connect(func() -> void: visto[2] += 1); n.dormiram.connect(func() -> void: visto[3] += 1)
 	n.comecar(); await quadros(170); await foto("01-navio"); await espera(func() -> bool: return n.modo == "navio" and not n._falando, "chega a ilha")
 	await quadros(70); await foto("02-doca"); var v: Node3D = p.vila
-	await vai(n._ilha(Vector3(5.5, 1.2, 9.2)), "fim do atracadouro"); await vai(n._ilha(Vector3(1.0, 1.0, 10.0)), "passagem para a praia"); await foto("03-praia")
-	var sobe: Vector3 = n._marca(n.navio, "subir"); await vai(Vector3(sobe.x, sobe.y + .6, sobe.z + .5), "pe da escada de corda", .7)
-	var i := 0
-	for volta_n in 4:
-		for c: String in ["manchas", "arca", "brasao"]:
-			if n.vistas.has(c): continue
-			var alvo: Vector3 = n._marca(n.navio, c)
-			if c == "arca": alvo += Vector3(-1.1, -.4, -.2)
-			if c == "brasao":
-				await vai(Vector3(sobe.x, sobe.y + .6, sobe.z + .8), "desce do navio", .8); alvo = Vector3(alvo.x + .2, n._ilha(Vector3(0, 1.0, 0)).y, alvo.z + 1.4)
-			else: await vai(Vector3(sobe.x, sobe.y + .6, sobe.z + .6), "pe da escada", .8)
-			await vai(alvo, "ate " + c, .8 if c == "brasao" else 1.0); var veio: String = n.pista(); ver(veio != "", "convite junto a " + c); await foto("04-junto-" + c)
-			await toca(&"agir"); await quadros(80); await foto("05-" + veio)
-			if veio == "arca": await quadros(200); await foto("06-marca")
-			if n.vistas.size() == 3: await quadros(330); await foto("08-rasto")
-			await espera(func() -> bool: return not n._falando, "conversa " + veio)
+	await _percorrer_ilha(n.TRILHA.slice(0,7),1.2)
+	await foto("03-praia")
+	await _percorrer_ilha([Vector2(100,72),Vector2(114,73),Vector2(118.5,76.8),Vector2(118.5,93),Vector2(139,106),Vector2(139,116),Vector2(134.53,116)])
+	var sobe: Vector3 = n._marca(n.navio, "subir")
+	await vai(Vector3(sobe.x,-100,sobe.z+.48),"escada",.27)
+	await vai(n.navio.position+Vector3(2.15,1,1),"conves",.47)
+	await vai(n.navio.position+Vector3(-.26,1,.76),"pistas",.25)
+	for c in ["manchas","arca","brasao"]:
+		if c=="arca": await vai(n.navio.position+Vector3(-.94,1,.72),"arca",.29)
+		if c=="brasao":
+			await vai(Vector3(131.8,-100,115.5),"salta da borda",.55,true,500)
+			await _percorrer_ilha([Vector2(132.5,114.5)],.38)
+		var veio: String = n.pista(); ver(veio != "", "convite junto a " + c); await foto("04-junto-" + c)
+		await toca(&"agir"); await quadros(80); await foto("05-" + veio)
+		if veio == "arca": await quadros(200); await foto("06-marca")
+		if n.vistas.size() == 3: await quadros(330); await foto("08-rasto")
+		await espera(func() -> bool: return not n._falando, "conversa " + veio)
 	ver(visto[0] == 1, "achou a marca uma vez"); ver(not (n.navio.find_child("Armas", true, false) as Node3D).visible, "armas guardadas")
-	ver(n.modo == "rasto", "rasto a vista"); await vai(Vector3(sobe.x, sobe.y + .6, sobe.z + .8), "sai do navio", .9)
-	await vai(Vector3(sobe.x, sobe.y + .6, sobe.z + 2.0), "contorna a quina do casco", .5)
-	await vai(n._ilha(Vector3(1.0, 1.0, 10.0)), "volta pela praia"); var alt := ["09-caminho", "10-subida"]
-	for q: Vector3 in n.Obra.CAMINHO_PONTOS.slice(0, 7): await vai(n._ilha(q), "caminho %s" % q, .7); i += 1; if i in [3, 6]: await foto(alt[i / 3 - 1])
-	await vai(n._marca(n.ilha, "porta") + Vector3(0, -.6, -.9), "porta do farol", .8); ver(n.pista() == "porta", "convite da porta"); await foto("11-porta"); await toca(&"agir")
+	ver(n.modo == "rasto", "rasto a vista")
+	await _percorrer_ilha([Vector2(138,115),Vector2(138,106),Vector2(118.5,94)])
+	await foto("09-caminho")
+	for z in [91,88,85,82,79,77]: await _percorrer_ilha([Vector2(118.5,z)],.42)
+	await _percorrer_ilha([Vector2(114,73),Vector2(100,72),Vector2(98,64),Vector2(101.9,67.3)])
+	await foto("10-subida")
+	await vai(n._marca(n.ilha,"porta"),"porta do farol",.55); ver(n.pista() == "porta", "convite da porta"); await foto("11-porta"); await toca(&"agir")
 	await espera(func() -> bool: return n.modo == "torre" and not n._falando, "entra"); ver(visto[1] == 1, "entrou uma vez"); await quadros(30); await foto("12-dentro")
 	var t: Node3D = n.torre; await vai(n._marca(t, "olhar_cima") + Vector3(0, -1.5, 0), "meio da sala", .8); await toca(&"agir"); await quadros(130); await foto("13-cima"); await quadros(180); await foto("14-brilho"); await espera(func() -> bool: return n.modo == "sobe" and not n._falando, "viu o brilho")
 	await toca(&"trocar"); await espera(func() -> bool: return n.dupla.atual() == &"mico" and not n.dupla._voando, "vira mico"); await quadros(10)
@@ -101,7 +122,9 @@ func _initialize() -> void:
 	else: n._poe(v.mico, n._marca(t, "pouso") + Vector3.UP * .1); await quadros(20)
 	ver(n.pista() == "nicho", "convite do nicho"); await toca(&"agir"); await quadros(100); await foto("17-nicho"); await quadros(280); await foto("18-medalhao"); await quadros(260); await foto("19-perto"); await espera(func() -> bool: return n.modo == "sai" and not n._falando, "guarda o medalhao"); ver(visto[2] == 1, "achou uma vez")
 	ver(n.dupla.atual() == &"menino", "volta ao menino"); await vai(n._marca(t, "saida") + Vector3(0, .1, -.9), "porta por dentro", .8); await toca(&"agir"); await espera(func() -> bool: return n.modo == "barco" and not n._falando, "sai"); await quadros(30); await foto("20-fora")
-	var volta: Array = n.Obra.CAMINHO_PONTOS.slice(0, 7); volta.reverse()
-	for q: Vector3 in volta: await vai(n._ilha(q), "desce %s" % q, .8)
-	await vai(n._ilha(Vector3(5.5, 1.2, 12.6)), "barco do vovo", .8); ver(n.pista() == "dormir", "convite de dormir"); await toca(&"agir"); await quadros(330); await foto("21-dormem"); await quadros(310); await foto("21b-fecham"); await quadros(340); await foto("22-ceu"); await espera(func() -> bool: return visto[3] == 1, "adormecem")
+	var volta: Array = n.TRILHA.duplicate()
+	volta.reverse()
+	await _percorrer_ilha(volta.slice(1),1.)
+	await vai(n._ilha(n.DOCA), "barco do vovo", .7); ver(n.pista() == "dormir", "convite de dormir"); await toca(&"agir"); await quadros(330); await foto("21-dormem"); await quadros(310); await foto("21b-fecham"); await quadros(340); await foto("22-ceu"); await espera(func() -> bool: return visto[3] == 1, "adormecem")
+	await conferir_saida()
 	print("TESTES ILHA %d, falhas %d" % [contas, falhas]); quit(1 if falhas else 0)

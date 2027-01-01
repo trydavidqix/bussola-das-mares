@@ -1,5 +1,7 @@
 extends SceneTree
-## godot --headless --path . --script res://tests/test_core.gd
+
+const Caixa := preload("res://tests/crate.gd")
+## godot --headless --path jogos/bussola --script res://tests/test_core.gd
 
 const _Entradas := preload("res://player/input_actions.gd")
 const _Jogador := preload("res://player/player.gd")
@@ -64,20 +66,6 @@ func _soltar_tudo() -> void:
 			Input.action_release(acao)
 
 
-func _criar_caixa(pai: Node3D, pos: Vector3, tam: Vector3, grupo: StringName = &"") -> StaticBody3D:
-	var corpo := StaticBody3D.new()
-	corpo.position = pos
-	var forma := CollisionShape3D.new()
-	var caixa := BoxShape3D.new()
-	caixa.size = tam
-	forma.shape = caixa
-	corpo.add_child(forma)
-	if grupo != &"":
-		corpo.add_to_group(grupo)
-	pai.add_child(corpo)
-	return corpo
-
-
 func _criar_jogador(pai: Node3D, pos: Vector3) -> _Jogador:
 	var j := _Jogador.new()
 	var forma := CollisionShape3D.new()
@@ -112,7 +100,7 @@ func _ao_pousar(forca: float) -> void:
 func test_acelera_e_trava() -> bool:
 	var cena := Node3D.new()
 	root.add_child(cena)
-	_criar_caixa(cena, Vector3(0.0, -0.5, 0.0), Vector3(60.0, 1.0, 60.0))
+	Caixa.criar(cena, Vector3(0.0, -0.5, 0.0), Vector3(60.0, 1.0, 60.0))
 	var j: _Jogador = _criar_jogador(cena, Vector3(0.0, 0.05, 0.0))
 	await _avancar(10)
 	ver(j.is_on_floor() and j.estado == _Jogador.Estado.PARADO, "pousa parado")
@@ -143,7 +131,7 @@ func test_acelera_e_trava() -> bool:
 func test_altura_salto() -> bool:
 	var cena := Node3D.new()
 	root.add_child(cena)
-	_criar_caixa(cena, Vector3(0.0, -0.5, 0.0), Vector3(40.0, 1.0, 40.0))
+	Caixa.criar(cena, Vector3(0.0, -0.5, 0.0), Vector3(40.0, 1.0, 40.0))
 	var j: _Jogador = _criar_jogador(cena, Vector3(0.0, 0.05, 0.0))
 	_cont_saltou = 0
 	_ultima_forca_pouso = 0.0
@@ -199,7 +187,7 @@ func test_altura_salto() -> bool:
 func test_tolerancia_borda() -> bool:
 	var cena := Node3D.new()
 	root.add_child(cena)
-	_criar_caixa(cena, Vector3(0.0, 1.5, 0.0), Vector3(4.0, 1.0, 4.0))
+	Caixa.criar(cena, Vector3(0.0, 1.5, 0.0), Vector3(4.0, 1.0, 4.0))
 	var j: _Jogador = _criar_jogador(cena, Vector3(0.0, 2.05, -1.2))
 	await _avancar(10)
 	ver(j.is_on_floor(), "comeca na plataforma")
@@ -253,7 +241,7 @@ func test_planar_cai_mais_devagar() -> bool:
 func test_nadar_nao_afunda() -> bool:
 	var cena := Node3D.new()
 	root.add_child(cena)
-	_criar_caixa(cena, Vector3(0.0, -10.5, 0.0), Vector3(40.0, 1.0, 40.0))
+	Caixa.criar(cena, Vector3(0.0, -10.5, 0.0), Vector3(40.0, 1.0, 40.0))
 	var j: _Jogador = _criar_jogador(cena, Vector3(0.0, 1.0, 0.0))
 	j.nivel_agua = 0.0
 	await _avancar(120)
@@ -273,8 +261,8 @@ func test_nadar_nao_afunda() -> bool:
 func test_escalar_gasta_folego_e_cai() -> bool:
 	var cena := Node3D.new()
 	root.add_child(cena)
-	_criar_caixa(cena, Vector3(0.0, -0.5, 0.0), Vector3(20.0, 1.0, 20.0))
-	_criar_caixa(cena, Vector3(0.0, 10.0, -2.0), Vector3(6.0, 20.0, 1.0), &"escalavel")
+	Caixa.criar(cena, Vector3(0.0, -0.5, 0.0), Vector3(20.0, 1.0, 20.0))
+	Caixa.criar(cena, Vector3(0.0, 10.0, -2.0), Vector3(6.0, 20.0, 1.0), &"escalavel")
 	var j: _Jogador = _criar_jogador(cena, Vector3(0.0, 0.05, -0.8))
 	j.folego_maximo = 30.0
 	j.folego = 30.0
@@ -303,8 +291,8 @@ func test_escalar_gasta_folego_e_cai() -> bool:
 func test_degrau_sobe() -> bool:
 	var cena := Node3D.new()
 	root.add_child(cena)
-	_criar_caixa(cena, Vector3(0.0, -0.5, 0.0), Vector3(20.0, 1.0, 20.0))
-	_criar_caixa(cena, Vector3(0.0, 0.15, -3.0), Vector3(6.0, 0.30, 4.0))
+	Caixa.criar(cena, Vector3(0.0, -0.5, 0.0), Vector3(20.0, 1.0, 20.0))
+	Caixa.criar(cena, Vector3(0.0, 0.15, -3.0), Vector3(6.0, 0.30, 4.0))
 	var j: _Jogador = _criar_jogador(cena, Vector3(0.0, 0.05, 0.5))
 	await _avancar(10)
 
@@ -322,8 +310,8 @@ func test_degrau_sobe() -> bool:
 func test_camera_nao_atravessa_parede() -> bool:
 	var cena := Node3D.new()
 	root.add_child(cena)
-	_criar_caixa(cena, Vector3(0.0, -0.5, 0.0), Vector3(30.0, 1.0, 30.0))
-	var parede: StaticBody3D = _criar_caixa(cena, Vector3(0.0, 3.0, 2.5), Vector3(10.0, 6.0, 1.0))
+	Caixa.criar(cena, Vector3(0.0, -0.5, 0.0), Vector3(30.0, 1.0, 30.0))
+	var parede: StaticBody3D = Caixa.criar(cena, Vector3(0.0, 3.0, 2.5), Vector3(10.0, 6.0, 1.0))
 	var j: _Jogador = _criar_jogador(cena, Vector3(0.0, 0.05, 0.0))
 	var cam := _Camera.new()
 	cam.alvo = j
@@ -336,14 +324,14 @@ func test_camera_nao_atravessa_parede() -> bool:
 
 	# Sem parede, distancia abre ao correr e responde ao zoom
 	parede.queue_free()
-	await _avancar(25)
+	await _avancar(120)
 	var dist_parado: float = cam.braco.spring_length
 	ver(cam.distancia_efetiva() > 4.2, "sem parede braco volta a abrir (%.2f)" % cam.distancia_efetiva())
 
 	Input.action_press(&"mover_frente")
 	Input.action_press(&"correr")
 	await _avancar(30)
-	ver(cam.braco.spring_length > dist_parado + 0.5, "distancia abre ao correr (%.2f vs %.2f)" % [cam.braco.spring_length, dist_parado])
+	ver(cam.braco.spring_length > dist_parado + cam.distancia_extra_correr * 0.7, "distancia abre ao correr (%.2f vs %.2f)" % [cam.braco.spring_length, dist_parado])
 	Input.action_release(&"mover_frente")
 	Input.action_release(&"correr")
 

@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dtp2vxxg0y33g"
-path="res://.godot/imported/poste.glb-00eabf114a24aa0a4d3d378a87b6e2fd.scn"
+path="res://.godot/imported/poste.glb-3a08f43c3b055bcc34d78a0d4459ace8.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/poste.glb"
-dest_files=["res://.godot/imported/poste.glb-00eabf114a24aa0a4d3d378a87b6e2fd.scn"]
+dest_files=["res://.godot/imported/poste.glb-3a08f43c3b055bcc34d78a0d4459ace8.scn"]
 
 [params]
 

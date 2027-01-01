@@ -58,9 +58,6 @@ func abrir_nicho() -> void:
 	_nicho_aberto = true
 	_tempo_nicho = 0.0
 
-func nicho_esta_aberto() -> bool:
-	return _nicho_aberto
-
 func luz(b: bool) -> void:
 	_luz_ligada = b
 	_aplicar_luz()
@@ -251,8 +248,3 @@ func _criar_colisoes() -> void:
 	var pouso := _novo_corpo("ColisaoPouso", true)
 	_add_caixa(pouso, OBRA.POS_POUSO - Vector3(0.0, 0.08, 0.0), Vector3(1.96, 0.16, 1.76), OBRA.ANG_NICHO)
 
-	var moveis := _novo_corpo("ColisaoMoveis", false)
-	_add_caixa(moveis, Vector3(-2.05, 0.44, 0.72), Vector3(1.50, 0.88, 0.78), 0.56)
-	_add_caixa(moveis, Vector3(-3.35, 0.30, -1.85), Vector3(0.90, 0.60, 2.00), 0.38)
-	_add_caixa(moveis, Vector3(-2.15, 0.46, -3.55), Vector3(0.88, 0.92, 0.88), 0.32)
-	_add_caixa(moveis, Vector3(2.25, 1.15, -3.95), Vector3(1.55, 2.30, 0.50), -0.48)

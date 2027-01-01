@@ -6,11 +6,10 @@ extends Node3D
 signal ficou_pronta
 
 const Pintor := preload("res://world/village/painter.gd")
-const Obra := preload("build_suitcase.gd")
+const Obra := preload("res://world/morning/build_suitcase.gd")
 
 const ORDEM := ["boia", "chumbinho", "anzol", "isca"]
 const DURACAO_NO := 0.50
-const COMPRIMENTO_FIO := 0.340
 const Y_TOPO := 0.380
 const Y_BASE_FIO := 0.040 # Y_TOPO - Y_BASE_FIO = 0,340 m.
 

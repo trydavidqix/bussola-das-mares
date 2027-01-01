@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://i0jak2tcgf1o"
-path="res://.godot/imported/planador.glb-4db1a074475dc2b7ccd9f908cbf90ec8.scn"
+path="res://.godot/imported/planador.glb-7e44da15a164f54a217d58a0ea4d7687.scn"
 
 [deps]
 
 source_file="res://player/planador.glb"
-dest_files=["res://.godot/imported/planador.glb-4db1a074475dc2b7ccd9f908cbf90ec8.scn"]
+dest_files=["res://.godot/imported/planador.glb-7e44da15a164f54a217d58a0ea4d7687.scn"]
 
 [params]
 

@@ -250,15 +250,17 @@ static func marcadores_cidade() -> Dictionary:
 		[Vector3(7.4, Y_CAIS, -3.4), Vector3(0.0, Y_CAIS, 10.0)],
 		[Vector3(-14.2, Y_CAIS, -4.8), Vector3(-18.0, Y_CAIS, 6.0)],
 		[Vector3(14.5, Y_CAIS, -4.4), Vector3(19.0, Y_CAIS, 6.0)],
-		# 4..11 na rua do mercado (deslocamento lateral +/-1,55 a +/-1,75 m -> fora de +/-1,2 m)
+		# 4..11 na rua do mercado, fora da faixa central de 2,4 m.
+		# Ao lado dos balcões, deixar a largura do tampo e as duas cápsulas
+		# livres para o jogador alcançar a mercadoria e recuar depois do golpe.
 		[rua_ponto(0.11, -1.62, 0.0), rua_ponto(0.14, -3.0, 0.5)],
-		[rua_ponto(0.21, 1.58, 0.0), rua_ponto(0.23, 3.0, 0.5)],
-		[rua_ponto(0.32, -1.55, 0.0), rua_ponto(0.35, -3.0, 0.5)],
+		[rua_ponto(0.17, 1.58, 0.0), rua_ponto(0.23, 3.0, 0.5)],
+		[rua_ponto(0.288, -1.55, 0.0), rua_ponto(0.35, -3.0, 0.5)],
 		[rua_ponto(0.42, 1.52, 0.0), rua_ponto(0.44, 2.9, 0.5)],
-		[rua_ponto(0.57, -1.55, 0.0), rua_ponto(0.58, -2.9, 0.5)],
-		[rua_ponto(0.67, 1.54, 0.0), rua_ponto(0.68, 2.9, 0.5)],
-		[rua_ponto(0.78, -1.58, 0.0), rua_ponto(0.80, -3.0, 0.5)],
-		[rua_ponto(0.89, 1.62, 0.0), rua_ponto(0.90, 3.0, 0.5)],
+		[rua_ponto(0.535, -1.55, 0.0), rua_ponto(0.58, -2.9, 0.5)],
+		[rua_ponto(0.725, 1.54, 0.0), rua_ponto(0.68, 2.9, 0.5)],
+		[rua_ponto(0.807, -1.58, 0.0), rua_ponto(0.80, -3.0, 0.5)],
+		[rua_ponto(0.858, 1.62, 0.0), rua_ponto(0.90, 3.0, 0.5)],
 		# 12..13 na praca
 		[Vector3(17.1, Y_PRACA, -60.2), FONTE_POS + Vector3(0.0, 0.8, 0.0)],
 		[Vector3(24.8, Y_PRACA, -62.2), FERRARIA_POS + Vector3(0.0, 1.2, 0.0)],

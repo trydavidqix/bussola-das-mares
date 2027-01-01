@@ -15,6 +15,8 @@ func ligar(dono: Node3D, jogador: Jogador, lugar: Marker3D) -> void:
 	var o := Oficina.new(); o.cesto(cesto, .2, .27); o.juntar(dono, "Sambura")
 	captura.name = "NoCesto"; captura.visible = false; dono.add_child(captura)
 	var m := Gesto.new(); m.active = false; elenco[0].corpo.esqueleto.add_child(m); poses.append(m)
+	# O gesto vive no esqueleto, mas pertence a este lance.
+	dono.tree_exiting.connect(m.queue_free, CONNECT_ONE_SHOT)
 	var v := Vara.new(); dono.add_child(v); v.montar(false); v.visible = false; varas.append(v)
 	dono.add_child(cardume); cardume.montar(); cardume.visible = false; peixe = cardume.peixe
 

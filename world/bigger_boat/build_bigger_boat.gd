@@ -75,8 +75,6 @@ static func meia_boca_em(z: float, y_alvo: float) -> float:
 	var k: float = clampf((y_alvo - y0) / maxf(0.1, y1 - y0), 0.0, 1.0)
 	return casco_ponto((u + 1.0) * 0.5, k).x
 
-static func _t_de_z(z: float) -> float:
-	return clampf(((z - 0.065) / 4.965 + 1.0) * 0.5, 0.0, 1.0)
 
 static func _k_de_y(t: float, y_alvo: float) -> float:
 	var u: float = clampf(t, 0.0, 1.0) * 2.0 - 1.0

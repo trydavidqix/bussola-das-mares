@@ -1,14 +1,14 @@
-extends SceneTree
-## godot --headless --path . --script res://tests/test_companion.gd
+extends "res://tests/body_base.gd"
+
+const Caixa := preload("res://tests/crate.gd")
+## godot --headless --path jogos/bussola --script res://tests/test_companion.gd
 
 const _Entradas := preload("res://player/input_actions.gd")
 const _Jogador := preload("res://player/player.gd")
 const _Camera := preload("res://player/camera.gd")
-const _Companheiro := preload("res://companion/companion.gd")
-const _Barco := preload("res://boat/boat.gd")
+const _Companheiro := preload("res://characters/companion/companion.gd")
+const _Barco := preload("res://sailing/boat/boat.gd")
 
-var feitos: int = 0
-var falhas: int = 0
 var _cont_subiu: int = 0
 var _cont_desceu: int = 0
 
@@ -18,13 +18,6 @@ func _initialize() -> void:
 	await _correr()
 	print("TESTES COMPANHEIRO %d, falhas %d" % [feitos, falhas])
 	quit(1 if falhas > 0 else 0)
-
-
-func ver(cond: bool, nome: String) -> void:
-	feitos += 1
-	if not cond:
-		falhas += 1
-		printerr("FALHOU: ", nome)
 
 
 func _correr() -> void:
@@ -49,29 +42,6 @@ func _correr() -> void:
 func _avancar(quadros: int) -> void:
 	for _i: int in quadros:
 		await physics_frame
-
-
-func _soltar_tudo() -> void:
-	for acao: StringName in [
-		&"mover_esquerda", &"mover_direita", &"mover_frente", &"mover_tras",
-		&"saltar", &"correr", &"agir",
-	]:
-		if InputMap.has_action(acao):
-			Input.action_release(acao)
-
-
-func _criar_caixa(pai: Node3D, pos: Vector3, tam: Vector3, grupo: StringName = &"") -> StaticBody3D:
-	var corpo := StaticBody3D.new()
-	corpo.position = pos
-	var forma := CollisionShape3D.new()
-	var caixa := BoxShape3D.new()
-	caixa.size = tam
-	forma.shape = caixa
-	corpo.add_child(forma)
-	if grupo != &"":
-		corpo.add_to_group(grupo)
-	pai.add_child(corpo)
-	return corpo
 
 
 func _criar_jogador(pai: Node3D, pos: Vector3) -> _Jogador:
@@ -110,11 +80,6 @@ func _criar_mico(pai: Node3D, j: Node3D, pos: Vector3) -> _Companheiro:
 	return m
 
 
-func _limpar(cena: Node) -> void:
-	cena.queue_free()
-	await process_frame
-
-
 func _ao_subir() -> void:
 	_cont_subiu += 1
 
@@ -126,7 +91,7 @@ func _ao_descer() -> void:
 func test_segue_lado_atras_e_corre() -> bool:
 	var cena := Node3D.new()
 	root.add_child(cena)
-	_criar_caixa(cena, Vector3(0.0, -0.5, 0.0), Vector3(80.0, 1.0, 80.0))
+	Caixa.criar(cena, Vector3(0.0, -0.5, 0.0), Vector3(80.0, 1.0, 80.0))
 	var j: _Jogador = _criar_jogador(cena, Vector3(0.0, 0.05, 0.0))
 	var m: _Companheiro = _criar_mico(cena, j, Vector3(0.0, 0.05, 7.0))
 	await _avancar(22)
@@ -146,7 +111,7 @@ func test_segue_lado_atras_e_corre() -> bool:
 func test_nao_bloqueia_nem_tapa_camera() -> bool:
 	var cena := Node3D.new()
 	root.add_child(cena)
-	_criar_caixa(cena, Vector3(0.0, -0.5, 0.0), Vector3(60.0, 1.0, 60.0))
+	Caixa.criar(cena, Vector3(0.0, -0.5, 0.0), Vector3(60.0, 1.0, 60.0))
 	var j: _Jogador = _criar_jogador(cena, Vector3(0.0, 0.05, 0.0))
 	var cam := _Camera.new()
 	cam.alvo = j
@@ -176,7 +141,7 @@ func test_nao_bloqueia_nem_tapa_camera() -> bool:
 func test_passeia_e_senta_quando_parado() -> bool:
 	var cena := Node3D.new()
 	root.add_child(cena)
-	_criar_caixa(cena, Vector3(0.0, -0.5, 0.0), Vector3(40.0, 1.0, 40.0))
+	Caixa.criar(cena, Vector3(0.0, -0.5, 0.0), Vector3(40.0, 1.0, 40.0))
 	var j: _Jogador = _criar_jogador(cena, Vector3(0.0, 0.05, 0.0))
 	var m: _Companheiro = _criar_mico(cena, j, Vector3(1.4, 0.05, 1.1))
 	m.tempo_passear = 0.4
@@ -200,9 +165,9 @@ func test_salta_degrau_e_desnivel() -> bool:
 	var cena := Node3D.new()
 	root.add_child(cena)
 	# Chao inicial, degrau de 0,3 m, depois vao de 1,2 m ate a plataforma do menino
-	_criar_caixa(cena, Vector3(0.0, -0.5, 2.0), Vector3(8.0, 1.0, 8.0))
-	_criar_caixa(cena, Vector3(0.0, 0.15, -1.0), Vector3(8.0, 0.30, 2.0))
-	_criar_caixa(cena, Vector3(0.0, -0.2, -8.2), Vector3(10.0, 1.0, 10.0))
+	Caixa.criar(cena, Vector3(0.0, -0.5, 2.0), Vector3(8.0, 1.0, 8.0))
+	Caixa.criar(cena, Vector3(0.0, 0.15, -1.0), Vector3(8.0, 0.30, 2.0))
+	Caixa.criar(cena, Vector3(0.0, -0.2, -8.2), Vector3(10.0, 1.0, 10.0))
 	var j: _Jogador = _criar_jogador(cena, Vector3(0.0, 0.35, -5.5))
 	var m: _Companheiro = _criar_mico(cena, j, Vector3(0.0, 0.05, 2.0))
 
@@ -221,7 +186,7 @@ func test_salta_degrau_e_desnivel() -> bool:
 func test_sobe_costas_e_desce() -> bool:
 	var cena := Node3D.new()
 	root.add_child(cena)
-	_criar_caixa(cena, Vector3(0.0, -0.5, 0.0), Vector3(40.0, 1.0, 40.0))
+	Caixa.criar(cena, Vector3(0.0, -0.5, 0.0), Vector3(40.0, 1.0, 40.0))
 	var j: _Jogador = _criar_jogador(cena, Vector3(0.0, 0.05, 0.0))
 	var m: _Companheiro = _criar_mico(cena, j, Vector3(1.4, 0.05, 1.0))
 	_cont_subiu = 0
@@ -277,7 +242,7 @@ func test_sobe_costas_e_desce() -> bool:
 func test_reaparece_fora_da_camera() -> bool:
 	var cena := Node3D.new()
 	root.add_child(cena)
-	_criar_caixa(cena, Vector3(0.0, -0.5, 0.0), Vector3(120.0, 1.0, 120.0))
+	Caixa.criar(cena, Vector3(0.0, -0.5, 0.0), Vector3(120.0, 1.0, 120.0))
 	var j: _Jogador = _criar_jogador(cena, Vector3(0.0, 0.05, 0.0))
 	var cam := _Camera.new()
 	cam.alvo = j
@@ -293,10 +258,10 @@ func test_reaparece_fora_da_camera() -> bool:
 
 	# Preso numa caixa fechada -> reaparece fora da vista
 	m.tempo_preso_reaparecer = 0.5
-	_criar_caixa(cena, Vector3(0.0, 1.5, -10.0), Vector3(4.0, 3.0, 0.4))
-	_criar_caixa(cena, Vector3(0.0, 1.5, -6.0), Vector3(4.0, 3.0, 0.4))
-	_criar_caixa(cena, Vector3(-2.0, 1.5, -8.0), Vector3(0.4, 3.0, 4.0))
-	_criar_caixa(cena, Vector3(2.0, 1.5, -8.0), Vector3(0.4, 3.0, 4.0))
+	Caixa.criar(cena, Vector3(0.0, 1.5, -10.0), Vector3(4.0, 3.0, 0.4))
+	Caixa.criar(cena, Vector3(0.0, 1.5, -6.0), Vector3(4.0, 3.0, 0.4))
+	Caixa.criar(cena, Vector3(-2.0, 1.5, -8.0), Vector3(0.4, 3.0, 4.0))
+	Caixa.criar(cena, Vector3(2.0, 1.5, -8.0), Vector3(0.4, 3.0, 4.0))
 	m.global_position = Vector3(0.0, 0.05, -8.0)
 	m.reset_physics_interpolation()
 	await _avancar(80)

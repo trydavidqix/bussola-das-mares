@@ -1,11 +1,11 @@
 extends SceneTree
-## godot --headless --fixed-fps 60 --path . --script res://tests/test_duo.gd
+## godot --headless --fixed-fps 60 --path jogos/bussola --script res://tests/test_duo.gd
 
 const _Entradas := preload("res://player/input_actions.gd")
 const _Jogador := preload("res://player/player.gd")
 const _Camera := preload("res://player/camera.gd")
-const _Companheiro := preload("res://companion/companion.gd")
-const _Dupla := preload("res://duo/duo.gd")
+const _Companheiro := preload("res://characters/companion/companion.gd")
+const _Dupla := preload("res://characters/duo/duo.gd")
 
 var feitos: int = 0
 var falhas: int = 0

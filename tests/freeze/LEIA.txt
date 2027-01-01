@@ -1,0 +1,12 @@
+﻿Caça a travamentos da demo
+Cópia adaptada de testes/robo. Usar ../prova.py trava-demo <id> --com integrador,demo --extra sobre/testes/trava/fila
+No lote congelado, pacote substitui a pasta extra e repõe os arquivos da cópia inicial que mudaram.
+fila/extra.sh usa perfis separados e seis processos por vez. Teclado, sem renderização.
+controle percorre a história e envia a notificação de fechamento ao gravador da viagem.
+salvoN abre outro processo com essa gravação, confirma Continuar e joga o trecho.
+AVANCO ou fim do trecho comprova a retomada. Apenas etapa=27-titulo comprova a viagem inteira.
+bloqueio espera no percurso do guia. agua nada e volta. fuga se afasta e volta.
+troca tenta Q a cada etapa. tudo combina movimento e ações. pausa envia Esc e tenta retomar.
+INPUT e POS usam quadros de física. A semente rege as esperas do robô.
+Uma parada do robô pede análise de posições, objetivo e personagem controlado.
+O limite do vigia é diagnóstico. Para confirmar um travamento, tentar outras posições por 60 s e repetir.

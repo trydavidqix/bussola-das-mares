@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://5swboovmdwva"
-path="res://.godot/imported/casa_4.glb-5b90cdc4bb569aa95fdca7d0f0bb56ea.scn"
+path="res://.godot/imported/casa_4.glb-b504dbc1cab64a5a4f5f4d4698118046.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/casa_4.glb"
-dest_files=["res://.godot/imported/casa_4.glb-5b90cdc4bb569aa95fdca7d0f0bb56ea.scn"]
+dest_files=["res://.godot/imported/casa_4.glb-b504dbc1cab64a5a4f5f4d4698118046.scn"]
 
 [params]
 

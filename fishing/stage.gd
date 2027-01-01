@@ -7,6 +7,8 @@ var lugar_cesto := Vector3(.37,.015,2.96)
 var descanso := Vector3(-.535,.035,1.39)
 var elenco: Array[CharacterBody3D] = []
 var origem: Vector3
+var eixo := Basis.IDENTITY
+var giro := 0.0
 var vila: Node3D
 var camera: Camera3D
 const Vara := preload("rod.gd")
@@ -32,6 +34,9 @@ var tempo := 0.0
 func ligar(dono: Node3D, jogador: Jogador, lugar: Marker3D) -> void:
 	origem = lugar.global_position
 	vila = jogador.get_parent()
+	if "lotes" in vila and lugar.name == &"pier":
+		eixo = vila.lotes.dock.global_basis
+		giro = eixo.get_euler().y
 	elenco = [jogador,vila.get_parent().get_node("AvoPescador"),vila.mico]
 	if camera:
 		return
@@ -39,7 +44,7 @@ func ligar(dono: Node3D, jogador: Jogador, lugar: Marker3D) -> void:
 	dono.add_child(camera)
 	camera.fov = 46
 	camera.near = .035
-	cesto = origem + lugar_cesto
+	cesto = origem + eixo*lugar_cesto
 	var o := Oficina.new()
 	o.cesto(cesto,.262,.315)
 	o.tubo(cesto+Vector3.UP*.316,cesto+Vector3.UP*.318,.217,"532c21",18)
@@ -73,8 +78,8 @@ func iniciar() -> void:
 		b.set_physics_process(false)
 		b.velocity = Vector3.ZERO
 		# Quem ainda vem longe aparece no comeco do pier, atras da camera: a pesca nunca fica a espera.
-		if b != elenco[0] and (b.global_position-origem-ALVOS[elenco.find(b)]).length() > 9.0:
-			b.global_position = Vector3(origem.x+ALVOS[elenco.find(b)].x,origem.y,origem.z-5.8)
+		if b != elenco[0] and (b.global_position-origem-eixo*ALVOS[elenco.find(b)]).length() > 9.0:
+			b.global_position = origem+eixo*Vector3(ALVOS[elenco.find(b)].x,0,-5.8)
 			b.reset_physics_interpolation()
 	tempo = 0
 	pronto = false
@@ -85,24 +90,26 @@ func chegar(dt: float) -> bool:
 	var todos := true
 	for i in 3:
 		var b = elenco[i]
-		var alvo: Vector3 = origem + ALVOS[i]
-		var delta: Vector3 = alvo - b.global_position
-		if b.global_position.z < 5. and absf(b.global_position.x-origem.x)>.64:
-			delta = Vector3(origem.x,b.global_position.y,4.14)-b.global_position
-		elif b.global_position.z < 6.37:
-			delta = Vector3(origem.x,origem.y,6.45)-b.global_position
+		var alvo: Vector3 = origem + eixo*ALVOS[i]
+		var local: Vector3 = eixo.inverse()*(b.global_position-origem)
+		var delta: Vector3 = eixo.inverse()*(alvo-b.global_position)
+		if local.z < -11.3 and absf(local.x)>.64:
+			delta = Vector3(0,local.y,-12.16)-local
+		elif local.z < -9.93:
+			delta = Vector3(0,0,-9.85)-local
 		var ritmo: float = [2.4,1.63,3.8][i]
 		# Primeiro alinhar cada um à sua faixa para não atravessar o cesto ou os postes.
 		if delta.z>1.3 and absf(delta.x)>.15:
 			delta.z = minf(delta.z,absf(delta.x)*1.38)
+		delta = eixo*delta
 		var andar := delta.length() > .02
 		if andar:
 			todos = false
 			b.global_position = b.global_position.move_toward(b.global_position+delta, ritmo*dt)
-			if b.global_position.z<=6.45: b.position.y=vila.altura(b.position.x,b.position.z)
+			if local.z<=-9.85: b.position.y=vila.altura(b.position.x,b.position.z)
 		else: b.global_position = alvo
 		b.velocidade_plana = ritmo if andar else 0.0
-		b.angulo_frente = lerp_angle(b.angulo_frente,atan2(-delta.x,-delta.z) if andar else PI,1-exp(-10*dt))
+		b.angulo_frente = lerp_angle(b.angulo_frente,atan2(-delta.x,-delta.z) if andar else PI+giro,1-exp(-10*dt))
 		b.corpo.rotation.y = b.angulo_frente
 		match i:
 			0: b.estado = Jogador.Estado.ANDANDO if andar else Jogador.Estado.PARADO
@@ -115,6 +122,7 @@ func chegar(dt: float) -> bool:
 		camera.reset_physics_interpolation()
 		cronometro = 0.0
 		for pose in poses:
+			pose.segurar = 0.0
 			pose.influence = 0.0
 			pose.active = true
 		for vara in varas: vara.visible = false
@@ -124,6 +132,9 @@ func chegar(dt: float) -> bool:
 func chao_mico() -> float: return origem.y
 
 func agua(p: Vector3) -> Vector3:
+	if vila.has_node("Mar/Ondas") and "lotes" in vila:
+		p.y = vila.get_node("Mar/Ondas").nivel(p)
+		return p
 	# A malha da enseada interpola as ondas entre amostras de 1600/201 m.
 	var passo := 1600.0/201.0
 	var a := (p.x+800)/passo
@@ -165,40 +176,49 @@ func atualizar(dt: float, l: Lance) -> void:
 	avo.puxar = .045+.048*sin(tempo*1.82)+festa*.24
 	avo.aceno = festa*(.68+.32*cos(t*8))
 	avo.acao = .25+avo.aceno*.56
-	elenco[0].corpo.rotation.y = PI+.04+1.09*largar
-	if com_avo: elenco[1].corpo.rotation.y = PI+.13-.95*festa-.37*largar
+	elenco[0].corpo.rotation.y = PI+giro+.04+1.09*largar
+	if com_avo: elenco[1].corpo.rotation.y = PI+giro+.13-.95*festa-.37*largar
 	# O olhar do mico segue a boia. Dois pulinhos quando o peixe chega.
 	var mico = elenco[2]
 	var q := absf(sin(minf(t*7,2*PI))) if fase==&"mostra" else 0.0
 	mico.global_position.y = chao_mico() + .257*q
 	mico.estado = Companheiro.Estado.PULANDO if q>0 else Companheiro.Estado.SENTADO
-	mico.corpo.rotation.y = lerp_angle(mico.corpo.rotation.y,PI+.093+1.24*exibir,1-exp(-dt*7))
+	mico.corpo.rotation.y = lerp_angle(mico.corpo.rotation.y,PI+giro+.093+1.24*exibir,1-exp(-dt*7))
 	if not pronto and cronometro > .04: pronto = true
 	if not pronto: return
-	for vara in varas: vara.visible = true
+	# O modificador calcula a pega inteira antes de o esqueleto misturar a pose.
+	for i in varas.size():
+		varas[i].visible = poses[i].influence >= 1.0 and poses[i].pega != Vector3.ZERO
 	var v := varas[0]
 	var vg := varas[1] if com_avo else v
 	var base := menino.pega
 	# Ao mostrar o peixe, a vara repousa nas tábuas ao lado direito.
 	var pouso := smoothstep(.05,.54,salto) if fase == &"salto" else exibir
-	var apoio := origem + descanso
+	var apoio := origem + eixo*descanso
 	var altura := .324+.017*sin(tempo*2.6)+1.39*tras-.38*solavanco+.85*vigor
 	var arco := .075+.05*tras+.35*solavanco+1.50*vigor
-	v.inclinar(base.lerp(apoio,pouso), lerpf(altura,.035,pouso),-.092+.077*pouso,lerpf(arco,.019,pouso))
-	if com_avo: vg.inclinar(avo.pega,.236+avo.puxar*.49-.37*exibir,.39+.64*exibir,.16+.15*avo.puxar)
-	if com_avo: vg.estender(agua(origem+Vector3(2.69,0,8.17)) + Vector3.UP*.05,0,.32)
-	mar = origem + Vector3(-.67,0,6.53+l.carga*2.53)
+	menino.eixo_cana = Basis(Vector3.UP,giro-.092+.077*pouso)*Basis(Vector3.RIGHT,-lerpf(altura,.035,pouso))*Vector3.BACK
+	v.inclinar(base.lerp(apoio,pouso), lerpf(altura,.035,pouso),giro-.092+.077*pouso,lerpf(arco,.019,pouso))
+	menino.cabo = v.bambu.global_transform
+	menino.segurar = 1.0-pouso
+	if com_avo:
+		vg.inclinar(avo.pega,.236+avo.puxar*.49-.37*exibir,giro+.39+.64*exibir,.16+.15*avo.puxar)
+		avo.cabo = vg.bambu.global_transform
+		avo.eixo_cana = avo.cabo.basis.z
+		avo.segurar = 1.0
+	if com_avo: vg.estender(agua(origem+eixo*Vector3(2.69,0,8.17)) + Vector3.UP*.05,0,.32)
+	var lance := Vector3(-.67,0,6.53+l.carga*2.53)
 	if fase==&"luta" or fase==&"salto":
-		mar.z = lerpf(mar.z,origem.z+4.49,l.progresso)
-		mar.x += .54*sin(t*3)*sin(PI*l.progresso)
-	mar = agua(mar)
+		lance.z = lerpf(lance.z,4.49,l.progresso)
+		lance.x += .54*sin(t*3)*sin(PI*l.progresso)
+	mar = agua(origem+eixo*lance)
 	centro = mar + Vector3.UP*.044
 	var pre := v.ponta-Vector3.UP*(1.07+.13*tras)
 	if fase in [&"pronto",&"carrega"]:
 		centro = pre
 	elif fase == &"lanca":
 		var u := smoothstep(.055,Lance.TEMPO_AR,t)
-		var no_ar := origem+Vector3(-.65,.82,4.7)
+		var no_ar := origem+eixo*Vector3(-.65,.82,4.7)
 		centro = pre.lerp(no_ar,smoothstep(0,.27,t)).lerp(centro,u)+Vector3.UP*5.9*u*(1-u)
 	elif fase == &"morde":
 		centro.y += -.182+.106*cos(12*t)
@@ -211,7 +231,7 @@ func atualizar(dt: float, l: Lance) -> void:
 		var fim := smoothstep(.32,.94,t) if fase == &"cesto" else 0.
 		peixe.position = mar.lerp(centro_maos,a) + Vector3.UP*6.47*a*(1-a)
 		peixe.position = peixe.position.lerp(cesto+Vector3.UP*.347,fim)+Vector3.UP*.39*fim*(1-fim)
-		peixe.rotation = Vector3(0,-1.23*(1.-smoothstep(.59,.98,a))+.15*largar, .42*(1.-a)*sin(t*5.)+.035*cos(tempo*7))
+		peixe.rotation = Vector3(0,giro-1.23*(1.-smoothstep(.59,.98,a))+.15*largar, .42*(1.-a)*sin(t*5.)+.035*cos(tempo*7))
 		if fase==&"salto":
 			centro = peixe.position.lerp(mar,smoothstep(.03,.46,salto))
 	v.estender(centro,l.tensao if fase==&"luta" else 0.,.04 if fase in [&"luta",&"carrega",&"pronto"] else .17)
@@ -237,8 +257,8 @@ func _enquadrar(dt: float,l: Lance) -> void:
 		alvo = Vector3(.04,.79,2.73)
 		zoom = 39.
 	var k := 1.-exp(-dt*5.8)
-	camera.global_position = camera.global_position.lerp(origem+olho,k)
-	olhar = olhar.lerp(origem+alvo,k)
+	camera.global_position = camera.global_position.lerp(origem+eixo*olho,k)
+	olhar = olhar.lerp(origem+eixo*alvo,k)
 	camera.look_at(olhar)
 	camera.fov = lerpf(camera.fov,zoom,k)
 

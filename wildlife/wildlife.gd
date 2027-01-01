@@ -479,6 +479,7 @@ func _atualizar_rajada(dt: float) -> void:
 		_rajada_espera -= dt
 		if _rajada_espera <= 0.0:
 			_rajada_tempo = 3.6
+			if SomDaCena.instancia and SomDaCena.instancia.exterior(): SomDaCena.tocar("rajada",_pos_foco(),-9.0)
 			_rajada_espera = _rng.randf_range(5.5, 11.0)
 
 
@@ -878,6 +879,7 @@ func _atualizar_caranguejos(dt: float, foco: Vector3) -> void:
 					var ang: float = _rng.randf_range(0.0, TAU)
 					_car_dir[i] = Vector2(cos(ang), sin(ang))
 					_car_estado[i] = 1
+					if dist2 < 9.0: SomDaCena.tocar("caranguejo",p,-5.0)
 					_car_timer[i] = _rng.randf_range(0.7, 2.0)
 			elif est == 1 or est == 2:
 				_car_timer[i] -= dt
@@ -1443,13 +1445,15 @@ func _malha_caranguejo() -> ArrayMesh:
 		var ombro: Vector3 = Vector3(s * 0.060, 0.048, -0.044)
 		var cotovelo: Vector3 = Vector3(s * (0.088 + 0.012 * esc_p), 0.046, -0.068 - 0.008 * esc_p)
 		var pulso: Vector3 = Vector3(s * (0.072 + 0.014 * esc_p), 0.052, -0.092 - 0.014 * esc_p)
-		var pts_br: Array[Vector3] = [ombro, cotovelo, pulso]
-		var raios_br: Array[float] = [0.012 * esc_p, 0.013 * esc_p, 0.014 * esc_p]
-		var cores_br: Array[Color] = [cor_pata_base, cor_borda, cor_borda]
-		_add_tubo_suave(st, pts_br, raios_br, cores_br, uvs_zero3, 5, false)
+		# O último anel fica dentro da palma, inclusive na pinça menor.
+		var centro_palma: Vector3 = pulso + Vector3(-s * 0.012 * esc_p, 0.004 * esc_p, -0.018 * esc_p)
+		var pts_br: Array[Vector3] = [ombro, cotovelo, pulso, centro_palma]
+		var raios_br: Array[float] = [0.012 * esc_p, 0.013 * esc_p, 0.014 * esc_p, 0.010 * esc_p]
+		var cores_br: Array[Color] = [cor_pata_base, cor_borda, cor_borda, cor_borda]
+		var uvs_br: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO]
+		_add_tubo_suave(st, pts_br, raios_br, cores_br, uvs_br, 5, false)
 
 		var rot_palma: Basis = Basis(Vector3.UP, s * 0.45) * Basis(Vector3.RIGHT, -0.15)
-		var centro_palma: Vector3 = pulso + Vector3(-s * 0.012 * esc_p, 0.004 * esc_p, -0.018 * esc_p)
 		var fn_palma: Callable = func(_lp: Vector3, d: Vector3) -> Color:
 			return cor_borda.lerp(cor_pinca_clara, smoothstep(-0.3, 0.7, -d.y) * 0.45 + smoothstep(0.1, 0.9, -d.z) * 0.35)
 		_add_elipsoide_suave(

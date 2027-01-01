@@ -174,6 +174,7 @@ func _process(delta: float) -> void:
 			_animando = false
 			_aberta = true
 			abriu.emit()
+			SomDaCena.tocar("maleta",global_position)
 	else:
 		# Tampa fecha suavemente até u = 0.82; fechos trancam nos 18% finais.
 		var ut: float = clampf(u / 0.82, 0.0, 1.0)

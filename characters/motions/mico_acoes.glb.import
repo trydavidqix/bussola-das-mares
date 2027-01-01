@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://ci3mpls7owe35"
-path="res://.godot/imported/mico_acoes.glb-d62d864d9c0544a1231d96e11f69c000.scn"
+path="res://.godot/imported/mico_acoes.glb-2e0b2e8ec689af4e46bf5f16b7261fc5.scn"
 
 [deps]
 
 source_file="res://characters/motions/mico_acoes.glb"
-dest_files=["res://.godot/imported/mico_acoes.glb-d62d864d9c0544a1231d96e11f69c000.scn"]
+dest_files=["res://.godot/imported/mico_acoes.glb-2e0b2e8ec689af4e46bf5f16b7261fc5.scn"]
 
 [params]
 

@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bc53q3f4ee4dg"
-path="res://.godot/imported/vila_forja.glb-e8440e07e1b72c7c5bf4925bcf5e7229.scn"
+path="res://.godot/imported/vila_forja.glb-6730841873b555698fbc8e1297fe1ba8.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/vila_forja.glb"
-dest_files=["res://.godot/imported/vila_forja.glb-e8440e07e1b72c7c5bf4925bcf5e7229.scn"]
+dest_files=["res://.godot/imported/vila_forja.glb-6730841873b555698fbc8e1297fe1ba8.scn"]
 
 [params]
 

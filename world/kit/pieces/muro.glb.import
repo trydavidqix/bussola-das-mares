@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bvynip3dhs66"
-path="res://.godot/imported/muro.glb-c93fcf1bc5064ff5f6e514dc240564b7.scn"
+path="res://.godot/imported/muro.glb-793b2278e7fa66cc64a6881b58f68dfb.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/muro.glb"
-dest_files=["res://.godot/imported/muro.glb-c93fcf1bc5064ff5f6e514dc240564b7.scn"]
+dest_files=["res://.godot/imported/muro.glb-793b2278e7fa66cc64a6881b58f68dfb.scn"]
 
 [params]
 

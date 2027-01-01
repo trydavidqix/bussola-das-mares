@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c8f71u0lg6sie"
-path="res://.godot/imported/vila_farol.glb-f941fcb20179bf8b6aeaa2197d89fa46.scn"
+path="res://.godot/imported/vila_farol.glb-28d84ff7352e518b259a6d22def22548.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/vila_farol.glb"
-dest_files=["res://.godot/imported/vila_farol.glb-f941fcb20179bf8b6aeaa2197d89fa46.scn"]
+dest_files=["res://.godot/imported/vila_farol.glb-28d84ff7352e518b259a6d22def22548.scn"]
 
 [params]
 

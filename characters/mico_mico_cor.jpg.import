@@ -3,18 +3,18 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cn0cj4seixyqb"
-path="res://.godot/imported/mico_mico_cor.jpg-83175f53a56a50010e62d8c02a82821c.ctex"
+path="res://.godot/imported/mico_mico_cor.jpg-fcadd17b525baf512917c0d48dfc14cc.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "93bf4fdd32279eeac2d1b3cb04a8c939"
+"md5": "530ba2520dc085eea50b5fef71aef78f"
 }
 
 [deps]
 
 source_file="res://characters/mico_mico_cor.jpg"
-dest_files=["res://.godot/imported/mico_mico_cor.jpg-83175f53a56a50010e62d8c02a82821c.ctex"]
+dest_files=["res://.godot/imported/mico_mico_cor.jpg-fcadd17b525baf512917c0d48dfc14cc.ctex"]
 
 [params]
 

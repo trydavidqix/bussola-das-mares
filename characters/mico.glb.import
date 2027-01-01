@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://k4e37t6w7ixm"
-path="res://.godot/imported/mico.glb-05dc5c2bec7b4f8295328b3f8798032c.scn"
+path="res://.godot/imported/mico.glb-cd501f9443faf4c2fd4c2ec35fc8bd8f.scn"
 
 [deps]
 
 source_file="res://characters/mico.glb"
-dest_files=["res://.godot/imported/mico.glb-05dc5c2bec7b4f8295328b3f8798032c.scn"]
+dest_files=["res://.godot/imported/mico.glb-cd501f9443faf4c2fd4c2ec35fc8bd8f.scn"]
 
 [params]
 

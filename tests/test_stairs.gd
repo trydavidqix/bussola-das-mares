@@ -1,5 +1,5 @@
 extends SceneTree
-## Vozes, escada, livro de brasoes e decisao de partir. Sala de ensaio enquanto a verdadeira nao existe.
+## Vozes, escada, livro de brasoes e decisao de partir.
 var falhas := 0
 var contas := 0
 var p: Node
@@ -31,24 +31,18 @@ func foto(nome: String) -> void:
 	await RenderingServer.frame_post_draw; root.get_texture().get_image().save_jpg("%s/%s.jpg" % [pasta, nome], .92)
 
 
-func _ensaio() -> PackedScene:
-	var s := Node3D.new()
-	for m: Array in [["menino", Vector3(0, 2, 2)], ["mico", Vector3(.7, 2, 2)], ["mae", Vector3(0, 0, -2)], ["visita", Vector3(1.4, 0, -2.4)], ["quarto", Vector3(0, 2, 3)], ["livro", Vector3(-2, 1, -1)]]:
-		var k := Marker3D.new(); k.name = m[0]; k.position = m[1]; s.add_child(k); k.owner = s
-	for c: Array in [["cam_ombro", Vector3(.4, 3.4, 4.4), Vector3(.7, .8, -2)], ["cam_mae", Vector3(1.0, 1.5, .2), Vector3(0, 1.3, -2)], ["cam_visita", Vector3(.2, 1.5, -.2), Vector3(1.4, 1.4, -2.4)], ["cam_rostos", Vector3(.35, 2.9, .2), Vector3(.35, 2.6, 2)], ["cam_livro", Vector3(-1.2, 1.8, .8), Vector3(-2, 1.2, -1)]]:
-		var k := Camera3D.new(); k.name = c[0]; k.transform = Transform3D(Basis.looking_at(c[2] - c[1]), c[1]); s.add_child(k); k.owner = s
-	var e := PackedScene.new(); e.pack(s); s.free(); return e
-
-
 func _initialize() -> void:
 	for a: String in OS.get_cmdline_user_args(): if "/" in a: pasta = a
 	p = load("res://story/opening.tscn").instantiate(); root.add_child(p); await process_frame; p.pulou = true
 	while p.em_cena: await process_frame
 	await quadros(30); p._anoitece(); await quadros(3)
-	n = load("res://story/night.gd").new(); n.historia = p; var falsa: bool = not ResourceLoader.exists(n.SALA_CASA)
-	if falsa: print("sala de ensaio"); ver(p.noite == null, "sem as pecas, a historia acaba onde acabava"); n.escada.cena = _ensaio()
-	if not ResourceLoader.exists("res://characters/capitao.glb"): n.escada.capitao_glb = "avo-pescador"
-	p.add_child(n); await quadros(3); n.anoitecer(); await espera(func() -> bool: return not n._falando, "a noite comeca")
+	n = p.noite
+	ver(n != null, "a história precisa da casa, da taverna e do capitão originais")
+	if n == null:
+		p.queue_free(); await quadros(3); quit(1); return
+	ver(n.escada.cena.resource_path == n.SALA_CASA, "cena da casa à noite")
+	ver(n.escada.capitao_glb == "capitao" and FileAccess.file_exists("res://characters/capitao.glb"), "capitão da história")
+	await espera(func() -> bool: return not n._falando, "a noite comeca")
 	ver(n.modo == "vozes" and "porta" in p.tela.alvo.text, "manda escutar: " + p.tela.alvo.text); ver(n.pista() == "", "longe da porta nao ha convite")
 	var m: CharacterBody3D = p.vila.menino; var o: Vector3 = p.vila.origem_quarto
 	Input.action_press(&"mover_tras"); await espera(func() -> bool: return n.pista() == "escada", "anda ate a porta", 400); await quadros(60); Input.action_release(&"mover_tras")

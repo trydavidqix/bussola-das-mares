@@ -1,7 +1,21 @@
 extends "res://world/village/painter.gd"
 
+## Moveis a medida do menino (1,25 m): peca, lugar e giro
+const MOVEIS:=[
+	[preload("furniture/cama.glb"),Vector3(2.87,0,3.1),0.0],
+	[preload("furniture/mesa.glb"),Vector3(-3.68,0,2.4),PI*.5],
+	[preload("furniture/cadeira.glb"),Vector3(-2.98,0,2.32),-1.38],
+]
+const TAMPO:=.722
+
+var _faces_moveis := PackedVector3Array()
+
+func _guardar_faces(inicio:int) -> void:
+	for i in range(inicio,ix.size()):
+		_faces_moveis.append(v[ix[i]])
+
 func montar(pai:Node3D) -> void:
-	mat=pintar(preload("window.gdshader"))
+	mat=pintar(preload("res://wildlife/sky/oil_lamp.gdshader"))
 	# Piso de réguas e tábuas do forro, saída a norte.
 	for i in 34:
 		for j in 3:
@@ -57,19 +71,35 @@ func montar(pai:Node3D) -> void:
 		bola(q,Vector3(.067,.064,.117),P)
 		fio([q,q+Vector3(.16,-.43,-.082),q+Vector3(0,-.584,-.114),q+Vector3(-.175,-.44,-.058),q],.023,OURO)
 		bola(q-Y*.586-Z*.162,Vector3(.153,.213,.105),AZ if i==0 else MEL)
+	na_mesa(Vector3(-2.764,1.01,.968),Vector3(-3.86,TAMPO,2.56))
 	for i in 4:
 		local(Vector3(-2.98+i*.136,1.21,.977),Basis(Z,.352*i))
 		bola(O,Vector3(.126,.184,.078),PANO if i%2 else "ef865f")
 		volta()
 	torno(Vector3(-2.764,1.01,.968),[0,.134,.081,.198,.196,.274],AZ)
-	enchimento(Vector3(1.113,.107,2.443),Vector3(.508,.094,.352),"b43c28")
-	enchimento(Vector3(.77,.059,2.283),Vector3(.366,.053,.272),AZ)
+	volta()
+	enchimento(Vector3(1.292,.092,2.535),Vector3(.508,.094,.352),"b43c28")
+	enchimento(Vector3(.377,.051,2.414),Vector3(.366,.053,.272),AZ)
 	# A beirada das telhas da varanda continua fora da janela.
 	local(Vector3(3.27,-.344,6.91),-.076)
 	telhado(O,4.63,2.995,1.076,.251)
 	chamine(Vector3(-1.696,.625,-.35),1.171,.539)
 	volta()
 	juntar(pai,"Sotao")
+	# O bau e o cesto fazem parte do lote. A rede acima deles fica livre.
+	var forma:=ConcavePolygonShape3D.new()
+	forma.set_faces(_faces_moveis)
+	var corpo:StaticBody3D=pai.paredes
+	corpo.shape_owner_add_shape(corpo.create_shape_owner(corpo),forma)
+	for m in MOVEIS:
+		var o:Node3D=m[0].instantiate()
+		o.position=m[1]
+		o.rotation.y=m[2]
+		pai.add_child(o)
+		for parte:MeshInstance3D in o.find_children("*","MeshInstance3D",true,false):
+			var dono:=corpo.create_shape_owner(parte)
+			corpo.shape_owner_set_transform(dono,corpo.global_transform.affine_inverse()*parte.global_transform)
+			corpo.shape_owner_add_shape(dono,parte.mesh.create_trimesh_shape())
 	var luz:=OmniLight3D.new()
 	luz.light_color=Color("ffcc98")
 	luz.omni_attenuation=.42
@@ -80,18 +110,8 @@ func montar(pai:Node3D) -> void:
 
 func cama() -> void:
 	# +X é a esquerda de quem olha a janela.
-	var p:=Vector3(2.87,0,2.37)
-	caixa(p+Y*.44,Vector3(1.84,.165,3.55),P,.045)
-	caixa(p+Vector3(0,.99,1.62),Vector3(1.84,1.17,.18),MEL,.084)
-	for i in [-1,1]:
-		for j in [-1,1]:
-			var h:=1.61 if j>0 else .92
-			var b:=p+Vector3(i*.892,0,j*1.648)
-			tubo(b,b+Y*h,.104,P)
-			bola(b+Y*h,Vector3.ONE*.14,MEL)
-			caixa(b+Vector3(0,.517,-j*.78),Vector3(.121,.27,1.57),MEL,.032)
-	roupa_cama(p)
 	rede(Vector3(3.93,2.17,3.12),Vector3(1.849,3.366,4.07),1.025)
+	var inicio:=ix.size()
 	var b:=Vector3(1.339,.02,3.331)
 	caixa(b+Y*.31,Vector3(1.09,.605,.83),P,.043)
 	for i in [-1,1]:
@@ -108,11 +128,15 @@ func cama() -> void:
 	for i in 4:
 		enchimento(b+Vector3(i*.218-.325,.631,-.262),Vector3(.169,.117+.042*sin(i*8),.252),[AZ,PANO,"b42a22","ffcb76"][i])
 		caixa(b+Vector3(i*.218-.325,.491,-.476),Vector3(.238,.33,.06),[AZ,PANO,"b42a22","ffcb76"][i],.024)
+	_guardar_faces(inicio)
+
+# Encolhe o que estava na escrivaninha antiga e assenta-o na nova. Fecha com volta().
+func na_mesa(antes:Vector3,agora:Vector3,t:=.42) -> void:
+	local(agora-antes*t,Basis.IDENTITY.scaled(Vector3.ONE*t))
 
 func escrivaninha() -> void:
-	mesa(Vector3(-2.74,0,2.38),1.832,3.5,1.02)
-	banqueta(Vector3(-1.569,0,1.76))
 	# Maquete do barco, cartas náuticas e bússola.
+	na_mesa(Vector3(-2.84,1.04,3.17),Vector3(-3.7,TAMPO,2.88))
 	local(Vector3(-2.84,1.04,3.17),-.46)
 	caixa(Vector3(0,.085,0),Vector3(.51,.17,.22),ESC,.035)
 	for i in [-1,1]:
@@ -123,10 +147,19 @@ func escrivaninha() -> void:
 	dupla([Vector3(.145,.3,0),Vector3(.128,.966,0),Vector3(.59,.336,0)],PANO)
 	fio([Vector3(-.56,.227,0),Vector3(.08,1.06,0),Vector3(.596,.25,0)],.008,OURO)
 	volta()
+	volta()
+	na_mesa(Vector3(-2.476,1.022,2.198),Vector3(-3.66,TAMPO,2.4))
 	carta(Vector3(-2.476,1.033,2.198),-.176,.958)
+	volta()
+	na_mesa(Vector3(-2.332,1.03,1.46),Vector3(-3.6,TAMPO,2.12))
 	carta(Vector3(-2.332,1.066,1.46),.217,.812)
+	volta()
+	na_mesa(Vector3(-3.144,1.031,1.725),Vector3(-3.88,TAMPO,1.84))
 	candeeiro()
+	volta()
+	na_mesa(Vector3(-2.089,1.07,1.203),Vector3(-3.5,TAMPO,1.83),.38)
 	bussola()
+	volta()
 	local(Vector3(-4.11,1.321,3.54),PI*.5)
 	for i in 5: argola(Vector3(0,0,.043*i),.31+.012*sin(i*3),.038,"c38242",23)
 	for i in 4: argola(Vector3(.014,-.148,.057*i),.218,.026,OURO,20)
@@ -139,16 +172,20 @@ func escrivaninha() -> void:
 	tubo(Z*.123,Z*.243,.209,MEL,16)
 	volta()
 	var b:=Vector3(-1.735,0,3.553)
+	var inicio:=ix.size()
 	vaso(b,1.345)
+	_guardar_faces(inicio)
 	for i in 4:
 		tubo(b+Y*.66,b+Vector3(.303-i*.186,1.3+sin(i*4)*.21,.031*i),.071,PANO)
 	viga(b+X*.297,b+Vector3(-.82,3.022,.31),.036,P)
 	fio([b+Vector3(-.82,3.022,.31),b+Vector3(-.438,2.23,.164),b+Vector3(-.392,1.63,.081)],.01,OURO)
 	bola(b+Vector3(-.392,1.63,.081),Vector3(.079,.131,.079),"c42b15")
+	inicio=ix.size()
 	corda(Vector3(-1.43,.227,2.96),.31,5)
 	local(Vector3(-1.423,.363,3.045),Basis(X,-.37))
 	for i in 5: argola(-Z*i*.051,.306-.01*i,.034,ESC if i%2 else "cd8444",23)
 	volta()
+	_guardar_faces(inicio)
 
 func miudezas() -> void:
 	camada=6
@@ -157,18 +194,19 @@ func miudezas() -> void:
 		for k in [0,.082,.135]:
 			caixa(Vector3(.15,.033,-.19+j*(1.249-k)),Vector3(2.48,.006,.024),AZ if k==0 else PANO)
 	# Cordel e duas rolhas esquecidas entre a cama e o tapete.
-	fio([Vector3(.905,.032,2.273),Vector3(.48,.029,2.08),Vector3(.41,.026,1.875),Vector3(.504,.028,1.787),Vector3(.36,.03,1.517)],.011,PANO)
-	for z in [1.51,2.276]: tubo(Vector3(.31,.062,z),Vector3(.443,.062,z+.022),.059,MEL)
+	fio([Vector3(.299,.05,2.062),Vector3(.195,.009,1.965),Vector3(.09,.009,1.815),Vector3(.192,.009,1.719),Vector3(.255,.05,1.517)],.011,PANO)
+	for z in [1.51,2.052]: tubo(Vector3(.227,.057,z),Vector3(.36,.057,z+.022),.059,MEL)
 	for i in 19:
 		var x:=i*.131-1.024
 		caixa(Vector3(x,.017,-.19),Vector3(.13,.027,2.6),[PANO,AZ,AZ,ANIL,PANO][i%5])
 		for j in [-1,1]: tubo(Vector3(x,.017,j*1.3-.19),Vector3(x+.023,.025,j*1.442-.19),.021,PANO,5)
 	camada=-1
+	var inicio:=ix.size()
 	cesto(Vector3(1.751,0,-.033),.34,.426)
-	for i in 9:
-		bola(Vector3(1.75+cos(i*4)*.18,.444+.085*sin(i),.17*sin(i*4)),Vector3(.137,.101,.092),PANO if i%2 else "fb9771",6)
-	bota(Vector3(1.246,0,1.52),Basis(Y,-.605))
-	bota(Vector3(.825,.158,1.649),Basis(Y,-1.082)*Basis(Z,1.49))
+	preload("res://story/mess_pieces.gd").roupas_cesto(self,Vector3(1.751,0,-.033),.34,.426)
+	_guardar_faces(inicio)
+	bota(Vector3(1.332,-.004,1.71),Basis(Y,-.605))
+	bota(Vector3(.953,.14,1.696),Basis(Y,-1.082)*Basis(Z,1.49))
 	# Pequena tartaruga com rodas.
 	local(Vector3(-1.31,0,.427),-.6)
 	bola(Y*.15,Vector3(.238,.175,.161),MEL)
@@ -212,41 +250,6 @@ func enchimento(p:Vector3,tam:Vector3,tom:String) -> void:
 	costura.append(costura[0])
 	fio(costura,.012,variar(tom,.81))
 	camada=fibra_antes
-
-func dobra(i:int,j:int) -> Vector3:
-	var z:=j/21.0
-	var u:=i/32.0
-	var x:=maxf(-.967,1.055-2.85*u)
-	var y:=1.026+.031*sin(11*z+5*u)+.019*sin(21*u+z)
-	var canto:=smoothstep(.597,.754,u)
-	y-=.096*canto+maxf(0,u-.709)*1.95
-	x+=canto*(.032*sin(19*z+.51)+.018*cos(32*z)+.039*(.8-u))
-	return Vector3(x,y,-.235-z*1.196+.04*sin(10*u+z))
-
-func roupa_cama(p:Vector3) -> void:
-	camada=6
-	enchimento(p+Y*.647,Vector3(.899,.217,1.665),"dda672")
-	enchimento(p+Y*.805,Vector3(.935,.166,1.643),"fff3d5")
-	local(p+Vector3(-.06,.998,1.121),Basis(Y,-.16)*Basis(X,-.52))
-	enchimento(O,Vector3(.768,.192,.517),"ffebc7")
-	volta()
-	# Lençol virado por cima da manta e almofada menor.
-	local(p+Vector3(.446,.99,.677),Basis(Y,.39)*Basis(X,-.3))
-	enchimento(O,Vector3(.465,.138,.371),"efc99c")
-	volta()
-	local(p)
-	for i in 32:
-		for j in 21:
-			var cor_m:="28518a"
-			if j in [1,2,6,12,17,18,20]: cor_m="ffebc6"
-			elif j in [3,16]: cor_m="6085a4"
-			dupla([dobra(i,j),dobra(i+1,j),dobra(i+1,j+1),dobra(i,j+1)],variar(cor_m,.95+.095*sin(j*.91+i*.36)))
-		for j in [0,21]: tubo(dobra(i,j),dobra(i+1,j),.023,PANO)
-	for j in 22:
-		var a:=dobra(32,j)
-		tubo(a,a-Y*(.079+.024*sin(j))-.018*X,.017,PANO,5)
-	volta()
-	camada=-1
 
 func bota(p:Vector3,g:Basis) -> void:
 	local(p,g)

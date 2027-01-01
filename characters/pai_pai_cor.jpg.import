@@ -3,18 +3,18 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cp5bfsdwsphs0"
-path="res://.godot/imported/pai_pai_cor.jpg-3c7d927232f9870ac5a5a9c3fa79d87c.ctex"
+path="res://.godot/imported/pai_pai_cor.jpg-6f0bb1260b382e0cd99055c29f85edcd.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "3fa5e9611f19d44c448c8306df457fb2"
+"md5": "64cc191f85b23fd78e53dfb7c7a49214"
 }
 
 [deps]
 
 source_file="res://characters/pai_pai_cor.jpg"
-dest_files=["res://.godot/imported/pai_pai_cor.jpg-3c7d927232f9870ac5a5a9c3fa79d87c.ctex"]
+dest_files=["res://.godot/imported/pai_pai_cor.jpg-6f0bb1260b382e0cd99055c29f85edcd.ctex"]
 
 [params]
 

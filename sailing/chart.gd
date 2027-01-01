@@ -56,6 +56,7 @@ var luz_lanterna: float = 1.0
 
 var _destino_mundo: Vector2 = Vector2.ZERO
 var _tem_destino: bool = false
+var mostrar_brasao := true
 
 var _progresso: float = 0.0
 var _zoom_visual: float = 1.0
@@ -64,6 +65,9 @@ var _cursor_mundo: Vector2 = Vector2.ZERO
 var _cursor_inicializado: bool = false
 var _tempo: float = 0.0
 var _aviso_cheio: float = 0.0
+var caixa_fala: Control
+var _dica_apagar := 0.0
+var _explicou_apagar := false
 
 # Conversao mundo <-> mapa base (preenche ~80% da area util)
 var _mundo_min: Vector2 = Vector2(-220.0, -220.0)
@@ -114,6 +118,7 @@ var _seg_tmp: PackedVector2Array = PackedVector2Array([Vector2.ZERO, Vector2.ZER
 
 
 func _ready() -> void:
+	efeito.connect(func(id): SomDaCena.tocar(id))
 	layer = 12
 	_montar_ui()
 	_atualizar_layout(true)
@@ -130,9 +135,6 @@ func abrir() -> void:
 		_raiz.visible = true
 	_sincronizar_botoes_atuais()
 	_atualizar_rotulos()
-	if not _cursor_inicializado:
-		_cursor_mundo = (_mundo_min + _mundo_max) * 0.5
-		_cursor_inicializado = true
 	abriu.emit()
 	efeito.emit(&"papel_abrir")
 
@@ -141,6 +143,7 @@ func fechar() -> void:
 	if not aberta:
 		return
 	aberta = false
+	_fim_apagar()
 	fechou.emit()
 	efeito.emit(&"papel_fechar")
 
@@ -198,6 +201,10 @@ func definir_cursor_mundo(pos_mundo: Vector2) -> void:
 func marcar(pos_mundo: Vector2) -> bool:
 	if marcas.size() >= MAX_MARCAS:
 		_aviso_cheio = 0.65
+		if aberta and not _explicou_apagar:
+			_explicou_apagar = true
+			_dica_apagar = 3.5
+			_atualizar_rotulos()
 		efeito.emit(&"carvao_cheio")
 		if _tela_marcas != null:
 			_tela_marcas.queue_redraw()
@@ -216,6 +223,7 @@ func apagar_marca(indice: int) -> bool:
 	if indice < 0 or indice >= marcas.size():
 		return false
 	marcas.remove_at(indice)
+	_fim_apagar()
 	_mapa_sujo = true
 	efeito.emit(&"carvao_apagar")
 	if _tela_mapa != null:
@@ -225,20 +233,22 @@ func apagar_marca(indice: int) -> bool:
 	return true
 
 
-func apagar_marca_proxima(pos_mundo: Vector2, raio_mundo: float = -1.0) -> bool:
-	var raio: float = raio_mundo
-	if raio <= 0.0:
-		raio = 32.0 / maxf(_escala_r * _zoom_visual, 0.01)
+func _marca_proxima(pos_mundo: Vector2, raio_mundo: float = -1.0) -> int:
+	# O desenho da carta comprime cada eixo em uma proporção diferente.
+	var raio := raio_mundo if raio_mundo > 0.0 else 32.0
+	var escala := Vector2.ONE if raio_mundo > 0.0 else Vector2(_escala_x, _escala_y) * _zoom_visual
 	var melhor_i: int = -1
 	var melhor_d2: float = raio * raio
 	for i: int in marcas.size():
-		var d2: float = marcas[i].distance_squared_to(pos_mundo)
+		var d2 := ((marcas[i] - pos_mundo) * escala).length_squared()
 		if d2 <= melhor_d2:
 			melhor_d2 = d2
 			melhor_i = i
-	if melhor_i >= 0:
-		return apagar_marca(melhor_i)
-	return false
+	return melhor_i
+
+
+func apagar_marca_proxima(pos_mundo: Vector2, raio_mundo: float = -1.0) -> bool:
+	return apagar_marca(_marca_proxima(pos_mundo, raio_mundo))
 
 
 func alternar_marca_no_cursor() -> bool:
@@ -247,13 +257,10 @@ func alternar_marca_no_cursor() -> bool:
 	return marcar(_cursor_mundo)
 
 
-func limpar_marcas() -> void:
-	marcas.clear()
-	_mapa_sujo = true
-	if _tela_mapa != null:
-		_tela_mapa.queue_redraw()
-	if _tela_marcas != null:
-		_tela_marcas.queue_redraw()
+func _fim_apagar() -> void:
+	if _dica_apagar > 0.0:
+		_dica_apagar = 0.0
+		_atualizar_rotulos()
 
 
 func estado() -> Dictionary:
@@ -267,6 +274,7 @@ func estado() -> Dictionary:
 
 
 func repor(d: Dictionary) -> void:
+	_fim_apagar()
 	marcas.clear()
 	if d.has("marcas") and d["marcas"] is Array:
 		var origem_lista: Array = d["marcas"] as Array
@@ -377,6 +385,9 @@ func passo(delta: float) -> void:
 
 	if _aviso_cheio > 0.0:
 		_aviso_cheio = maxf(0.0, _aviso_cheio - dt)
+	if _dica_apagar > 0.0 and not (caixa_fala and caixa_fala.visible):
+		if _dica_apagar <= dt: _fim_apagar()
+		else: _dica_apagar -= dt
 
 	var alvo: float = 1.0 if aberta else 0.0
 	var vel: float = (1.0 / TEMPO_ABRIR) if aberta else (1.0 / TEMPO_FECHAR)
@@ -390,6 +401,9 @@ func passo(delta: float) -> void:
 			return
 
 	_atualizar_layout(false)
+	_atualizar_visual_desdobra()
+	if _mapa_sujo and not _cursor_inicializado:
+		_reconstruir_geometria()
 	_processar_entradas(dt)
 
 	var alvo_z: float = ZOOM_ESCALAS[nivel_zoom]
@@ -398,7 +412,6 @@ func passo(delta: float) -> void:
 		_zoom_visual = alvo_z
 
 	_atualizar_pan()
-	_atualizar_visual_desdobra()
 
 	if _tela_mapa != null:
 		_tela_mapa.queue_redraw()
@@ -514,17 +527,17 @@ func _montar_ui() -> void:
 
 	_tela_mapa = Control.new()
 	_tela_mapa.name = "DesenhoMapa"
-	_tela_mapa.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_tela_mapa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tela_mapa.draw.connect(_desenhar_mapa)
 	_recorte_mapa.add_child(_tela_mapa)
+	_tela_mapa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	_tela_marcas = Control.new()
 	_tela_marcas.name = "CamadaMarcas"
-	_tela_marcas.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_tela_marcas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tela_marcas.draw.connect(_desenhar_marcas)
 	_recorte_mapa.add_child(_tela_marcas)
+	_tela_marcas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	_barra_rotulos = Label.new()
 	_barra_rotulos.name = "RotulosCarta"
@@ -563,10 +576,6 @@ func _atualizar_layout(forcar: bool) -> void:
 	var marg_base: float = alt * 0.115
 	_recorte_mapa.position = Vector2(marg_x, marg_top)
 	_recorte_mapa.size = Vector2(larg - marg_x * 2.0, alt - marg_top - marg_base)
-	_tela_mapa.position = Vector2.ZERO
-	_tela_mapa.size = _recorte_mapa.size
-	_tela_marcas.position = Vector2.ZERO
-	_tela_marcas.size = _recorte_mapa.size
 
 	# Rodape com 28 px a 1080p (proporcional em 720p)
 	var tam_rodape: int = maxi(16, int(round(28.0 * _escala_res)))
@@ -625,6 +634,10 @@ func _atualizar_visual_desdobra() -> void:
 func _atualizar_rotulos() -> void:
 	if _barra_rotulos == null:
 		return
+	if _dica_apagar > 0.0 and not (caixa_fala and caixa_fala.visible):
+		var botao: String = ["E", "X", "□", ""][aparelho_atual]
+		_barra_rotulos.text = "Apague uma marca para fazer outra" if aparelho_atual == APARELHO_TOQUE else "[%s] Apagar a marca apontada" % botao
+		return
 	var txt_lupa: String = "Aproximar" if nivel_zoom < 2 else "Ver tudo"
 	match aparelho_atual:
 		APARELHO_XBOX:
@@ -632,7 +645,7 @@ func _atualizar_rotulos() -> void:
 		APARELHO_PS:
 			_barra_rotulos.text = "[△] Guardar   •   [□] Marcar / Apagar   •   [R1 / L1] %s" % txt_lupa
 		APARELHO_TOQUE:
-			_barra_rotulos.text = "Toque no mapa para marcar ou apagar   •   Belisque para aproximar"
+			_barra_rotulos.text = "Você pode marcar o mapa e apagar as marcas"
 		_:
 			_barra_rotulos.text = "[M] Guardar   •   [E / Clique] Marcar ou apagar   •   [R / Roda] %s" % txt_lupa
 
@@ -678,8 +691,11 @@ func _calcular_enquadramento(r_int: Rect2) -> void:
 	var centro_alvo: Vector2 = r_int.get_center()
 	_origem_mapa = centro_alvo - Vector2(centro_mundo.x * _escala_x, centro_mundo.y * _escala_y)
 
-	_mundo_min = min_c - Vector2(span_x * 0.25, span_y * 0.25)
-	_mundo_max = max_c + Vector2(span_x * 0.25, span_y * 0.25)
+	# A lupa acompanha o carvão. A cruz precisa caber também na folha sem zoom.
+	var margem := Vector2.ONE * clampf(22.0 * _escala_res, 12.0, 32.0)
+	var escala := Vector2(_escala_x, _escala_y)
+	_mundo_min = (r_int.position + margem - _origem_mapa) / escala
+	_mundo_max = (r_int.end - margem - _origem_mapa) / escala
 
 
 func _mundo_para_base(p_mundo: Vector2) -> Vector2:
@@ -798,12 +814,7 @@ func _desenhar_marcas() -> void:
 
 
 func _tem_marca_perto(pos_mundo: Vector2) -> bool:
-	var raio: float = 32.0 / maxf(_escala_r * _zoom_visual, 0.01)
-	var r2: float = raio * raio
-	for m: Vector2 in marcas:
-		if m.distance_squared_to(pos_mundo) <= r2:
-			return true
-	return false
+	return _marca_proxima(pos_mundo) >= 0
 
 
 func _reconstruir_geometria() -> void:
@@ -945,6 +956,7 @@ func _reconstruir_geometria() -> void:
 
 	if idx_destino >= 0 or _tem_destino:
 		_construir_faca_riscada(pos_dest_px + Vector2(-raio_dest_px * 0.18, -raio_dest_px * 0.08), clampf(raio_dest_px * 0.88, 32.0, 56.0))
+	if mostrar_brasao and (idx_destino >= 0 or _tem_destino):
 		var esc_b: float = clampf(46.0 * _escala_res, 26.0, 52.0)
 		var lado_b: float = 1.0 if (pos_dest_px.x + raio_dest_px + esc_b * 1.9 < r_int.end.x) else -1.0
 		var pos_brasao: Vector2 = pos_dest_px + Vector2(lado_b * (raio_dest_px + esc_b * 0.92), -raio_dest_px * 0.12)

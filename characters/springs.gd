@@ -1,7 +1,7 @@
 class_name Molas
 extends SkeletonModifier3D
 
-const _Vento := preload("res://boat/wind.gd")
+const _Vento := preload("res://sailing/boat/wind.gd")
 
 @export_group("Cadeias")
 @export var prefixos: PackedStringArray = PackedStringArray(["cauda", "cabelo", "lenco"])

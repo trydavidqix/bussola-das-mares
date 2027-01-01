@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://yjombvl8w63v"
-path="res://.godot/imported/cesto.glb-b570daa56faae72106b27298f70ccafa.scn"
+path="res://.godot/imported/cesto.glb-30b90dc8e3682d8cb6f206288d091c9f.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/cesto.glb"
-dest_files=["res://.godot/imported/cesto.glb-b570daa56faae72106b27298f70ccafa.scn"]
+dest_files=["res://.godot/imported/cesto.glb-30b90dc8e3682d8cb6f206288d091c9f.scn"]
 
 [params]
 

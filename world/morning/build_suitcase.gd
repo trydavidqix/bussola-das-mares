@@ -7,12 +7,10 @@ const Pintor := preload("res://world/village/painter.gd")
 # Dimensões externas da maleta: 0,46 x 0,30 x 0,17 m.
 const LARG := 0.460
 const PROF := 0.300
-const ALT_TOTAL := 0.170
 const ALT_CAIXA := 0.118
 const ALT_TAMPA := 0.052
 const ESP_PAREDE := 0.012
 const Y_BANDEJA := 0.068 # Topo do feltro onde as peças assentam.
-const Y_TETO_INTERNO := 0.158
 
 # Paleta dedicada (tons quentes envelhecidos compatíveis com painter.gd).
 const MAD_EXT := "8d512b"

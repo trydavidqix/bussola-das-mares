@@ -1,6 +1,7 @@
 extends RefCounted
 ## Coordenadas locais da sala. Em exploração, sobe junto à parede da porta.
 var sala:Node3D
+var orbita := preload("res://player/manual_orbit.gd").new()
 var cam:Camera3D
 var mira:=Vector3.ZERO
 var obstrucao:=0.
@@ -8,6 +9,7 @@ var obstrucao:=0.
 func montar(s:Node3D) -> void:
 	sala=s
 	cam=s.camera
+	cam.add_child(orbita)
 
 func olhar(de:Vector3,para:Vector3,fov:float,k:=1.) -> void:
 	cam.position=cam.position.lerp(de,k)
@@ -17,6 +19,7 @@ func olhar(de:Vector3,para:Vector3,fov:float,k:=1.) -> void:
 	if k>=1.: cam.reset_physics_interpolation()
 
 func seguir(b:Jogador,dt:float) -> void:
+	if orbita.atualizar(b,dt,3.8): return
 	var p:=sala.to_local(b.global_position)
 	var distancia:=maxf(.086,minf(6.584-p.z,3.92))
 	var alto:=1.-smoothstep(.3,3.3,distancia)

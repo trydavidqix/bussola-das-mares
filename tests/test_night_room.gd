@@ -24,7 +24,7 @@ func iniciar():
 		root.mode=Window.MODE_WINDOWED
 		root.size=Vector2i(1920,1080)
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	sala=load("res://house/night_room.tscn").instantiate()
+	sala=load("res://world/house/night_room.tscn").instantiate()
 	root.add_child(sala)
 	sala.preparar()
 	await physics_frame

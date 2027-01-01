@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c1qu6cuw1jl4y"
-path="res://.godot/imported/saco.glb-d07fe07504af5c57ce7839f066eaa3cd.scn"
+path="res://.godot/imported/saco.glb-943a23a11af991a96690697027c8df79.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/saco.glb"
-dest_files=["res://.godot/imported/saco.glb-d07fe07504af5c57ce7839f066eaa3cd.scn"]
+dest_files=["res://.godot/imported/saco.glb-943a23a11af991a96690697027c8df79.scn"]
 
 [params]
 

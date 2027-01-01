@@ -29,6 +29,8 @@ var _omni_lanterna: OmniLight3D = null
 var _angulo_feixe: float = 0.0
 
 func _ready() -> void:
+	if not longe:
+		add_to_group(&"ilha_farol")
 	var porta_corpo := _criar_corpo_porta()
 	var obra := OBRA.new()
 	var refs: Dictionary = obra.montar(self, porta_corpo, longe)
@@ -38,6 +40,41 @@ func _ready() -> void:
 	_criar_luz_e_feixe()
 	_criar_colisoes()
 	_atualizar_estado_luz()
+
+# Consulta s? de desembarque. A colis?o por pedra preserva os acessos
+# ? arca e ao cais, mas n?o cobre todas as sali?ncias desenhadas.
+var _faces_costa := PackedVector3Array()
+var _celulas_costa: Dictionary[Vector2i, Array] = {}
+
+
+func _indexar_costa() -> void:
+	var pedras := get_node("Penhascos") as MeshInstance3D
+	_faces_costa = pedras.transform * pedras.mesh.get_faces()
+	for i in range(0, _faces_costa.size(), 3):
+		var a := _faces_costa[i]
+		var b := _faces_costa[i + 1]
+		var c := _faces_costa[i + 2]
+		for x in range(floori(minf(a.x, minf(b.x, c.x))), floori(maxf(a.x, maxf(b.x, c.x))) + 1):
+			for z in range(floori(minf(a.z, minf(b.z, c.z))), floori(maxf(a.z, maxf(b.z, c.z))) + 1):
+				_celulas_costa.get_or_add(Vector2i(x, z), []).append(i)
+
+
+func piso_exposto(piso: Vector3, raio: float) -> bool:
+	if _faces_costa.is_empty():
+		_indexar_costa()
+	var centro := to_local(piso)
+	for desvio: Vector3 in [Vector3.ZERO, Vector3.RIGHT, Vector3.LEFT, Vector3.FORWARD, Vector3.BACK]:
+		var p := centro + desvio * raio
+		var celula := Vector2i(floori(p.x), floori(p.z))
+		var folga := 0.045 if desvio == Vector3.ZERO else 0.12
+		for i: int in _celulas_costa.get(celula, []):
+			var acima = Geometry3D.segment_intersects_triangle(
+				p + Vector3.UP * 16.0, p + Vector3.UP * folga,
+				_faces_costa[i], _faces_costa[i + 1], _faces_costa[i + 2])
+			if acima != null:
+				return false
+	return true
+
 
 func _process(delta: float) -> void:
 	if feixe_pivo == null:

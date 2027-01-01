@@ -1,6 +1,7 @@
 class_name Ator
 extends Node3D
 ## Personagem de cena: sem fisica, so corpo, animacao, pose e olhos. Anda para -Z, como no jogo.
+const Adulto = preload("res://characters/cast/adult.gd")
 var corpo: ModeloPersonagem
 var pose := PoseAlvo.new()
 var anim: AnimationPlayer
@@ -8,17 +9,25 @@ var passada := 0.7
 
 
 static func criar(glb: String, palpebra: Color, passo: float) -> Ator:
-	var a := Ator.new(); a.corpo = ModeloPersonagem.new(); a.corpo.modelo = load("res://characters/%s.glb" % glb); a.corpo.cor_palpebra = palpebra; a.passada = passo; a.name = glb
+	var a := Ator.new(); a.corpo = Adulto.new() if glb in Adulto.Medidas.RIG else ModeloPersonagem.new()
+	if a.corpo is Adulto: a.corpo.id = glb
+	else: a.corpo.modelo = load("res://characters/%s.glb" % glb)
+	a.corpo.cor_palpebra = palpebra; a.passada = passo; a.name = glb
 	a.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; a.add_child(a.corpo); return a
 
 
 func _ready() -> void:
-	corpo.esqueleto.add_child(pose); anim = corpo.find_children("*", "AnimationPlayer", true, false)[0]; toca(&"parado")
-	var e: Skeleton3D = corpo.esqueleto; passada = Animador.PASSOS[&"andar"] * e.get_bone_global_rest(e.find_bone(&"coxaE")).origin.y / Animador.PERNA_MOLDE
+	corpo.esqueleto.add_child(pose)
+	if corpo is Adulto: corpo._movimento.acompanhar_pose(pose)
+	anim = corpo.find_children("*", "AnimationPlayer", true, false)[0]; toca(&"parado")
+	var e: Skeleton3D = corpo.esqueleto; passada = Animador.PASSOS[&"andar"] * e.get_bone_global_rest(OssosBussola.id(e,&"coxaE")).origin.y / Animador.PERNA_MOLDE
+	if corpo is Adulto: passada = corpo.passo(&"andar")
+	elif OssosBussola.ual(e): passada = Animador.passos_do(corpo)[&"andar"]
 
 
 func toca(clipe: StringName, ritmo := 1.0, mistura := 0.3) -> void:
-	anim.play(clipe, mistura, ritmo)
+	if corpo is Adulto: corpo.tocar(clipe,ritmo,mistura)
+	else: anim.play(clipe, mistura, ritmo)
 
 
 func dormir(sim: bool) -> void:
@@ -35,6 +44,8 @@ func de_pe(onde: Vector3, para: Vector3) -> void:
 
 
 func posar(p: Dictionary, tempo := 0.0) -> void:
+	if corpo is Adulto and corpo.id == "mestre" and p.has(&"bracoD") and not p.has(&"bracoE"):
+		corpo.equipar_martelo()
 	pose.alvo = p
 	if tempo <= 0.0: pose.peso = 1.0
 	else: create_tween().tween_property(pose, "peso", 1.0, tempo).set_trans(Tween.TRANS_SINE)
@@ -42,7 +53,7 @@ func posar(p: Dictionary, tempo := 0.0) -> void:
 
 ## Com as pernas dobradas o corpo desce ate os pes tocarem outra vez no chao
 func assenta() -> void:
-	var e: Skeleton3D = corpo.esqueleto; var o := func(n: StringName) -> Vector3: return e.get_bone_global_rest(e.find_bone(n)).origin
+	var e: Skeleton3D = corpo.esqueleto; var o := func(n: StringName) -> Vector3: return e.get_bone_global_rest(OssosBussola.id(e,n)).origin
 	var quadril: Vector3 = o.call(&"coxaE"); var joelho: Vector3 = o.call(&"canelaE"); var pe: Vector3 = o.call(&"peE")
 	var alto: float = -((pose.alvo[&"coxaE"] as Vector3).normalized().y * quadril.distance_to(joelho) + (pose.alvo[&"canelaE"] as Vector3).normalized().y * joelho.distance_to(pe))
 	corpo.position.y = -(quadril.y - pe.y - alto)
@@ -54,6 +65,6 @@ func solta(tempo := 0.4) -> void:
 
 ## Anda em linha reta ate ao ponto, com o passo certo para nao patinar
 func anda(ate: Vector3, vel: float) -> Tween:
-	var d := ate - position; var t := d.length() / vel; toca(&"andar", vel / passada * anim.get_animation(&"andar").length)
+	var d := ate - position; var t := d.length() / vel; toca(&"andar", vel / passada * (1.03333 if corpo is Adulto else anim.get_animation(&"andar").length))
 	var g := rotation.y; rotation.y = lerp_angle(g, atan2(-d.x, -d.z), 1.0)
 	var w := create_tween(); w.tween_property(self, "position", ate, t); w.tween_callback(toca.bind(&"parado")); return w

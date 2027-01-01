@@ -3,18 +3,18 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://w8g2ouox6t3f"
-path="res://.godot/imported/menino_menino_cor.jpg-507cd3fb80d012d943767c3a3b36a468.ctex"
+path="res://.godot/imported/menino_menino_cor.jpg-1a5d060df242f710384df1bd0f00c609.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "f24777d9ae2091c20079f285038d8fbe"
+"md5": "213710f2903a0078d5866e3a9fcbd25f"
 }
 
 [deps]
 
 source_file="res://characters/menino_menino_cor.jpg"
-dest_files=["res://.godot/imported/menino_menino_cor.jpg-507cd3fb80d012d943767c3a3b36a468.ctex"]
+dest_files=["res://.godot/imported/menino_menino_cor.jpg-1a5d060df242f710384df1bd0f00c609.ctex"]
 
 [params]
 

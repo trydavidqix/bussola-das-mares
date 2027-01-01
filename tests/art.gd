@@ -10,7 +10,7 @@ func iniciar():
     DirAccess.make_dir_recursive_absolute(pasta)
     var porto:Node3D=load("res://world/harbour.tscn").instantiate()
     root.add_child(porto)
-    var hora:=preload("res://sky/time_of_day.gd").new()
+    var hora:=preload("res://wildlife/sky/time_of_day.gd").new()
     var v:Node3D=porto.vila
     for j in 22: await physics_frame
     for b in [v.menino,v.mico]:

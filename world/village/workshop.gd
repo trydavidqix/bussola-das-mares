@@ -76,8 +76,24 @@ func malha() -> ArrayMesh:
 	ix.clear()
 	return m
 
+var _sambura:=Vector3.INF
+
 func juntar(pai:Node3D,nome:String,dist:=0.0,sombra:=true) -> MeshInstance3D:
 	var o:=MeshInstance3D.new()
+	# O palco antigo inclui uma tampa e um aro extra no lote Sambura.
+	if nome=="Sambura" and _sambura.is_finite():
+		v.clear(); ns.clear(); col.clear(); ix.clear()
+		torto=0
+		_vime(_sambura,.262,.315)
+		var cesta:=preload("res://world/village/fishing_basket.gd").new()
+		cesta.fundo=_sambura
+		o.free()
+		o=cesta
+	elif nome=="Malha" and pai.name==&"Rede" and get_script().resource_path=="res://story/hammock.gd":
+		v.clear(); ns.clear(); col.clear(); ix.clear()
+		torto=0
+		preload("res://world/village/veranda_hammock.gd").desenhar(self)
+	_sambura=Vector3.INF
 	o.name=nome
 	o.mesh=malha()
 	if not sombra: o.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -583,7 +599,65 @@ func corda(p:Vector3,raio:float,n:=5) -> void:
 	for i in n: argola(Z*.041*i,raio+.008*sin(i*3),.028,"d6964c",16)
 	volta()
 
+## Uma seção compartilhada entre passos evita tampas e frestas nas curvas.
+func _voltas(centro:Vector3, raio:float, bitola:float, passos:int, voltas:int, subida:float, tinta:String) -> void:
+	var anterior:=[]
+	for i in passos*voltas+1:
+		var t:=float(i)/passos
+		var d:=X*cos(TAU*t)+Z*sin(TAU*t)
+		var meio:=centro+d*raio+Y*subida*t
+		var atual:=[]
+		for j in 6:
+			var a:=TAU*j/6
+			atual.append(meio+bitola*(d*cos(a)+Y*sin(a)))
+		if i>0:
+			for j in 6:
+				var k:=(j+1)%6
+				var tom:=tinta if j<3 else "b97438"
+				face([anterior[j],atual[j],atual[k],anterior[k]],tom,atual[j]-meio)
+		elif subida!=0: face(atual,tinta,-Z)
+		anterior=atual
+	if subida!=0: face(anterior,tinta,Z)
+
+func _vime(p:Vector3,r:float,h:float) -> void:
+	local(p)
+	# Disco baixo, com talas cruzadas que terminam sob o primeiro fiado.
+	var apoio:=minf(0,1.087-p.y) if is_equal_approx(r,.262) or is_equal_approx(r,.371) else 0.0
+	torno(O,[apoio,r*.76,.032*h,r*.77],"a95627",40)
+	for lado in 2:
+		local(Y*h*(.0325+.0005*lado),Basis(Y,PI*.5*lado))
+		for i in range(-6,7):
+			var z:=i*.11*r
+			var x:=sqrt(.76*.76*r*r-z*z)
+			face([Vector3(-x,0,z-.032*r),Vector3(x,0,z-.032*r),Vector3(x,0,z+.032*r),Vector3(-x,0,z+.032*r)],"d59243" if lado else "bd7133",Y)
+		volta()
+	# Cada fiado alterna por dentro e por fora dos doze montantes.
+	for j in 10:
+		var baixo:=[]
+		var alto:=[]
+		for i in 49:
+			var a:=TAU*i/48
+			var d:=X*cos(a)+Z*sin(a)
+			var ondula:=.044*cos(6*a+j*PI)
+			var t:=.013+.097*j+.005*sin(3*a+j*.6)
+			baixo.append(d*r*(.76+.216*t+ondula)+Y*h*t)
+			alto.append(d*r*(.78+.216*t+ondula)+Y*h*(t+.093))
+		for i in 48:
+			var q:=[baixo[i],baixo[i+1],alto[i+1],alto[i]]
+			var fora:Vector3=baixo[i]-Y*baixo[i].y
+			face(q,"d59243" if j%2==0 else "a95627",fora)
+			face(q,"b97438" if j%2==0 else "954923",-fora)
+	for i in 12:
+		var d:=X*cos(i*PI/6)+Z*sin(i*PI/6)
+		tubo(d*r*.76+Y*h*.018,d*r*.976+Y*h*.975,r*.035,"e7af63",5)
+	_voltas(Y*h*.98,r*.973,r*.075,48,1,0,"f9c066")
+	volta()
+
 func cesto(p:Vector3,r:float,h:float) -> void:
+	if v.is_empty() and is_equal_approx(r,.262) and is_equal_approx(h,.315): _sambura=p
+	if is_equal_approx(r,.392) and is_equal_approx(h,.603):
+		_vime(p,r,h)
+		return
 	local(p)
 	torno(O,[0,r*.76,h*.85,r,h,r],"a95627",12)
 	for i in 5: tubo(Y*(.04+i*.195)*h,Y*(.102+i*.195)*h,r*(.79+.061*i),"d59243",12)
@@ -612,5 +686,5 @@ func peixe(p:Vector3,s:float,c:Variant) -> void:
 	for i in [-1,1]:
 		bola(Vector3(.221,.038,i*.098),Vector3.ONE*.036,ESC,6)
 		bola(Vector3(-.44,i*.083,0),Vector3(.113,.091,.058),c,6)
-		dupla([Vector3(-.14,.122,0),Vector3(-.21,.244,0),Vector3(.1,.161,0)],c)
+	dupla([Vector3(-.14,.122,0),Vector3(-.21,.244,0),Vector3(.1,.161,0)],c)
 	volta()

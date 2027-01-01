@@ -3,7 +3,7 @@ extends SceneTree
 ## Testes headless do livro de brasoes.
 ## Sai com quit(1) se qualquer verificacao falhar e quit(0) se tudo passar.
 
-const LivroScript := preload("res://book/book.gd")
+const LivroScript := preload("res://player/book/book.gd")
 
 var _falhas: int = 0
 var _acertos: int = 0

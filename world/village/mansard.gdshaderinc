@@ -20,6 +20,23 @@ float mancha(vec3 pt) {
 float contato(vec2 centro,vec2 raio) {
 	return 1.0-smoothstep(.67,1.27,length((p.xz-centro)/raio));
 }
+uniform vec4 atores[4];
+float sombra_quarto(){
+	float sombra=0.;
+	for(int i=0;i<4;i++){
+		vec4 a=atores[i];
+		if(a.w<=0.) continue;
+		vec2 desloc=p.xz-a.xz;
+		float altura=max(0.,a.y-p.y);
+		float t=clamp(dot(desloc,vec2(.318,-1.))/1.101-altura/.554,0.,a.w*3.1);
+		vec2 eixo=vec2(.318,-1.)*(altura/.554+t);
+		float raio=a.w*(.76+.18*t);
+		float direta=1.-smoothstep(.48,1.58+altura,length(desloc-eixo)/raio);
+		float contato_pe=1.-smoothstep(.22,1.45+altura,length(desloc)/a.w);
+		sombra=max(sombra,max(.54*direta*(1.-smoothstep(.0,1.6,hora)),.65*contato_pe/(1.+altura*6.)));
+	}
+	return sombra*(1.-smoothstep(.042,.18,p.y));
+}
 void fragment(){
 	float sol=mancha(p);
 	float chao=1.0-smoothstep(.015,.18,p.y);
@@ -42,6 +59,9 @@ void fragment(){
 	EMISSION=mix(EMISSION,mix(tarde,noite,lua)+calor*c*vec3(1.54,.561,.12)+chama*vec3(3.12,1.394,.379),k);
 	vec3 excesso=max(vec3(.0),EMISSION-.435);
 	EMISSION=min(EMISSION,vec3(.435))+excesso/(1.+excesso*3.);
+	float sombra=sombra_quarto();
+	ALBEDO*=1.-sombra;
+	EMISSION*=1.-sombra;
 	ROUGHNESS=1.0;
 }
 void light(){

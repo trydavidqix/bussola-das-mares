@@ -1,28 +1,10 @@
-extends SceneTree
-var n:=0
-var falhas:=0
-var jogo
-var b:Jogador
+extends "res://tests/visit_base.gd"
 var pratos:=0
 var velas:=0
 var finais:=0
 var efeitos:Array[StringName]=[]
 var enquadrado:=true
 
-func _initialize() -> void:
-	call_deferred("_rodar")
-
-func confere(ok:bool,descricao:String) -> void:
-	n+=1
-	if not ok:
-		falhas+=1
-		print("FALHOU ",descricao)
-
-func quadros(k:int) -> void:
-	for i in k: await physics_frame
-
-func local() -> Vector3:
-	return jogo.sala.to_local(b.global_position)
 
 func andar(acao:StringName,quadros_max:int) -> void:
 	Input.action_press(acao)
@@ -36,38 +18,6 @@ func andar(acao:StringName,quadros_max:int) -> void:
 	Input.action_release(acao)
 	await quadros(12)
 
-func apertar() -> void:
-	Input.action_press("agir")
-	await quadros(4)
-	Input.action_release("agir")
-	await quadros(3)
-
-func tecla_voltar() -> void:
-	var e:=InputEventKey.new()
-	e.keycode=KEY_ESCAPE
-	e.pressed=true
-	root.push_input(e,true)
-	await quadros(3)
-	e.pressed=false
-	root.push_input(e,true)
-	await quadros(3)
-
-func controle() -> void:
-	for p in [true,false]:
-		var j:=InputEventJoypadButton.new()
-		j.button_index=JOY_BUTTON_X
-		j.pressed=p
-		Input.parse_input_event(j)
-		await quadros(4)
-
-func tocar(pos:Vector2) -> void:
-	for p in [true,false]:
-		var e:=InputEventScreenTouch.new()
-		e.index=0
-		e.position=pos
-		e.pressed=p
-		root.push_input(e,true)
-		await quadros(3)
 
 func _rodar() -> void:
 	jogo=preload("res://party/party.tscn").instantiate()
@@ -80,7 +30,6 @@ func _rodar() -> void:
 	await quadros(24)
 	confere(jogo.modo=="sala" and jogo.sala.camera.current and b.is_on_floor(),"entrada na sala")
 	confere(jogo.palco.povo.size()==6,"seis figurantes")
-	for f in jogo.palco.povo: confere(f.triangulos>0 and f.triangulos<=6000,"orçamento %d"%f.id)
 	# Caminha da porta até a avó, sem teletransporte.
 	await andar(&"mover_frente",151)
 	await andar(&"mover_direita",56)
@@ -120,6 +69,14 @@ func aniversario() -> void:
 	confere(jogo.modo=="velas" and jogo.sala.acesa and jogo.sala.labaredas.is_visible_in_tree(),"festa ao entardecer")
 	await apertar()
 	await quadros(506)
+	var total:=0
+	var nomes:=[]
+	var custos:={"moradora":7975,"marujo":8000,"mestre":8000,"redeiro":7976,"feirante":7976,"soldado":7976}
+	for f in jogo.palco.povo:
+		confere(f.adulto.id not in nomes and f.triangulos==custos.get(f.adulto.id,-1),"adulto %s"%f.adulto.id)
+		nomes.append(f.adulto.id)
+		total+=f.triangulos
+	confere(total<=60000,"triângulos dos convidados %d"%total)
 	confere(velas==0 and jogo.pista()=="velas","aguarda o sopro sem prazo")
 	await apertar()
 	await quadros(99)

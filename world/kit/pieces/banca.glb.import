@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dk7mi2lqdsuo1"
-path="res://.godot/imported/banca.glb-6cc4750a85219370178afa3bd215970a.scn"
+path="res://.godot/imported/banca.glb-6f7c64af903d08dd6270f198b996f815.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/banca.glb"
-dest_files=["res://.godot/imported/banca.glb-6cc4750a85219370178afa3bd215970a.scn"]
+dest_files=["res://.godot/imported/banca.glb-6f7c64af903d08dd6270f198b996f815.scn"]
 
 [params]
 

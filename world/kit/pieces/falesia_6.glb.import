@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bxx05uhlbyewh"
-path="res://.godot/imported/falesia_6.glb-673159dd13f9e93907d933244da2111f.scn"
+path="res://.godot/imported/falesia_6.glb-b76c745b0ddc9e839de1f82c170ce7e6.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/falesia_6.glb"
-dest_files=["res://.godot/imported/falesia_6.glb-673159dd13f9e93907d933244da2111f.scn"]
+dest_files=["res://.godot/imported/falesia_6.glb-b76c745b0ddc9e839de1f82c170ce7e6.scn"]
 
 [params]
 

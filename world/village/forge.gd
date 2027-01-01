@@ -58,7 +58,7 @@ func fornalha(pai:Node3D,so_fogo:=false) -> void:
 		t.parallel().tween_property(brasa,"position:y",(k-.8)*.49,.242)
 	local(base.origin,base.basis)
 
-func ferramentas() -> void:
+func bigorna() -> void:
 	# Bigorna sobre cepo.
 	local(Vector3(-1.852,0,-.863))
 	torno(O,[0,.494,.55,.411,.61,.422],MEL,13)
@@ -71,6 +71,9 @@ func ferramentas() -> void:
 	caixa(Y*1.074,Vector3(.857,.126,.357),"736770",.026)
 	tubo(Vector3(-.42,1.023,0),Vector3(-.933,1.104,0),.128,"605764",8,.016)
 	volta()
+
+func ferramentas(com_bigorna := true, ancora := Vector3(-4.75,.39,.491), ajuste_x := 0.) -> void:
+	if com_bigorna: bigorna()
 	# Ferros de lareira encostados na cantaria e braçadeira de cobre.
 	for j in 2:
 		var pe:=Vector3(-4.02+.196*j,.017,-1.517)
@@ -80,12 +83,12 @@ func ferramentas() -> void:
 		argola(cabo,.078,.024,FERRO)
 		tubo(pe+Y*.445-X*.072,pe+Y*.494-X*.072,.066,MEL)
 	for i in 4:
-		var p:=Vector3(-1.212+i*.423,2.341,-3.334)
+		var p:=Vector3(-1.212+i*.423+ajuste_x,2.341,-3.334)
 		tubo(p-Y*.64,p+Y*.07,.04,MEL)
 		caixa(p,Vector3(.296,.128,.145),FERRO,.024)
 	for i in 2:
 		for j in 6:
-			local(Vector3(.284+i*.386,2.429-.141*j,-3.328),j%2*1.36)
+			local(Vector3(.284+i*.386+ajuste_x,2.429-.141*j,-3.328),j%2*1.36)
 			argola(O,.099,.022,FERRO,8)
 			volta()
 	# Fole aberto e haste articulada.
@@ -103,7 +106,7 @@ func ferramentas() -> void:
 		tubo(d*.429+Y*.142,d*.542+Y*.702,.013,ESC,5)
 	tubo(Y*.771,Y*.778,.53,"427887",14)
 	volta()
-	local(Vector3(-4.75,.39,.491),-.622)
+	local(ancora,-.622)
 	local(O,Basis(Z,-.236))
 	tubo(Y*-.346,Y*1.316,.064,FERRO)
 	argola(Y*1.417,.12,.033,FERRO)

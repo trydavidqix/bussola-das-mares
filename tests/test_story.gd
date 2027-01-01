@@ -223,14 +223,14 @@ func executar_cena(pular: bool) -> void:
 		else:
 			enviar_tecla(KEY_ESCAPE, false)
 		ver(p.pulou, "cena reconheceu pular pela entrada (%s) em %d quadros" % ["START" if usar_controle else "ESC", segurou])
-	var k := 0
-	var limite := 360 if pular else 60 * 60
-	while p.em_cena and k < limite:
+	var segundos := 0.0
+	var limite := 6.0 if pular else 60.0
+	while p.em_cena and segundos < limite:
 		await process_frame
-		k += 1
-	ver(not p.em_cena, "cena terminou (%s, %.1fs)" % ["pulada" if pular else "inteira", k / 60.0])
+		segundos += p.get_process_delta_time()
+	ver(not p.em_cena, "cena terminou (%s, %.1fs)" % ["pulada" if pular else "inteira", segundos])
 	if not pular:
-		ver(k > 25 * 60, "cena inteira teve duracao real (%.1fs)" % [k / 60.0])
+		ver(segundos > 25.0, "cena inteira teve duracao real (%.1fs)" % segundos)
 	await quadros_fisica(75)
 	ver(p.tela.abertura > 0.999 and not p.tela.olhos.visible and p.tela.preto.color.a < 0.02, "olhos abertos e tela limpa (%.2f, %.2f)" % [p.tela.abertura, p.tela.preto.color.a])
 	ver(p.vila.menino.visible and p.vila.dentro, "menino visivel no quarto")
@@ -258,11 +258,11 @@ func seguir_papai_taverna(correr := false, saltar := false, parar_10s := false, 
 
 	if desvio_errado:
 		# Vai para oeste (direcao oposta a escada) por ~3s e volta
-		var rota_errada: Array[Vector2] = [Vector2(-18.0, -12.0), Vector2(-18.0, -17.0)]
+		var rota_errada: Array[Vector2] = [p.vila.plano("home",-18.0, -12.0), p.vila.plano("home",-18.0, -17.0)]
 		await andar_rota(rota_errada, "direcao_errada_casa", 0.8, 360, correr, saltar)
 		nota("apos desvio errado fora de casa: menino=%s papai=%s dist=%.1f" % [str(m.position), str(pai.position), m.position.distance_to(pai.position)])
 		# Volta para perto do papai
-		await andar_rota([Vector2(-12.0, -11.5), Vector2(pai.position.x, pai.position.z)], "voltar_ao_papai", 2.2, 600, correr, saltar)
+		await andar_rota([p.vila.plano("home",-12.0, -11.5), Vector2(pai.position.x, pai.position.z)], "voltar_ao_papai", 2.2, 600, correr, saltar)
 
 	var ja_parou := false
 	var k := 0
@@ -275,7 +275,7 @@ func seguir_papai_taverna(correr := false, saltar := false, parar_10s := false, 
 			Input.action_press(&"correr")
 
 	while p._guia != null and k < 60 * 55:
-		if parar_10s and not ja_parou and m.position.z > -8.0:
+		if parar_10s and not ja_parou and m.position.z > 26.27:
 			ja_parou = true
 			parar_mov()
 			if correr:
@@ -345,16 +345,16 @@ func seguir_papai_taverna(correr := false, saltar := false, parar_10s := false, 
 func ir_ate_pier(correr := false, saltar := false, desvio_errado := false) -> void:
 	if desvio_errado:
 		# Vai para a forja (leste) e depois volta
-		await andar_rota([Vector2(6.0, 2.5), Vector2(10.0, 1.5), Vector2(2.0, 3.2)], "desvio_forja", 0.9, 900, correr, saltar)
+		await andar_rota([p.vila.plano("smith",6.0, 2.5), p.vila.plano("smith",10.0, 1.5), p.vila.plano("tavern",2.0, 3.2)], "desvio_forja", 0.9, 900, correr, saltar)
 		nota("apos desvio na praca (forja): pos=%s" % str(p.vila.menino.position))
 
 	var rota_pier: Array[Vector2] = [
-		Vector2(-3.5, 3.6),
-		Vector2(-7.2, 3.8),
-		Vector2(-9.9, 4.2),
-		Vector2(-9.9, 6.8),
-		Vector2(-9.8, 12.0),
-		Vector2(-9.8, 16.0),
+		p.vila.plano("tavern",-4,2),
+		Vector2(98,41),
+		p.vila.plano("dock",-10,4),
+		p.vila.plano("dock",-10,6.8),
+		p.vila.plano("dock",-10,12),
+		p.vila.plano("dock",-9.8,16),
 	]
 	var chegou := await andar_rota(rota_pier, "ir_ao_pier", 0.55, 1800, correr, saltar, func() -> bool: return p.pesca != null and p.pesca.perto())
 	# Se estava pulando, espera pousar no chao para perto() ser verdadeiro
@@ -511,7 +511,7 @@ func pescar_um_peixe(com_caderno := false, sair_meio := false, deixar_escapar :=
 	for i in 240:
 		if "Leve" in p.tela.alvo.text:
 			break
-		await process_frame
+		await physics_frame
 	ver("Leve" in p.tela.alvo.text and "vovó" in p.tela.alvo.text, "objetivo final certo: " + p.tela.alvo.text)
 	ver(p.vila.menino.is_physics_processing(), "menino pode andar apos pescar")
 	ver(root.get_camera_3d() == p.vila.camera.camera, "camera orbital voltou apos pescar")
@@ -521,26 +521,26 @@ func pescar_um_peixe(com_caderno := false, sair_meio := false, deixar_escapar :=
 func testar_agua_pier() -> void:
 	var m: CharacterBody3D = p.vila.menino
 	var mico: Companheiro = p.vila.mico
-	# Anda para fora da borda direita (leste, +X) do pier em z~10 para cair na agua
-	await andar_rota([Vector2(-9.8, 10.0), Vector2(-6.5, 10.0)], "cair_na_agua", 0.5, 420, false, false, func() -> bool: return m.estado == Jogador.Estado.NADANDO)
+	# Anda para fora da borda do pier em z local 16 para cair na agua
+	await andar_rota([p.vila.plano("dock",-9.8,16), p.vila.plano("dock",-13.5,16)], "cair_na_agua", 0.5, 420, false, false, func() -> bool: return m.estado == Jogador.Estado.NADANDO)
 	await quadros_fisica(40)
 	ver(m.estado == Jogador.Estado.NADANDO, "entrou em estado NADANDO perto do pier (pos=%s, estado=%d)" % [str(m.position), m.estado])
 	ver(mico.estado == Companheiro.Estado.NAS_COSTAS, "mico subiu nas costas ao nadar (estado=%d)" % mico.estado)
 
-	# Tentativa 1: tentar voltar direto para o pier (x=-10, z=10) nadando e saltando
-	await andar_rota([Vector2(-10.0, 10.0)], "voltar_direto_pier", 0.5, 300, false, true, func() -> bool: return m.estado != Jogador.Estado.NADANDO and m.position.y > 0.8)
+	# Tentativa 1: tentar voltar direto para o pier (x=-10, z=16) nadando e saltando
+	await andar_rota([p.vila.plano("dock",-10,16)], "voltar_direto_pier", 0.5, 300, false, true, func() -> bool: return m.estado != Jogador.Estado.NADANDO and m.position.y > 0.8)
 	var subiu_direto: bool = m.estado != Jogador.Estado.NADANDO and m.position.y > 0.8
 	nota("tentativa voltar direto ao pier: subiu=%s pos=%s estado=%d" % [str(subiu_direto), str(m.position), m.estado])
 
 	await quadros_fisica(60)
 	ver(m.is_on_floor() and m.position.y > 0.9, "subiu ao pier pela beira (pos=%s)" % str(m.position))
 	ver(mico.estado != Companheiro.Estado.NAS_COSTAS, "mico desceu das costas no pier")
-	# segunda queda: agora sai pela escada do cais
-	await andar_rota([Vector2(-6.5, 10.0)], "cair_de_novo", 0.5, 420, false, false, func() -> bool: return m.estado == Jogador.Estado.NADANDO)
+	# segunda queda: agora sai pela praia junto ao cais
+	await andar_rota([p.vila.plano("dock",-13.5,16)], "cair_de_novo", 0.5, 420, false, false, func() -> bool: return m.estado == Jogador.Estado.NADANDO)
 	if true:
-		# Tentativa 2: nadar ate a escada/rampa submersa do cais (x=2, z=9 -> x=2, z=4.2) e voltar ao pier
-		var saiu_rampa := await andar_rota([Vector2(-4.0, 10.0), Vector2(2.0, 9.5), Vector2(2.0, 7.0), Vector2(2.0, 4.0)], "voltar_pela_rampa_cais", 0.7, 1200, false, false, func() -> bool: return m.position.z < 4.5 and m.position.y > 1.2)
-		nota("tentativa voltar pela rampa do cais (x=2): saiu=%s pos=%s estado=%d" % [str(saiu_rampa), str(m.position), m.estado])
+		# Tentativa 2: nadar ate a rampa natural junto ao cais e voltar ao pier
+		var saiu_rampa := await andar_rota([p.vila.plano("dock",-12.2,14), p.vila.plano("dock",-12.2,9.5), p.vila.plano("dock",-12.2,7), p.vila.plano("dock",-12.2,4)], "voltar_pela_rampa_cais", 0.7, 1200, false, false, func() -> bool: return p.vila.lotes.dock.to_local(m.global_position).z < 4.5 and m.position.y > 1.2)
+		nota("tentativa voltar pela rampa do cais (x=-12.2): saiu=%s pos=%s estado=%d" % [str(saiu_rampa), str(m.position), m.estado])
 		ver(saiu_rampa and m.estado != Jogador.Estado.NADANDO, "conseguiu voltar da agua pela rampa do cais (pos=%s)" % str(m.position))
 		await quadros_fisica(30)
 		ver(mico.estado != Companheiro.Estado.NAS_COSTAS, "mico desceu das costas em terra (estado=%d)" % mico.estado)

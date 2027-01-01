@@ -4,7 +4,6 @@ const Figurante=preload("extra.gd")
 const VISITAS := [
 	Vector3(-1.45,0,-.95),Vector3(-2.45,0,-1.1),Vector3(-3.337,0,-.35),
 	Vector3(2.467,0,-1.144),Vector3(3.105,0,-.36),Vector3(3.47,0,.546)]
-const CLIENTES:=[Vector3(-3.55,0,-5.24),Vector3(-2.23,0,1.37),Vector3(2.37,0,.125)]
 ## So os avos: o papai nao aparece na festa e a mamae so chega depois
 const FAMILIA := {"AvoCozinheira":Vector3(.848,0,-.89),"AvoPescador":Vector3(1.727,0,-.931)}
 var porto:Node3D
@@ -26,17 +25,17 @@ func montar(p:Node3D,s:Node3D) -> void:
 	menino=porto.vila.menino
 	mico=porto.vila.mico
 	avo=porto.get_node("AvoCozinheira")
-	sol=porto.vila.get_child(0)
+	sol=porto.vila.find_children("*","DirectionalLight3D",false,false)[0]
 	sombra_menino=sala.sombra(sala,Vector3.ZERO,.71,.505)
 	sombra_avo=sala.sombra(sala,Vector3.ZERO,.89,.655)
 	for p_familia:Vector3 in FAMILIA.values(): sala.sombra(sala.noite,p_familia,.92,.717)
 	for i in 6:
 		var pessoa:=Figurante.new()
 		sala.add_child(pessoa.criar(i))
+		pessoa.corpo.hide()
 		povo.append(pessoa)
 		sala.sombra(pessoa.corpo,Vector3.ZERO,.75,.49)
 		sala.bloco(VISITAS[i]+Vector3.UP*.718,Vector3(.48,1.436,.48),sala.noite)
-	for q:Vector3 in CLIENTES: sala.bloco(q+Vector3.UP*.8,Vector3(.48,1.6,.48),sala.dia)
 
 func _levar(b:CharacterBody3D,p:Vector3,a:float,estado:int=0) -> void:
 	b.set_physics_process(false)
@@ -58,6 +57,8 @@ func entrar() -> void:
 	for b:Morador in porto.moradores:
 		origens[b]=[b.global_position,b.angulo_frente,b.estado,b.olhar_para,b.velocity,b.velocidade_plana,b.is_physics_processing()]
 		b.set_physics_process(false)
+	# Prepara os seis no detalhe médio antes de abrir a festa.
+	for f in povo: f.adulto.forcar=1
 	sala.camera.current=true
 	mico.camera=sala.camera
 	sala.festa(false)
@@ -76,10 +77,10 @@ func dia() -> void:
 func _clientes(festas:bool) -> void:
 	for i in 6:
 		var o:=povo[i].corpo
-		o.visible=festas or i>2
+		o.visible=festas
 		if not o.visible: continue
-		o.position=VISITAS[i] if festas else CLIENTES[i-3]
-		o.rotation.y=atan2(-o.position.x,1.896-o.position.z) if festas else [.36,1.07,-1.2][i-3]
+		o.position=VISITAS[i]
+		o.rotation.y=atan2(-o.position.x,1.896-o.position.z)
 		o.reset_physics_interpolation()
 
 func avo_no_fogao() -> void:
@@ -126,6 +127,7 @@ func animar(t:float,festas:bool,sopro:float) -> void:
 		b.estado=Morador.Estado.ACENANDO if saudar else Morador.Estado.OLHANDO
 
 func devolver() -> void:
+	for f in povo: f.adulto.forcar=-2
 	sol.visible=havia_sol
 	menino.rotation.x=0.
 	for b:Morador in porto.moradores:
@@ -142,12 +144,12 @@ func devolver() -> void:
 	origens.clear()
 	var v:Node3D=porto.vila
 	# Saída pelo arco do meio, além da posição de espera da cozinheira.
-	andar(sala.to_local(v.to_global(Vector3(0,1.66,1.23))))
+	andar(sala.to_local(v.ponto("tavern",0,1.23,.04)))
 	menino.angulo_frente=PI
 	menino.corpo.rotation.y=PI
 	v.camera.set_physics_process(true)
 	v.camera.set_process_unhandled_input(true)
-	v.camera._guinada=0.
+	v.camera._guinada=v.lotes.tavern.rotation.y
 	v.camera._inclinacao=-.16
 	v.camera.teletransportar()
 	v.camera.camera.current=true

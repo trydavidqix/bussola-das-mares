@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://tests/hard_base.gd"
 ## Casos dificeis do trecho da oficina do pai e da noite (forja -> pistas -> regresso -> dormir).
 ## Uso (da raiz do repositorio):
 ##   sh ferramentas/godot.sh --headless --fixed-fps 60 --path _bussola_forja --script res://tests/test_forge_hard.gd -- CASO
@@ -6,13 +6,11 @@ extends SceneTree
 ##   esc_porta, sair_logo, carregar_falas, mapa_depois_bussola, sair_uma_pista,
 ##   casa_sem_pistas, parado_20s, correr_regresso, agua_noite, controle
 
-const ACOES: Array[StringName] = [&"mover_direita", &"mover_esquerda", &"mover_tras", &"mover_frente"]
 const PORTA_LOCAL_SALA: Vector3 = Vector3(3.21, 0.0, 3.54)
 
 var falhas: int = 0
 var contas: int = 0
 var caso: String = "esc_porta"
-var usar_controle: bool = false
 
 var p: Node
 var vila: Node3D
@@ -37,39 +35,6 @@ func info(texto: String) -> void:
 	print("INFO [%s] %s" % [caso, texto])
 
 
-func enviar_tecla(codigo: Key, pressionada: bool) -> void:
-	var ev: InputEventKey = InputEventKey.new()
-	ev.keycode = codigo
-	ev.physical_keycode = codigo
-	ev.pressed = pressionada
-	Input.parse_input_event(ev)
-
-
-func enviar_joy_btn(botao: JoyButton, pressionado: bool) -> void:
-	var ev: InputEventJoypadButton = InputEventJoypadButton.new()
-	ev.device = 0
-	ev.button_index = botao
-	ev.pressed = pressionado
-	Input.parse_input_event(ev)
-
-
-func enviar_joy_eixo(eixo: JoyAxis, valor: float) -> void:
-	var ev: InputEventJoypadMotion = InputEventJoypadMotion.new()
-	ev.device = 0
-	ev.axis = eixo
-	ev.axis_value = clampf(valor, -1.0, 1.0)
-	Input.parse_input_event(ev)
-
-
-func larga_mov() -> void:
-	if usar_controle:
-		enviar_joy_eixo(JOY_AXIS_LEFT_X, 0.0)
-		enviar_joy_eixo(JOY_AXIS_LEFT_Y, 0.0)
-	else:
-		for a: StringName in ACOES:
-			Input.action_release(a)
-
-
 func larga_tudo() -> void:
 	larga_mov()
 	Input.action_release(&"agir")
@@ -83,36 +48,6 @@ func larga_tudo() -> void:
 	enviar_joy_btn(JOY_BUTTON_START, false)
 
 
-func segurar_agir(ativo: bool) -> void:
-	if usar_controle:
-		enviar_joy_btn(JOY_BUTTON_X, ativo)
-	else:
-		if ativo:
-			Input.action_press(&"agir")
-		else:
-			Input.action_release(&"agir")
-
-
-func segurar_correr(ativo: bool) -> void:
-	if usar_controle:
-		enviar_joy_btn(JOY_BUTTON_B, ativo)
-	else:
-		if ativo:
-			Input.action_press(&"correr")
-		else:
-			Input.action_release(&"correr")
-
-
-func segurar_saltar(ativo: bool) -> void:
-	if usar_controle:
-		enviar_joy_btn(JOY_BUTTON_A, ativo)
-	else:
-		if ativo:
-			Input.action_press(&"saltar")
-		else:
-			Input.action_release(&"saltar")
-
-
 func apertar_voltar() -> void:
 	if usar_controle:
 		enviar_joy_btn(JOY_BUTTON_B, true)
@@ -124,18 +59,6 @@ func apertar_voltar() -> void:
 		await quadros(4)
 		enviar_tecla(KEY_ESCAPE, false)
 		await quadros(4)
-
-
-func quadros(n: int) -> void:
-	for q: int in n:
-		await physics_frame
-
-
-func aperta() -> void:
-	segurar_agir(true)
-	await quadros(4)
-	segurar_agir(false)
-	await quadros(4)
 
 
 func empurra(alvo: Vector2) -> void:
@@ -257,9 +180,9 @@ func preparar_forja() -> bool:
 		k += 1
 	await quadros(60)
 	vila.mudar(false)
-	m.position = Vector3(-0.9, 1.7, 4.6)
+	m.position = p.vila.ponto("tavern",-.9,4.6,.05)
 	var guia: Morador = p._guia
-	guia.position = Vector3(-0.9, 1.7, 3.0)
+	guia.position = p.vila.ponto("tavern",-.9,3.0,.05)
 	p._chegada()
 	await quadros(760)
 	var pesca_no: Node3D = p.pesca
@@ -286,8 +209,8 @@ func preparar_forja() -> bool:
 	var rota_forja: Array = v.FORJA
 	v._leva(rota_forja)
 	v._rota.assign([rota_forja[-1]])
-	mae.position = Vector3(11.0, 1.7, 2.4)
-	m.position = Vector3(9.6, 1.7, 2.6)
+	mae.position = p.vila.ponto("smith",11.0,2.4,.05)
+	m.position = p.vila.ponto("smith",9.6,2.6,.05)
 	vila.camera.teletransportar()
 	k = 0
 	while (String(v.modo) != "forja" or bool(v._falando) or not bool(oficina.com_chave)) and k < 800:
@@ -299,7 +222,7 @@ func preparar_forja() -> bool:
 
 
 func ir_porta_oficina() -> bool:
-	var ok: bool = await ate(Vector2(14.03, 2.0), 0.45, 700, func() -> bool: return bool(oficina._pode_abrir))
+	var ok: bool = await ate(p.vila.plano("smith",14.03,2.0), 0.45, 700, func() -> bool: return bool(oficina._pode_abrir))
 	await quadros(5)
 	ver(bool(oficina._pode_abrir), "chegou a porta da forja podendo abrir/entrar (ok=%s pos=%s)" % [str(ok), str(m.position)])
 	return bool(oficina._pode_abrir)
@@ -349,10 +272,10 @@ func pegar_pista(id: StringName) -> bool:
 	var sala: Node3D = oficina.sala
 	var alvo_node: Node3D = oficina.get_node(NodePath(id))
 	var alvo: Vector3 = alvo_node.global_position
-	var centro: Vector3 = sala.to_global(Vector3(0.2, 0.0, 0.5))
+	var centro: Vector3 = sala.to_global(Vector3(0.2, 0.0, 1.6))
 	var perto_pista: Callable = func() -> bool: return StringName(oficina._proxima()) == id
 	if not bool(perto_pista.call()):
-		await ate(Vector2(centro.x, centro.z), 0.9, 300, perto_pista)
+		await ate(Vector2(centro.x, centro.z), 0.3, 300, perto_pista)
 		await ate(Vector2(alvo.x, alvo.z), 1.5, 500, perto_pista)
 	await quadros(4)
 	ver(StringName(oficina._proxima()) == id, "perto da pista %s (prox=%s pos_local=%s)" % [String(id), String(oficina._proxima()), str(sala.to_local(m.global_position))])
@@ -376,13 +299,13 @@ func voltar_para_casa_e_dormir(correr: bool = false) -> void:
 	if correr:
 		var porta_x: float = vila.PORTA
 		var rota_reg: Array[Vector2] = [
-			Vector2(9.4, 2.4),
-			Vector2(3.0, 3.4),
-			Vector2(-3.4, 3.2),
-			Vector2(-7.0, 0.8),
-			Vector2(-7.0, -9.6),
-			Vector2(-8.6, -11.4),
-			Vector2(porta_x, -12.6),
+			p.vila.plano("smith",9.4, 2.4),
+			p.vila.plano("tavern",3.0, 3.4),
+			p.vila.plano("tavern",-3.4, 3.2),
+			Vector2(87.6,45.4),
+			Vector2(79.4,26.6),
+			Vector2(72,23),
+			p.vila.plano("home",porta_x,-12.6),
 		]
 		ver(await andar_rota(rota_reg, 0.7, 500, Callable(), true, false), "correu a frente da mamae no regresso")
 		info("chegou a porta de casa correndo no regresso: menino=%s mae=%s dist=%.2f" % [str(m.position), str(mae.position), m.position.distance_to(mae.position)])
@@ -392,8 +315,8 @@ func voltar_para_casa_e_dormir(correr: bool = false) -> void:
 			await ate(Vector2(mp.x, mp.z), 2.5, 800)
 		ver(await segue_mae(func() -> bool: return Array(v._rota).is_empty(), 60 * 45), "voltou para casa com a mamae (pos=%s mae=%s)" % [str(m.position), str(mae.position)])
 	var porta_x2: float = vila.PORTA
-	await ate(Vector2(porta_x2, -12.6), 0.45, 600, func() -> bool: return bool(vila.dentro), correr, false)
-	await ate(Vector2(porta_x2, -15.6), 0.35, 600, func() -> bool: return bool(vila.dentro), correr, false)
+	await ate(p.vila.plano("home",porta_x2,-12.6), 0.45, 600, func() -> bool: return bool(vila.dentro), correr, false)
+	await ate(p.vila.plano("home",porta_x2,-15.6), 0.35, 600, func() -> bool: return bool(vila.dentro), correr, false)
 	ver(bool(vila.dentro), "entrou em casa para dormir (pos=%s)" % str(m.position))
 	var k: int = 0
 	while dormiu_sinal[0] == 0 and k < 600:
@@ -520,16 +443,16 @@ func caso_casa_sem_pistas() -> void:
 	await sair_oficina_pela_porta()
 	var porta_x: float = vila.PORTA
 	var rota_casa: Array[Vector2] = [
-		Vector2(9.4, 2.4),
-		Vector2(3.0, 3.4),
-		Vector2(-3.4, 3.2),
-		Vector2(-7.0, 0.8),
-		Vector2(-7.0, -9.6),
-		Vector2(-8.6, -11.4),
-		Vector2(porta_x, -12.6),
+		p.vila.plano("smith",9.4, 2.4),
+		p.vila.plano("tavern",3.0, 3.4),
+		p.vila.plano("tavern",-3.4, 3.2),
+		Vector2(87.6,45.4),
+		Vector2(79.4,26.6),
+		Vector2(72,23),
+		p.vila.plano("home",porta_x,-12.6),
 	]
 	ver(await andar_rota(rota_casa, 0.7, 500, Callable(), true, false), "foi ate a porta de casa sem achar pistas")
-	await ate(Vector2(porta_x, -15.6), 0.35, 600, func() -> bool: return bool(vila.dentro), true, false)
+	await ate(p.vila.plano("home",porta_x,-15.6), 0.35, 600, func() -> bool: return bool(vila.dentro), true, false)
 	ver(bool(vila.dentro), "entrou em casa sem pistas")
 	var na_sala: Node3D = v._na_sala
 	ver(String(v.modo) == "busca" and not na_sala.visible and dormiu_sinal[0] == 0, "entrar em casa sem pistas nao dispara boa noite (modo=%s)" % String(v.modo))
@@ -540,13 +463,13 @@ func caso_casa_sem_pistas() -> void:
 	await ate(Vector2(o.x, o.z - 4.4), 0.25, 600, func() -> bool: return not bool(vila.dentro))
 	ver(not bool(vila.dentro), "saiu de casa para voltar a forja")
 	var rota_volta_forja: Array[Vector2] = [
-		Vector2(-8.6, -11.4),
-		Vector2(-7.0, -9.6),
-		Vector2(-7.0, 0.8),
-		Vector2(-3.4, 3.2),
-		Vector2(3.0, 3.4),
-		Vector2(9.4, 2.4),
-		Vector2(14.03, 2.0),
+		Vector2(72,23),
+		Vector2(79.4,26.6),
+		Vector2(87.6,45.4),
+		p.vila.plano("tavern",-3.4, 3.2),
+		p.vila.plano("tavern",3.0, 3.4),
+		p.vila.plano("smith",9.4, 2.4),
+		p.vila.plano("smith",14.03,2.0),
 	]
 	ver(await andar_rota(rota_volta_forja, 0.75, 500, func() -> bool: return bool(oficina._pode_abrir), true, false), "voltou de casa ate a forja")
 	await abrir_e_entrar_oficina(false)
@@ -619,10 +542,6 @@ func caso_controle() -> void:
 	await quadros(6)
 	segurar_saltar(false)
 	await voltar_para_casa_e_dormir(false)
-
-
-func _initialize() -> void:
-	call_deferred("_rodar")
 
 
 func _rodar() -> void:

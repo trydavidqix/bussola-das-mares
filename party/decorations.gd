@@ -5,9 +5,12 @@ const MORANGO="d63243"
 const CREME="ffe7b0"
 const TOALHA="147985"
 
-func montar(sala) -> void:
+var grupo: Node3D
+
+func montar(sala, onde: Node3D) -> void:
+	grupo = onde
 	var centro:Vector3=sala.acucar
-	sala.sombra(sala.noite,centro+Y*.026,.975,.867)
+	sala.sombra(grupo,centro+Y*.026,.975,.867)
 	var luzes: Array[Vector3]=[]
 	for j in 4:
 		var z:float=-4.95+j*3.1
@@ -33,14 +36,14 @@ func montar(sala) -> void:
 				var d:=Vector3(cos(i*PI/4.),0,sin(i*PI/4.))
 				fio([p-Y*.2+d*.14,p+d*.212,p+Y*.2+d*.14],.009,ESC)
 			tubo(p-Y*.27,p-Y*.423,.022,MORANGO,7,.046)
-	juntar(sala.noite,"Bandeirolas",0.,false)
+	juntar(grupo,"Bandeirolas",0.,false)
 	for p in luzes:
 		torno(p,[-.216,.143,0.,.21,.216,.147],"ffb341",8)
-		if p.z<1.: sala.lume(p-Y*.168,Color("ffb456"),1.32,4.76,sala.noite)
-	juntar(sala.noite,"Lamparinas",0.,false).material_override=sala.emissao
+		if p.z<1.: sala.lume(p-Y*.168,Color("ffb456"),1.32,4.76,grupo)
+	juntar(grupo,"Lamparinas",0.,false).material_override=sala.emissao
 	local(centro)
 	mesa(-Y*centro.y,4.53,1.42,centro.y)
-	sala.bloco(centro-Y*.39,Vector3(4.53,.78,1.42),sala.noite)
+	sala.bloco(centro-Y*.39,Vector3(4.53,.78,1.42),grupo)
 	caixa(Y*.006,Vector3(4.535,.016,1.445),PANO,.005)
 	for i in [-1,1]:
 		caixa(Vector3(0,-.167,.72*i),Vector3(4.53,.358,.016),PANO)
@@ -61,7 +64,7 @@ func montar(sala) -> void:
 				bola(p+Vector3(.058*cos(j*2.09),.061,.059*sin(j*2.09)),Vector3(.052,.042,.044),sorte([OURO,CREME,MORANGO]),8)
 		for k in 2:
 			var p:=Vector3(i*(.73+.647*k),.023,0)
-			sala.sombra(sala.noite,centro+p,.562,.523)
+			sala.sombra(grupo,centro+p,.562,.523)
 			torno(p,[0,.171,.074,.235,.082,.231,.061,.215],P,18)
 			for n in 12:
 				var d:=Vector3(cos(n*.954)*.138,.102+.013*sin(n),sin(n*.954)*.151)
@@ -88,15 +91,15 @@ func montar(sala) -> void:
 	_bolo()
 	volta()
 	banqueta(Vector3(0,-centro.y,-.961),.352)
-	sala.bloco(Vector3(0,.176,-.741),Vector3(.49,.352,.49),sala.noite)
+	sala.bloco(Vector3(0,.176,-.741),Vector3(.49,.352,.49),grupo)
 	volta()
-	juntar(sala.noite,"MesaDeFesta")
+	juntar(grupo,"MesaDeFesta")
 	for i in 7:
 		var p:=centro+_cima(i)*Vector3(.92,.762,.92)+Y*.111-Z*.102
 		torno(p,[0,.008,.015,.024,.044,.017,.087,.001],"ffd254",8)
-	sala.labaredas=juntar(sala.noite,"SeteLuzes",0.,false)
+	sala.labaredas=juntar(grupo,"SeteLuzes",0.,false)
 	sala.labaredas.material_override=sala.emissao
-	sala.velas=sala.lume(centro+Y*.72,Color("ffb457"),1.15,1.68,sala.noite)
+	sala.velas=sala.lume(centro+Y*.72,Color("ffb457"),1.15,1.68,grupo)
 	_petalas(sala)
 	_sopro(sala)
 
@@ -140,7 +143,7 @@ func _petalas(sala) -> void:
 	sala.confete.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for i in m.instance_count:
 		m.set_instance_color(i,cor(CORES[i%6]))
-	sala.noite.add_child(sala.confete)
+	grupo.add_child(sala.confete)
 
 
 func _sopro(sala) -> void:
@@ -150,5 +153,5 @@ func _sopro(sala) -> void:
 			var t:=j/9.
 			curva.append(Vector3((i-1)*(.012+.048*t),.013*sin(t*4.-i)+.018*i-.092*t,.29*t))
 		fio(curva,.0035,"fff9d6",5)
-	sala.sopro=juntar(sala.noite,"Sopro",0.,false)
+	sala.sopro=juntar(grupo,"Sopro",0.,false)
 	sala.sopro.hide()

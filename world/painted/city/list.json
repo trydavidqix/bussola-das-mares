@@ -1,0 +1,4548 @@
+[
+  {
+    "nome": "casa_07_000",
+    "peca": "casa_07",
+    "x": -137.99992,
+    "z": 4.99994,
+    "giro": 34.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 1.77838
+  },
+  {
+    "nome": "casa_03_001",
+    "peca": "casa_03",
+    "x": -131.1737,
+    "z": 0.06359,
+    "giro": 34.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 1.7932
+  },
+  {
+    "nome": "casa_10_002",
+    "peca": "casa_10",
+    "x": -124.00004,
+    "z": -10.00011,
+    "giro": 34.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 2.36915
+  },
+  {
+    "nome": "casa_08_003",
+    "peca": "casa_08",
+    "x": -107.0,
+    "z": -11.0,
+    "giro": 85.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 1.92217
+  },
+  {
+    "nome": "casa_04_004",
+    "peca": "casa_04",
+    "x": -107.0,
+    "z": -19.0,
+    "giro": 85.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 2.58269
+  },
+  {
+    "nome": "casa_02_005",
+    "peca": "casa_02",
+    "x": -93.31206,
+    "z": -26.22252,
+    "giro": -10.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 3.14655
+  },
+  {
+    "nome": "casa_09_006",
+    "peca": "casa_09",
+    "x": -85.26999,
+    "z": -22.01723,
+    "giro": -10.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 2.92053
+  },
+  {
+    "nome": "armazem_007",
+    "peca": "armazem",
+    "x": -92.99779,
+    "z": -8.91362,
+    "giro": -4.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 1.76214
+  },
+  {
+    "nome": "casa_07_008",
+    "peca": "casa_07",
+    "x": -82.0,
+    "z": -7.0,
+    "giro": -4.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 1.80812
+  },
+  {
+    "nome": "casa_06_009",
+    "peca": "casa_06",
+    "x": -75.27651,
+    "z": -29.0,
+    "giro": 0.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 3.5763
+  },
+  {
+    "nome": "casa_04_010",
+    "peca": "casa_04",
+    "x": -66.7373,
+    "z": -29.16517,
+    "giro": 0.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 3.7566
+  },
+  {
+    "nome": "casa_09_011",
+    "peca": "casa_09",
+    "x": -71.88052,
+    "z": -16.8119,
+    "giro": 60.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 2.83923
+  },
+  {
+    "nome": "casa_02_012",
+    "peca": "casa_02",
+    "x": -53.0879,
+    "z": -24.85476,
+    "giro": -39.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 4.04775
+  },
+  {
+    "nome": "casa_09_013",
+    "peca": "casa_09",
+    "x": -47.35426,
+    "z": -19.47709,
+    "giro": -39.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 4.04595
+  },
+  {
+    "nome": "armazem_014",
+    "peca": "armazem",
+    "x": -67.99539,
+    "z": 0.80089,
+    "giro": 140.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 2.31517
+  },
+  {
+    "nome": "casa_05_015",
+    "peca": "casa_05",
+    "x": -59.44101,
+    "z": 10.76264,
+    "giro": 140.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 2.43299
+  },
+  {
+    "nome": "casa_08_016",
+    "peca": "casa_08",
+    "x": -59.0,
+    "z": -11.0,
+    "giro": -38.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 2.92488
+  },
+  {
+    "nome": "casa_09_017",
+    "peca": "casa_09",
+    "x": -34.54462,
+    "z": -6.80743,
+    "giro": -56.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 4.29711
+  },
+  {
+    "nome": "casa_06_018",
+    "peca": "casa_06",
+    "x": -29.25282,
+    "z": -0.16866,
+    "giro": -56.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 4.35439
+  },
+  {
+    "nome": "casa_03_019",
+    "peca": "casa_03",
+    "x": -43.26067,
+    "z": 5.82991,
+    "giro": -68.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 3.21905
+  },
+  {
+    "nome": "casa_10_020",
+    "peca": "casa_10",
+    "x": -38.79916,
+    "z": 12.49711,
+    "giro": -68.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 3.27022
+  },
+  {
+    "nome": "casa_04_021",
+    "peca": "casa_04",
+    "x": -26.92537,
+    "z": 8.97911,
+    "giro": -75.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 4.20194
+  },
+  {
+    "nome": "casa_02_022",
+    "peca": "casa_02",
+    "x": -31.78151,
+    "z": 18.69395,
+    "giro": -75.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 3.51207
+  },
+  {
+    "nome": "casa_07_023",
+    "peca": "casa_07",
+    "x": -52.34023,
+    "z": 16.55361,
+    "giro": 108.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 2.57987
+  },
+  {
+    "nome": "casa_08_024",
+    "peca": "casa_08",
+    "x": -50.0,
+    "z": 25.0,
+    "giro": 108.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 2.49735
+  },
+  {
+    "nome": "ferraria_025",
+    "peca": "ferraria",
+    "x": -34.03016,
+    "z": 35.0,
+    "giro": 195.0,
+    "escala": 0.93,
+    "grupo": "Cidade",
+    "y": 3.19881
+  },
+  {
+    "nome": "casa_05_026",
+    "peca": "casa_05",
+    "x": -49.97516,
+    "z": 38.0911,
+    "giro": 90.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 2.14361
+  },
+  {
+    "nome": "casa_09_027",
+    "peca": "casa_09",
+    "x": -30.9459,
+    "z": 43.35136,
+    "giro": -77.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 3.13891
+  },
+  {
+    "nome": "oficina_028",
+    "peca": "oficina",
+    "x": -37.22398,
+    "z": 57.45073,
+    "giro": 238.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 2.83008
+  },
+  {
+    "nome": "casa_02_029",
+    "peca": "casa_02",
+    "x": -42.45871,
+    "z": 64.73409,
+    "giro": 238.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 2.64802
+  },
+  {
+    "nome": "casa_07_030",
+    "peca": "casa_07",
+    "x": -52.44095,
+    "z": 56.18553,
+    "giro": 52.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 2.0827
+  },
+  {
+    "nome": "hospedaria_031",
+    "peca": "hospedaria",
+    "x": -57.92476,
+    "z": 77.43365,
+    "giro": 137.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 2.56951
+  },
+  {
+    "nome": "casa_08_032",
+    "peca": "casa_08",
+    "x": -73.00914,
+    "z": 75.7445,
+    "giro": 200.0,
+    "escala": 0.92,
+    "grupo": "Cidade",
+    "y": 1.62236
+  },
+  {
+    "nome": "casa_07_033",
+    "peca": "casa_07",
+    "x": -84.0941,
+    "z": -29.50366,
+    "giro": 75.0,
+    "escala": 0.92,
+    "grupo": "Cidade",
+    "y": 3.5734
+  },
+  {
+    "nome": "casa_08_034",
+    "peca": "casa_08",
+    "x": -122.19973,
+    "z": -0.83647,
+    "giro": 20.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 1.6
+  },
+  {
+    "nome": "casa_07_035",
+    "peca": "casa_07",
+    "x": -47.1625,
+    "z": -2.10757,
+    "giro": 222.0,
+    "escala": 0.96,
+    "grupo": "Cidade",
+    "y": 3.54945
+  },
+  {
+    "nome": "vila_1_036",
+    "peca": "vila_1",
+    "x": 50.93663,
+    "z": -56.45765,
+    "giro": 16.0,
+    "escala": 0.96,
+    "grupo": "Nordeste",
+    "y": 4.35
+  },
+  {
+    "nome": "casa_05_037",
+    "peca": "casa_05",
+    "x": 64.0,
+    "z": -59.0,
+    "giro": 16.0,
+    "escala": 0.96,
+    "grupo": "Nordeste",
+    "y": 4.35
+  },
+  {
+    "nome": "vila_3_038",
+    "peca": "vila_3",
+    "x": 80.01551,
+    "z": -53.97897,
+    "giro": -53.0,
+    "escala": 0.96,
+    "grupo": "Nordeste",
+    "y": 4.35
+  },
+  {
+    "nome": "casa_07_039",
+    "peca": "casa_07",
+    "x": 89.0,
+    "z": -43.0,
+    "giro": -53.0,
+    "escala": 0.96,
+    "grupo": "Nordeste",
+    "y": 4.35
+  },
+  {
+    "nome": "vila_3_040",
+    "peca": "vila_3",
+    "x": 66.31289,
+    "z": -36.16171,
+    "giro": 165.0,
+    "escala": 0.96,
+    "grupo": "Nordeste",
+    "y": 4.35
+  },
+  {
+    "nome": "vila_1_041",
+    "peca": "vila_1",
+    "x": 80.33366,
+    "z": -32.43225,
+    "giro": 165.0,
+    "escala": 0.96,
+    "grupo": "Nordeste",
+    "y": 4.35
+  },
+  {
+    "nome": "vila_3_042",
+    "peca": "vila_3",
+    "x": 52.12085,
+    "z": 78.53255,
+    "giro": 129.0,
+    "escala": 0.96,
+    "grupo": "Sudeste",
+    "y": 4.35
+  },
+  {
+    "nome": "vila_1_043",
+    "peca": "vila_1",
+    "x": 61.524,
+    "z": 98.84642,
+    "giro": 129.0,
+    "escala": 0.96,
+    "grupo": "Sudeste",
+    "y": 4.06984
+  },
+  {
+    "nome": "casa_07_044",
+    "peca": "casa_07",
+    "x": 75.0,
+    "z": 96.0,
+    "giro": 180.0,
+    "escala": 0.96,
+    "grupo": "Sudeste",
+    "y": 4.20031
+  },
+  {
+    "nome": "vila_3_045",
+    "peca": "vila_3",
+    "x": 88.92725,
+    "z": 95.66526,
+    "giro": 180.0,
+    "escala": 0.96,
+    "grupo": "Sudeste",
+    "y": 4.21023
+  },
+  {
+    "nome": "vila_1_046",
+    "peca": "vila_1",
+    "x": 85.55455,
+    "z": 61.31581,
+    "giro": -32.0,
+    "escala": 0.96,
+    "grupo": "Sudeste",
+    "y": 4.35
+  },
+  {
+    "nome": "casa_03_047",
+    "peca": "casa_03",
+    "x": 99.0,
+    "z": 74.0,
+    "giro": -32.0,
+    "escala": 0.96,
+    "grupo": "Sudeste",
+    "y": 4.35
+  },
+  {
+    "nome": "casa_08_048",
+    "peca": "casa_08",
+    "x": 66.478,
+    "z": 67.21985,
+    "giro": 56.0,
+    "escala": 0.96,
+    "grupo": "Sudeste",
+    "y": 4.35
+  },
+  {
+    "nome": "torre_049",
+    "peca": "torre",
+    "x": -112.9739,
+    "z": -7.2348,
+    "giro": 270.0,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 1.91348
+  },
+  {
+    "nome": "torre_050",
+    "peca": "torre",
+    "x": -112.9739,
+    "z": -25.6,
+    "giro": 239.38138,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 3.32928
+  },
+  {
+    "nome": "torre_051",
+    "peca": "torre",
+    "x": -96.8348,
+    "z": -34.5043,
+    "giro": 196.07362,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 3.95917
+  },
+  {
+    "nome": "torre_052",
+    "peca": "torre",
+    "x": -80.1391,
+    "z": -35.0609,
+    "giro": 182.82714,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 4.26148
+  },
+  {
+    "nome": "torre_053",
+    "peca": "torre",
+    "x": -51.7565,
+    "z": -36.7304,
+    "giro": 163.42592,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 5.04619
+  },
+  {
+    "nome": "portao_054",
+    "peca": "portao",
+    "x": -33.3913,
+    "z": -21.1478,
+    "giro": 137.60258,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 5.15224
+  },
+  {
+    "nome": "bandeira_055",
+    "peca": "bandeira",
+    "x": -34.77965,
+    "z": -22.41543,
+    "giro": 137.60258,
+    "escala": 0.77,
+    "grupo": "Fortaleza",
+    "y": 9.29224
+  },
+  {
+    "nome": "bandeira_056",
+    "peca": "bandeira",
+    "x": -32.00295,
+    "z": -19.88017,
+    "giro": 137.60258,
+    "escala": 0.77,
+    "grupo": "Fortaleza",
+    "y": 9.29224
+  },
+  {
+    "nome": "torre_057",
+    "peca": "torre",
+    "x": -26.1565,
+    "z": -13.3565,
+    "giro": 111.80146,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 5.28568
+  },
+  {
+    "nome": "torre_058",
+    "peca": "torre",
+    "x": -18.9217,
+    "z": 15.0261,
+    "giro": 102.22515,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 4.63072
+  },
+  {
+    "nome": "portao_059",
+    "peca": "portao",
+    "x": -18.9217,
+    "z": 20.0348,
+    "giro": 90.0,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 4.52072
+  },
+  {
+    "nome": "bandeira_060",
+    "peca": "bandeira",
+    "x": -18.9217,
+    "z": 18.1548,
+    "giro": 90.0,
+    "escala": 0.77,
+    "grupo": "Fortaleza",
+    "y": 8.66072
+  },
+  {
+    "nome": "bandeira_061",
+    "peca": "bandeira",
+    "x": -18.9217,
+    "z": 21.9148,
+    "giro": 90.0,
+    "escala": 0.77,
+    "grupo": "Fortaleza",
+    "y": 8.66072
+  },
+  {
+    "nome": "torre_062",
+    "peca": "torre",
+    "x": -18.9217,
+    "z": 25.0435,
+    "giro": 74.32037,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 4.45664
+  },
+  {
+    "nome": "torre_063",
+    "peca": "torre",
+    "x": -27.8261,
+    "z": 51.7565,
+    "giro": 68.07814,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 3.59925
+  },
+  {
+    "nome": "torre_064",
+    "peca": "torre",
+    "x": -37.287,
+    "z": 70.6783,
+    "giro": 53.90186,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 3.48137
+  },
+  {
+    "nome": "portao_065",
+    "peca": "portao",
+    "x": -47.3043,
+    "z": 78.4696,
+    "giro": 34.24906,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 3.19269
+  },
+  {
+    "nome": "bandeira_066",
+    "peca": "bandeira",
+    "x": -45.75029,
+    "z": 77.41155,
+    "giro": 34.24906,
+    "escala": 0.77,
+    "grupo": "Fortaleza",
+    "y": 7.33269
+  },
+  {
+    "nome": "bandeira_067",
+    "peca": "bandeira",
+    "x": -48.85831,
+    "z": 79.52765,
+    "giro": 34.24906,
+    "escala": 0.77,
+    "grupo": "Fortaleza",
+    "y": 7.33269
+  },
+  {
+    "nome": "torre_068",
+    "peca": "torre",
+    "x": -63.4435,
+    "z": 88.487,
+    "giro": 7.12498,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 3.07774
+  },
+  {
+    "nome": "torre_069",
+    "peca": "torre",
+    "x": -69.5652,
+    "z": 81.2522,
+    "giro": -20.09539,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 2.43525
+  },
+  {
+    "nome": "torre_070",
+    "peca": "torre",
+    "x": -86.2609,
+    "z": 80.1391,
+    "giro": -1.00504,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 1.81145
+  },
+  {
+    "nome": "torre_071",
+    "peca": "torre",
+    "x": -101.287,
+    "z": 80.6957,
+    "giro": 2.12139,
+    "escala": 1.0,
+    "grupo": "Fortaleza",
+    "y": 1.6
+  },
+  {
+    "nome": "lanco_072",
+    "peca": "lanco",
+    "x": -112.9739,
+    "z": -10.70708,
+    "giro": 270.0,
+    "escala": 0.971142,
+    "grupo": "Fortaleza",
+    "y": 2.19623
+  },
+  {
+    "nome": "lanco_073",
+    "peca": "lanco",
+    "x": -112.9739,
+    "z": -14.51396,
+    "giro": 270.0,
+    "escala": 0.971142,
+    "grupo": "Fortaleza",
+    "y": 2.50868
+  },
+  {
+    "nome": "lanco_074",
+    "peca": "lanco",
+    "x": -112.9739,
+    "z": -18.32084,
+    "giro": 270.0,
+    "escala": 0.971142,
+    "grupo": "Fortaleza",
+    "y": 2.6979
+  },
+  {
+    "nome": "lanco_075",
+    "peca": "lanco",
+    "x": -112.9739,
+    "z": -22.12772,
+    "giro": 270.0,
+    "escala": 0.971142,
+    "grupo": "Fortaleza",
+    "y": 3.01734
+  },
+  {
+    "nome": "lanco_076",
+    "peca": "lanco",
+    "x": -109.92616,
+    "z": -27.2815,
+    "giro": 208.8865,
+    "escala": 0.975413,
+    "grupo": "Fortaleza",
+    "y": 3.42282
+  },
+  {
+    "nome": "lanco_077",
+    "peca": "lanco",
+    "x": -106.57829,
+    "z": -29.1286,
+    "giro": 208.8865,
+    "escala": 0.975413,
+    "grupo": "Fortaleza",
+    "y": 3.5198
+  },
+  {
+    "nome": "lanco_078",
+    "peca": "lanco",
+    "x": -103.23041,
+    "z": -30.9757,
+    "giro": 208.8865,
+    "escala": 0.975413,
+    "grupo": "Fortaleza",
+    "y": 3.66101
+  },
+  {
+    "nome": "lanco_079",
+    "peca": "lanco",
+    "x": -99.88254,
+    "z": -32.8228,
+    "giro": 208.8865,
+    "escala": 0.975413,
+    "grupo": "Fortaleza",
+    "y": 3.81699
+  },
+  {
+    "nome": "lanco_080",
+    "peca": "lanco",
+    "x": -93.4067,
+    "z": -34.61859,
+    "giro": 181.90942,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 3.99471
+  },
+  {
+    "nome": "lanco_081",
+    "peca": "lanco",
+    "x": -90.12687,
+    "z": -34.72793,
+    "giro": 181.90942,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 4.05302
+  },
+  {
+    "nome": "lanco_082",
+    "peca": "lanco",
+    "x": -86.84703,
+    "z": -34.83727,
+    "giro": 181.90942,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 4.11633
+  },
+  {
+    "nome": "lanco_083",
+    "peca": "lanco",
+    "x": -83.5672,
+    "z": -34.94661,
+    "giro": 181.90942,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 4.18538
+  },
+  {
+    "nome": "lanco_084",
+    "peca": "lanco",
+    "x": -76.71502,
+    "z": -35.26231,
+    "giro": 183.36633,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 4.33749
+  },
+  {
+    "nome": "lanco_085",
+    "peca": "lanco",
+    "x": -73.12595,
+    "z": -35.47342,
+    "giro": 183.36633,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 4.39661
+  },
+  {
+    "nome": "lanco_086",
+    "peca": "lanco",
+    "x": -69.53687,
+    "z": -35.68454,
+    "giro": 183.36633,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 4.44738
+  },
+  {
+    "nome": "lanco_087",
+    "peca": "lanco",
+    "x": -65.9478,
+    "z": -35.89565,
+    "giro": 183.36633,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 4.50145
+  },
+  {
+    "nome": "lanco_088",
+    "peca": "lanco",
+    "x": -62.35873,
+    "z": -36.10676,
+    "giro": 183.36633,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 4.5774
+  },
+  {
+    "nome": "lanco_089",
+    "peca": "lanco",
+    "x": -58.76965,
+    "z": -36.31788,
+    "giro": 183.36633,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 4.70883
+  },
+  {
+    "nome": "lanco_090",
+    "peca": "lanco",
+    "x": -55.18058,
+    "z": -36.52899,
+    "giro": 183.36633,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 4.87536
+  },
+  {
+    "nome": "lanco_091",
+    "peca": "lanco",
+    "x": -49.01102,
+    "z": -34.4009,
+    "giro": 139.68589,
+    "escala": 1.035291,
+    "grupo": "Fortaleza",
+    "y": 5.00223
+  },
+  {
+    "nome": "lanco_092",
+    "peca": "lanco",
+    "x": -45.91256,
+    "z": -31.7719,
+    "giro": 139.68589,
+    "escala": 1.035291,
+    "grupo": "Fortaleza",
+    "y": 4.98205
+  },
+  {
+    "nome": "lanco_093",
+    "peca": "lanco",
+    "x": -42.81409,
+    "z": -29.1429,
+    "giro": 139.68589,
+    "escala": 1.035291,
+    "grupo": "Fortaleza",
+    "y": 4.99326
+  },
+  {
+    "nome": "lanco_094",
+    "peca": "lanco",
+    "x": -39.71562,
+    "z": -26.51389,
+    "giro": 139.68589,
+    "escala": 1.035291,
+    "grupo": "Fortaleza",
+    "y": 5.02332
+  },
+  {
+    "nome": "lanco_095",
+    "peca": "lanco",
+    "x": -36.61716,
+    "z": -23.88489,
+    "giro": 139.68589,
+    "escala": 1.035291,
+    "grupo": "Fortaleza",
+    "y": 5.0788
+  },
+  {
+    "nome": "lanco_096",
+    "peca": "lanco",
+    "x": -30.62866,
+    "z": -18.17266,
+    "giro": 132.87899,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 5.19623
+  },
+  {
+    "nome": "lanco_097",
+    "peca": "lanco",
+    "x": -28.49045,
+    "z": -15.86998,
+    "giro": 132.87899,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 5.23458
+  },
+  {
+    "nome": "lanco_098",
+    "peca": "lanco",
+    "x": -25.30875,
+    "z": -10.03073,
+    "giro": 104.30031,
+    "escala": 0.951058,
+    "grupo": "Fortaleza",
+    "y": 5.18341
+  },
+  {
+    "nome": "lanco_099",
+    "peca": "lanco",
+    "x": -24.38554,
+    "z": -6.40889,
+    "giro": 104.30031,
+    "escala": 0.951058,
+    "grupo": "Fortaleza",
+    "y": 5.08038
+  },
+  {
+    "nome": "lanco_100",
+    "peca": "lanco",
+    "x": -23.46232,
+    "z": -2.78704,
+    "giro": 104.30031,
+    "escala": 0.951058,
+    "grupo": "Fortaleza",
+    "y": 4.98079
+  },
+  {
+    "nome": "lanco_101",
+    "peca": "lanco",
+    "x": -22.5391,
+    "z": 0.8348,
+    "giro": 104.30031,
+    "escala": 0.951058,
+    "grupo": "Fortaleza",
+    "y": 4.89188
+  },
+  {
+    "nome": "lanco_102",
+    "peca": "lanco",
+    "x": -21.61588,
+    "z": 4.45664,
+    "giro": 104.30031,
+    "escala": 0.951058,
+    "grupo": "Fortaleza",
+    "y": 4.80783
+  },
+  {
+    "nome": "lanco_103",
+    "peca": "lanco",
+    "x": -20.69266,
+    "z": 8.07849,
+    "giro": 104.30031,
+    "escala": 0.951058,
+    "grupo": "Fortaleza",
+    "y": 4.7364
+  },
+  {
+    "nome": "lanco_104",
+    "peca": "lanco",
+    "x": -19.76945,
+    "z": 11.70033,
+    "giro": 104.30031,
+    "escala": 0.951058,
+    "grupo": "Fortaleza",
+    "y": 4.67373
+  },
+  {
+    "nome": "lanco_105",
+    "peca": "lanco",
+    "x": -18.9217,
+    "z": 17.3261,
+    "giro": 90.0,
+    "escala": 0.82,
+    "grupo": "Fortaleza",
+    "y": 4.56825
+  },
+  {
+    "nome": "lanco_106",
+    "peca": "lanco",
+    "x": -18.9217,
+    "z": 22.7448,
+    "giro": 90.0,
+    "escala": 0.82,
+    "grupo": "Fortaleza",
+    "y": 4.48391
+  },
+  {
+    "nome": "lanco_107",
+    "peca": "lanco",
+    "x": -20.00637,
+    "z": 28.29748,
+    "giro": 71.56492,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 4.37575
+  },
+  {
+    "nome": "lanco_108",
+    "peca": "lanco",
+    "x": -21.12888,
+    "z": 31.66499,
+    "giro": 71.56492,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 4.24313
+  },
+  {
+    "nome": "lanco_109",
+    "peca": "lanco",
+    "x": -22.25139,
+    "z": 35.03249,
+    "giro": 71.56492,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 4.09277
+  },
+  {
+    "nome": "lanco_110",
+    "peca": "lanco",
+    "x": -23.3739,
+    "z": 38.4,
+    "giro": 71.56492,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 3.94959
+  },
+  {
+    "nome": "lanco_111",
+    "peca": "lanco",
+    "x": -24.49641,
+    "z": 41.76751,
+    "giro": 71.56492,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 3.8265
+  },
+  {
+    "nome": "lanco_112",
+    "peca": "lanco",
+    "x": -25.61892,
+    "z": 45.13501,
+    "giro": 71.56492,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 3.71507
+  },
+  {
+    "nome": "lanco_113",
+    "peca": "lanco",
+    "x": -26.74143,
+    "z": 48.50252,
+    "giro": 71.56492,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 3.6405
+  },
+  {
+    "nome": "escada_114",
+    "peca": "escada",
+    "x": -24.70236,
+    "z": 30.49525,
+    "giro": 251.56492,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 4.24224
+  },
+  {
+    "nome": "lanco_115",
+    "peca": "lanco",
+    "x": -29.36004,
+    "z": 54.82439,
+    "giro": 63.43495,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 3.55176
+  },
+  {
+    "nome": "lanco_116",
+    "peca": "lanco",
+    "x": -30.9583,
+    "z": 58.02089,
+    "giro": 63.43495,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 3.52143
+  },
+  {
+    "nome": "lanco_117",
+    "peca": "lanco",
+    "x": -32.55655,
+    "z": 61.2174,
+    "giro": 63.43495,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 3.49596
+  },
+  {
+    "nome": "lanco_118",
+    "peca": "lanco",
+    "x": -34.1548,
+    "z": 64.41391,
+    "giro": 63.43495,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 3.48387
+  },
+  {
+    "nome": "lanco_119",
+    "peca": "lanco",
+    "x": -35.75306,
+    "z": 67.61041,
+    "giro": 63.43495,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 3.47638
+  },
+  {
+    "nome": "lanco_120",
+    "peca": "lanco",
+    "x": -39.99447,
+    "z": 72.78413,
+    "giro": 37.87522,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 3.3994
+  },
+  {
+    "nome": "lanco_121",
+    "peca": "lanco",
+    "x": -42.047,
+    "z": 74.38056,
+    "giro": 37.87522,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 3.32868
+  },
+  {
+    "nome": "lanco_122",
+    "peca": "lanco",
+    "x": -44.09954,
+    "z": 75.97699,
+    "giro": 37.87522,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 3.27213
+  },
+  {
+    "nome": "lanco_123",
+    "peca": "lanco",
+    "x": -50.78978,
+    "z": 80.63299,
+    "giro": 31.82736,
+    "escala": 0.97115,
+    "grupo": "Fortaleza",
+    "y": 3.11064
+  },
+  {
+    "nome": "lanco_124",
+    "peca": "lanco",
+    "x": -54.02429,
+    "z": 82.64061,
+    "giro": 31.82736,
+    "escala": 0.97115,
+    "grupo": "Fortaleza",
+    "y": 3.06434
+  },
+  {
+    "nome": "lanco_125",
+    "peca": "lanco",
+    "x": -57.25879,
+    "z": 84.64823,
+    "giro": 31.82736,
+    "escala": 0.97115,
+    "grupo": "Fortaleza",
+    "y": 3.03926
+  },
+  {
+    "nome": "lanco_126",
+    "peca": "lanco",
+    "x": -60.49329,
+    "z": 86.65584,
+    "giro": 31.82736,
+    "escala": 0.97115,
+    "grupo": "Fortaleza",
+    "y": 3.05447
+  },
+  {
+    "nome": "lanco_127",
+    "peca": "lanco",
+    "x": -65.65907,
+    "z": 85.86858,
+    "giro": -49.76389,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 2.77841
+  },
+  {
+    "nome": "lanco_128",
+    "peca": "lanco",
+    "x": -67.34963,
+    "z": 83.87062,
+    "giro": -49.76389,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 2.62632
+  },
+  {
+    "nome": "lanco_129",
+    "peca": "lanco",
+    "x": -72.9876,
+    "z": 81.02403,
+    "giro": -3.81426,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 2.31231
+  },
+  {
+    "nome": "lanco_130",
+    "peca": "lanco",
+    "x": -76.27123,
+    "z": 80.80511,
+    "giro": -3.81426,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 2.19095
+  },
+  {
+    "nome": "lanco_131",
+    "peca": "lanco",
+    "x": -79.55487,
+    "z": 80.58619,
+    "giro": -3.81426,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 2.06829
+  },
+  {
+    "nome": "lanco_132",
+    "peca": "lanco",
+    "x": -82.8385,
+    "z": 80.36727,
+    "giro": -3.81426,
+    "escala": 0.95,
+    "grupo": "Fortaleza",
+    "y": 1.94376
+  },
+  {
+    "nome": "lanco_133",
+    "peca": "lanco",
+    "x": -89.81493,
+    "z": 80.27075,
+    "giro": 2.12139,
+    "escala": 1.013232,
+    "grupo": "Fortaleza",
+    "y": 1.70434
+  },
+  {
+    "nome": "lanco_134",
+    "peca": "lanco",
+    "x": -93.77395,
+    "z": 80.4174,
+    "giro": 2.12139,
+    "escala": 1.013232,
+    "grupo": "Fortaleza",
+    "y": 1.60742
+  },
+  {
+    "nome": "lanco_135",
+    "peca": "lanco",
+    "x": -97.73297,
+    "z": 80.56405,
+    "giro": 2.12139,
+    "escala": 1.013232,
+    "grupo": "Fortaleza",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_136",
+    "peca": "cais",
+    "x": -146.46384,
+    "z": 17.61159,
+    "giro": 4.07125,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_137",
+    "peca": "cais",
+    "x": -143.26537,
+    "z": 17.31872,
+    "giro": 11.97772,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_138",
+    "peca": "cais",
+    "x": -140.31415,
+    "z": 16.07951,
+    "giro": 31.36224,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_139",
+    "peca": "cais",
+    "x": -137.73104,
+    "z": 14.17003,
+    "giro": 40.69162,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_140",
+    "peca": "cais",
+    "x": -135.35283,
+    "z": 12.00498,
+    "giro": 39.99262,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_141",
+    "peca": "cais",
+    "x": -132.80819,
+    "z": 10.03816,
+    "giro": 35.44003,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_142",
+    "peca": "cais",
+    "x": -130.11841,
+    "z": 8.27486,
+    "giro": 31.05466,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_143",
+    "peca": "cais",
+    "x": -127.30528,
+    "z": 6.71556,
+    "giro": 26.89864,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_144",
+    "peca": "cais",
+    "x": -124.39634,
+    "z": 5.34194,
+    "giro": 24.48125,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_145",
+    "peca": "cais",
+    "x": -121.44795,
+    "z": 4.05534,
+    "giro": 22.65812,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_146",
+    "peca": "cais",
+    "x": -118.4538,
+    "z": 2.87963,
+    "giro": 20.23582,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_147",
+    "peca": "cais",
+    "x": -115.40675,
+    "z": 1.8497,
+    "giro": 19.12927,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_148",
+    "peca": "cais",
+    "x": -112.47654,
+    "z": 0.54778,
+    "giro": 35.78846,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_149",
+    "peca": "cais",
+    "x": -110.37605,
+    "z": -1.81107,
+    "giro": 39.93477,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_150",
+    "peca": "cais",
+    "x": -107.39183,
+    "z": -2.89765,
+    "giro": 7.72793,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_151",
+    "peca": "cais",
+    "x": -104.18018,
+    "z": -2.97045,
+    "giro": -2.62247,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_152",
+    "peca": "cais",
+    "x": -100.97703,
+    "z": -2.67568,
+    "giro": -6.60806,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_153",
+    "peca": "cais",
+    "x": -97.78894,
+    "z": -2.24548,
+    "giro": -8.63564,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_154",
+    "peca": "cais",
+    "x": -94.61628,
+    "z": -1.71328,
+    "giro": -10.17158,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_155",
+    "peca": "cais",
+    "x": -91.45854,
+    "z": -1.09902,
+    "giro": -11.38422,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_156",
+    "peca": "cais",
+    "x": -88.31282,
+    "z": -0.42628,
+    "giro": -12.70697,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_157",
+    "peca": "cais",
+    "x": -85.17783,
+    "z": 0.29531,
+    "giro": -13.74839,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_158",
+    "peca": "cais",
+    "x": -82.06187,
+    "z": 1.09511,
+    "giro": -15.48221,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_159",
+    "peca": "cais",
+    "x": -78.98324,
+    "z": 2.02695,
+    "giro": -19.07623,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_160",
+    "peca": "cais",
+    "x": -76.03913,
+    "z": 3.30921,
+    "giro": -31.81679,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_161",
+    "peca": "cais",
+    "x": -73.626,
+    "z": 5.41789,
+    "giro": -47.22128,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_162",
+    "peca": "cais",
+    "x": -71.57368,
+    "z": 7.8938,
+    "giro": -52.26075,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_163",
+    "peca": "cais",
+    "x": -69.6842,
+    "z": 10.49666,
+    "giro": -54.64471,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_164",
+    "peca": "cais",
+    "x": -67.86767,
+    "z": 13.15122,
+    "giro": -56.58949,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_165",
+    "peca": "cais",
+    "x": -66.10274,
+    "z": 15.84091,
+    "giro": -57.35787,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_166",
+    "peca": "cais",
+    "x": -64.41408,
+    "z": 18.57894,
+    "giro": -58.68736,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_167",
+    "peca": "cais",
+    "x": -62.77446,
+    "z": 21.34629,
+    "giro": -60.5259,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_168",
+    "peca": "cais",
+    "x": -61.21742,
+    "z": 24.16142,
+    "giro": -62.09941,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_169",
+    "peca": "cais",
+    "x": -59.78216,
+    "z": 27.0403,
+    "giro": -64.20437,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_170",
+    "peca": "cais",
+    "x": -58.47174,
+    "z": 29.97708,
+    "giro": -67.49005,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_171",
+    "peca": "cais",
+    "x": -57.33334,
+    "z": 32.9842,
+    "giro": -71.35276,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_172",
+    "peca": "cais",
+    "x": -57.88605,
+    "z": 54.85748,
+    "giro": 246.39823,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_173",
+    "peca": "cais",
+    "x": -59.29861,
+    "z": 57.74458,
+    "giro": 241.4238,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_174",
+    "peca": "cais",
+    "x": -60.88321,
+    "z": 60.54344,
+    "giro": 235.90287,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_175",
+    "peca": "cais",
+    "x": -62.89977,
+    "z": 63.04718,
+    "giro": 229.62639,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_176",
+    "peca": "cais",
+    "x": -65.16971,
+    "z": 65.31246,
+    "giro": 220.17813,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_177",
+    "peca": "cais",
+    "x": -67.67783,
+    "z": 67.32444,
+    "giro": 214.17345,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_178",
+    "peca": "cais",
+    "x": -70.47581,
+    "z": 68.91042,
+    "giro": 208.55558,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_179",
+    "peca": "cais",
+    "x": -73.39227,
+    "z": 70.25036,
+    "giro": 200.28924,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_180",
+    "peca": "cais",
+    "x": -76.42565,
+    "z": 71.3218,
+    "giro": 199.60051,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_181",
+    "peca": "cais",
+    "x": -79.45186,
+    "z": 72.41331,
+    "giro": 199.91246,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_182",
+    "peca": "cais",
+    "x": -82.47258,
+    "z": 73.51984,
+    "giro": 200.38712,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_183",
+    "peca": "cais",
+    "x": -85.48611,
+    "z": 74.6459,
+    "giro": 200.77974,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_184",
+    "peca": "cais",
+    "x": -88.48844,
+    "z": 75.80148,
+    "giro": 201.27102,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_185",
+    "peca": "cais",
+    "x": -91.4788,
+    "z": 76.98761,
+    "giro": 201.62488,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_186",
+    "peca": "cais",
+    "x": -94.48652,
+    "z": 78.12833,
+    "giro": 199.71723,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_187",
+    "peca": "cais",
+    "x": -97.54115,
+    "z": 79.13497,
+    "giro": 195.36637,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_188",
+    "peca": "cais",
+    "x": -100.70001,
+    "z": 79.65924,
+    "giro": 182.68575,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_189",
+    "peca": "cais",
+    "x": -146.21441,
+    "z": 21.10269,
+    "giro": 4.09659,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_190",
+    "peca": "cais",
+    "x": -143.03642,
+    "z": 20.85427,
+    "giro": 9.87679,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_191",
+    "peca": "cais",
+    "x": -140.01317,
+    "z": 19.8745,
+    "giro": 24.45211,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_192",
+    "peca": "cais",
+    "x": -137.27905,
+    "z": 18.24683,
+    "giro": 35.28961,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_193",
+    "peca": "cais",
+    "x": -134.81419,
+    "z": 16.22991,
+    "giro": 42.23307,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_194",
+    "peca": "cais",
+    "x": -132.41232,
+    "z": 14.13576,
+    "giro": 38.62681,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_195",
+    "peca": "cais",
+    "x": -129.83958,
+    "z": 12.25538,
+    "giro": 33.79156,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_196",
+    "peca": "cais",
+    "x": -127.12008,
+    "z": 10.59395,
+    "giro": 29.04691,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_197",
+    "peca": "cais",
+    "x": -124.27882,
+    "z": 9.15015,
+    "giro": 25.19785,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_198",
+    "peca": "cais",
+    "x": -121.37585,
+    "z": 7.83165,
+    "giro": 23.46371,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_199",
+    "peca": "cais",
+    "x": -118.43134,
+    "z": 6.60874,
+    "giro": 21.24144,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_200",
+    "peca": "cais",
+    "x": -115.43345,
+    "z": 5.52344,
+    "giro": 18.44907,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_201",
+    "peca": "cais",
+    "x": -112.43028,
+    "z": 4.46052,
+    "giro": 24.129,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_202",
+    "peca": "cais",
+    "x": -109.71297,
+    "z": 2.82479,
+    "giro": 43.03259,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_203",
+    "peca": "cais",
+    "x": -107.55466,
+    "z": 0.67696,
+    "giro": 21.67675,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_204",
+    "peca": "cais",
+    "x": -104.38013,
+    "z": 0.52296,
+    "giro": -2.54766,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_205",
+    "peca": "cais",
+    "x": -101.20606,
+    "z": 0.82263,
+    "giro": -6.73568,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_206",
+    "peca": "cais",
+    "x": -98.04685,
+    "z": 1.25413,
+    "giro": -8.80558,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_207",
+    "peca": "cais",
+    "x": -94.90362,
+    "z": 1.79002,
+    "giro": -10.35606,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_208",
+    "peca": "cais",
+    "x": -91.77531,
+    "z": 2.4069,
+    "giro": -11.54502,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_209",
+    "peca": "cais",
+    "x": -88.65951,
+    "z": 3.08356,
+    "giro": -12.72556,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_210",
+    "peca": "cais",
+    "x": -85.55515,
+    "z": 3.81089,
+    "giro": -13.97212,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_211",
+    "peca": "cais",
+    "x": -82.47119,
+    "z": 4.61994,
+    "giro": -15.88508,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_212",
+    "peca": "cais",
+    "x": -79.43755,
+    "z": 5.59637,
+    "giro": -21.23808,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_213",
+    "peca": "cais",
+    "x": -76.75086,
+    "z": 7.23304,
+    "giro": -43.18074,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_214",
+    "peca": "cais",
+    "x": -74.66319,
+    "z": 9.63866,
+    "giro": -51.74636,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_215",
+    "peca": "cais",
+    "x": -72.7675,
+    "z": 12.20099,
+    "giro": -54.54182,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_216",
+    "peca": "cais",
+    "x": -70.9559,
+    "z": 14.82445,
+    "giro": -56.45941,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_217",
+    "peca": "cais",
+    "x": -69.20644,
+    "z": 17.49026,
+    "giro": -57.19324,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_218",
+    "peca": "cais",
+    "x": -67.52513,
+    "z": 20.19928,
+    "giro": -58.68536,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_219",
+    "peca": "cais",
+    "x": -65.89337,
+    "z": 22.93829,
+    "giro": -60.39192,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_220",
+    "peca": "cais",
+    "x": -64.34893,
+    "z": 25.7279,
+    "giro": -62.04367,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_221",
+    "peca": "cais",
+    "x": -62.9248,
+    "z": 28.58051,
+    "giro": -64.30317,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_222",
+    "peca": "cais",
+    "x": -61.63135,
+    "z": 31.49367,
+    "giro": -67.69224,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_223",
+    "peca": "cais",
+    "x": -60.5245,
+    "z": 34.48206,
+    "giro": -71.60095,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_224",
+    "peca": "cais",
+    "x": -58.77386,
+    "z": 43.84834,
+    "giro": -89.10959,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_225",
+    "peca": "cais",
+    "x": -60.93116,
+    "z": 53.08048,
+    "giro": 246.54872,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_226",
+    "peca": "cais",
+    "x": -62.3073,
+    "z": 55.95344,
+    "giro": 241.7284,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_227",
+    "peca": "cais",
+    "x": -63.87358,
+    "z": 58.72994,
+    "giro": 235.27788,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_228",
+    "peca": "cais",
+    "x": -65.90162,
+    "z": 61.18956,
+    "giro": 227.70743,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_229",
+    "peca": "cais",
+    "x": -68.2608,
+    "z": 63.32187,
+    "giro": 219.32932,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_230",
+    "peca": "cais",
+    "x": -70.87103,
+    "z": 65.13312,
+    "giro": 209.46737,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_231",
+    "peca": "cais",
+    "x": -73.68362,
+    "z": 66.63066,
+    "giro": 203.52669,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_232",
+    "peca": "cais",
+    "x": -76.68637,
+    "z": 67.70205,
+    "giro": 199.45628,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_233",
+    "peca": "cais",
+    "x": -79.68848,
+    "z": 68.77649,
+    "giro": 199.9108,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_234",
+    "peca": "cais",
+    "x": -82.68588,
+    "z": 69.86401,
+    "giro": 200.21027,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_235",
+    "peca": "cais",
+    "x": -85.67356,
+    "z": 70.97801,
+    "giro": 200.56051,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_236",
+    "peca": "cais",
+    "x": -88.6529,
+    "z": 72.11401,
+    "giro": 201.08088,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_237",
+    "peca": "cais",
+    "x": -91.62239,
+    "z": 73.27547,
+    "giro": 201.71819,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_238",
+    "peca": "cais",
+    "x": -94.59064,
+    "z": 74.4397,
+    "giro": 200.56683,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_239",
+    "peca": "cais",
+    "x": -97.59977,
+    "z": 75.49259,
+    "giro": 197.40148,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "cais_240",
+    "peca": "cais",
+    "x": -100.70002,
+    "z": 76.16869,
+    "giro": 184.01999,
+    "escala": 0.875,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "molhe_241",
+    "peca": "molhe",
+    "x": -146.22612,
+    "z": 23.02613,
+    "giro": 19.44006,
+    "escala": 0.940578,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "molhe_242",
+    "peca": "molhe",
+    "x": -143.72178,
+    "z": 30.12177,
+    "giro": 19.44006,
+    "escala": 0.940578,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "molhe_243",
+    "peca": "molhe",
+    "x": -141.21742,
+    "z": 37.21743,
+    "giro": 19.44006,
+    "escala": 0.940578,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "molhe_244",
+    "peca": "molhe",
+    "x": -138.71308,
+    "z": 44.31307,
+    "giro": 19.44006,
+    "escala": 0.940578,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "molhe_245",
+    "peca": "molhe",
+    "x": -105.8783,
+    "z": 76.10432,
+    "giro": 248.49877,
+    "escala": 1.233677,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "molhe_246",
+    "peca": "molhe",
+    "x": -115.0609,
+    "z": 72.48697,
+    "giro": 248.49877,
+    "escala": 1.233677,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "pier_247",
+    "peca": "pier",
+    "x": -127.42312,
+    "z": 20.40702,
+    "giro": 34.38044,
+    "escala": 0.89,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "pier_248",
+    "peca": "pier",
+    "x": -113.88107,
+    "z": 13.39319,
+    "giro": 29.05451,
+    "escala": 0.89,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "pier_249",
+    "peca": "pier",
+    "x": -91.22597,
+    "z": 10.89705,
+    "giro": -19.6541,
+    "escala": 0.918136,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "pier_250",
+    "peca": "pier",
+    "x": -78.38065,
+    "z": 21.31882,
+    "giro": -47.9109,
+    "escala": 1.14,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "pier_251",
+    "peca": "pier",
+    "x": -70.52236,
+    "z": 35.48078,
+    "giro": -73.44277,
+    "escala": 1.12803,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "pier_252",
+    "peca": "pier",
+    "x": -70.0394,
+    "z": 53.79076,
+    "giro": 254.93174,
+    "escala": 0.89,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "pier_253",
+    "peca": "pier",
+    "x": -86.64047,
+    "z": 60.92699,
+    "giro": 205.11476,
+    "escala": 1.127084,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "fonte_254",
+    "peca": "fonte",
+    "x": -79.0,
+    "z": -19.35,
+    "giro": 0.0,
+    "escala": 0.84,
+    "grupo": "Praca"
+  },
+  {
+    "nome": "banca_inclinada_255",
+    "peca": "banca_inclinada",
+    "x": -55.79913,
+    "z": -5.32228,
+    "giro": 43.0,
+    "escala": 0.96,
+    "grupo": "Feira"
+  },
+  {
+    "nome": "caixa_macas_256",
+    "peca": "caixa_macas",
+    "x": -55.6438,
+    "z": -3.89471,
+    "giro": 43.0,
+    "escala": 0.93,
+    "grupo": "Feira"
+  },
+  {
+    "nome": "cesto_257",
+    "peca": "cesto",
+    "x": -55.01483,
+    "z": -4.48123,
+    "giro": 43.0,
+    "escala": 0.93,
+    "grupo": "Feira"
+  },
+  {
+    "nome": "sacos_258",
+    "peca": "sacos",
+    "x": -54.38587,
+    "z": -5.06775,
+    "giro": 43.0,
+    "escala": 0.93,
+    "grupo": "Feira"
+  },
+  {
+    "nome": "banca_listras_259",
+    "peca": "banca_listras",
+    "x": -54.0,
+    "z": -7.0,
+    "giro": 43.0,
+    "escala": 0.96,
+    "grupo": "Feira"
+  },
+  {
+    "nome": "caixa_macas_260",
+    "peca": "caixa_macas",
+    "x": -53.84467,
+    "z": -5.57242,
+    "giro": 43.0,
+    "escala": 0.93,
+    "grupo": "Feira"
+  },
+  {
+    "nome": "cesto_261",
+    "peca": "cesto",
+    "x": -53.2157,
+    "z": -6.15894,
+    "giro": 43.0,
+    "escala": 0.93,
+    "grupo": "Feira"
+  },
+  {
+    "nome": "sacos_262",
+    "peca": "sacos",
+    "x": -52.58674,
+    "z": -6.74546,
+    "giro": 43.0,
+    "escala": 0.93,
+    "grupo": "Feira"
+  },
+  {
+    "nome": "banca_toldo_263",
+    "peca": "banca_toldo",
+    "x": -52.20087,
+    "z": -8.67772,
+    "giro": 43.0,
+    "escala": 0.96,
+    "grupo": "Feira"
+  },
+  {
+    "nome": "caixa_macas_264",
+    "peca": "caixa_macas",
+    "x": -52.04554,
+    "z": -7.25014,
+    "giro": 43.0,
+    "escala": 0.93,
+    "grupo": "Feira"
+  },
+  {
+    "nome": "cesto_265",
+    "peca": "cesto",
+    "x": -51.41657,
+    "z": -7.83666,
+    "giro": 43.0,
+    "escala": 0.93,
+    "grupo": "Feira"
+  },
+  {
+    "nome": "sacos_266",
+    "peca": "sacos",
+    "x": -50.78761,
+    "z": -8.42318,
+    "giro": 43.0,
+    "escala": 0.93,
+    "grupo": "Feira"
+  },
+  {
+    "nome": "carroca_267",
+    "peca": "carroca",
+    "x": -134.49924,
+    "z": 7.23923,
+    "giro": -56.0,
+    "escala": 0.94,
+    "grupo": "Oficios"
+  },
+  {
+    "nome": "mesa_268",
+    "peca": "mesa",
+    "x": -134.0,
+    "z": 8.4,
+    "giro": 34.42309,
+    "escala": 0.94,
+    "grupo": "Porto"
+  },
+  {
+    "nome": "lenha_269",
+    "peca": "lenha",
+    "x": -106.0,
+    "z": -5.0,
+    "giro": 34.42309,
+    "escala": 0.94,
+    "grupo": "Porto"
+  },
+  {
+    "nome": "carroca_270",
+    "peca": "carroca",
+    "x": -90.49138,
+    "z": -4.68765,
+    "giro": -94.0,
+    "escala": 0.94,
+    "grupo": "Oficios"
+  },
+  {
+    "nome": "caixa_271",
+    "peca": "caixa",
+    "x": -96.05413,
+    "z": -5.5112,
+    "giro": -4.0,
+    "escala": 0.94,
+    "grupo": "Oficios"
+  },
+  {
+    "nome": "sacos_272",
+    "peca": "sacos",
+    "x": -97.10254,
+    "z": -5.58852,
+    "giro": -4.0,
+    "escala": 0.94,
+    "grupo": "Oficios"
+  },
+  {
+    "nome": "carrinho_273",
+    "peca": "carrinho",
+    "x": -67.53916,
+    "z": -4.09122,
+    "giro": 50.0,
+    "escala": 0.94,
+    "grupo": "Oficios"
+  },
+  {
+    "nome": "barril_274",
+    "peca": "barril",
+    "x": -63.48302,
+    "z": -0.20275,
+    "giro": 140.0,
+    "escala": 0.94,
+    "grupo": "Oficios"
+  },
+  {
+    "nome": "caixa_275",
+    "peca": "caixa",
+    "x": -62.71757,
+    "z": 0.52047,
+    "giro": 140.0,
+    "escala": 0.94,
+    "grupo": "Oficios"
+  },
+  {
+    "nome": "lenha_278",
+    "peca": "lenha",
+    "x": -39.34422,
+    "z": 32.71709,
+    "giro": 195.0,
+    "escala": 0.94,
+    "grupo": "Oficios"
+  },
+  {
+    "nome": "rolo_280",
+    "peca": "rolo",
+    "x": -41.79511,
+    "z": 57.49232,
+    "giro": 238.0,
+    "escala": 0.94,
+    "grupo": "Oficios"
+  },
+  {
+    "nome": "cesto_281",
+    "peca": "cesto",
+    "x": -38.29152,
+    "z": 53.88571,
+    "giro": 238.0,
+    "escala": 0.94,
+    "grupo": "Oficios"
+  },
+  {
+    "nome": "caixa_282",
+    "peca": "caixa",
+    "x": -37.91509,
+    "z": 53.0342,
+    "giro": 238.0,
+    "escala": 0.94,
+    "grupo": "Oficios"
+  },
+  {
+    "nome": "tabuleta_283",
+    "peca": "tabuleta",
+    "x": -57.83095,
+    "z": 73.72953,
+    "giro": 137.0,
+    "escala": 0.94,
+    "grupo": "Oficios"
+  },
+  {
+    "nome": "banco_284",
+    "peca": "banco",
+    "x": -54.25701,
+    "z": 77.10399,
+    "giro": 137.0,
+    "escala": 0.94,
+    "grupo": "Oficios"
+  },
+  {
+    "nome": "barril_285",
+    "peca": "barril",
+    "x": -54.86271,
+    "z": 76.2028,
+    "giro": 137.0,
+    "escala": 0.94,
+    "grupo": "Oficios"
+  },
+  {
+    "nome": "poste_286",
+    "peca": "poste",
+    "x": -103.73497,
+    "z": -6.29932,
+    "giro": 84.95745,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_287",
+    "peca": "lampiao",
+    "x": -103.57559,
+    "z": -6.28526,
+    "giro": 84.95745,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 3.65864
+  },
+  {
+    "nome": "poste_288",
+    "peca": "poste",
+    "x": -102.49932,
+    "z": -20.24711,
+    "giro": 84.89828,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_289",
+    "peca": "lampiao",
+    "x": -102.33996,
+    "z": -20.23288,
+    "giro": 84.89828,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 4.75995
+  },
+  {
+    "nome": "poste_290",
+    "peca": "poste",
+    "x": -96.38118,
+    "z": -14.97641,
+    "giro": 171.8699,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_291",
+    "peca": "lampiao",
+    "x": -96.35855,
+    "z": -15.1348,
+    "giro": 171.8699,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 4.5028
+  },
+  {
+    "nome": "poste_292",
+    "peca": "poste",
+    "x": -83.1314,
+    "z": -12.24389,
+    "giro": 161.56505,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_293",
+    "peca": "lampiao",
+    "x": -83.0808,
+    "z": -12.39568,
+    "giro": 161.56505,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 4.49486
+  },
+  {
+    "nome": "poste_294",
+    "peca": "poste",
+    "x": -69.83482,
+    "z": -6.45359,
+    "giro": 150.9454,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_295",
+    "peca": "lampiao",
+    "x": -69.75712,
+    "z": -6.59346,
+    "giro": 150.9454,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 4.40745
+  },
+  {
+    "nome": "poste_296",
+    "peca": "poste",
+    "x": -57.61985,
+    "z": -3.16693,
+    "giro": -39.28941,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_297",
+    "peca": "lampiao",
+    "x": -57.72116,
+    "z": -3.0431,
+    "giro": -39.28941,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 4.80034
+  },
+  {
+    "nome": "poste_298",
+    "peca": "poste",
+    "x": -46.83756,
+    "z": 7.77514,
+    "giro": -49.32306,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_299",
+    "peca": "lampiao",
+    "x": -46.9589,
+    "z": 7.87943,
+    "giro": -49.32306,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 5.05947
+  },
+  {
+    "nome": "poste_300",
+    "peca": "poste",
+    "x": -45.56417,
+    "z": 22.47807,
+    "giro": 100.30485,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_301",
+    "peca": "lampiao",
+    "x": -45.40675,
+    "z": 22.44945,
+    "giro": 100.30485,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 4.60396
+  },
+  {
+    "nome": "poste_302",
+    "peca": "poste",
+    "x": -39.66,
+    "z": 35.9457,
+    "giro": -90.0,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_303",
+    "peca": "lampiao",
+    "x": -39.82,
+    "z": 35.9457,
+    "giro": -90.0,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 4.68676
+  },
+  {
+    "nome": "poste_304",
+    "peca": "poste",
+    "x": -41.28567,
+    "z": 51.8028,
+    "giro": 244.52484,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_305",
+    "peca": "lampiao",
+    "x": -41.43012,
+    "z": 51.73398,
+    "giro": 244.52484,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 4.60319
+  },
+  {
+    "nome": "poste_306",
+    "peca": "poste",
+    "x": -48.56942,
+    "z": 63.24174,
+    "giro": 228.01279,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_307",
+    "peca": "lampiao",
+    "x": -48.68834,
+    "z": 63.1347,
+    "giro": 228.01279,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 4.44882
+  },
+  {
+    "nome": "poste_308",
+    "peca": "poste",
+    "x": -61.79793,
+    "z": 69.42345,
+    "giro": 36.8699,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_309",
+    "peca": "lampiao",
+    "x": -61.70193,
+    "z": 69.55145,
+    "giro": 36.8699,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 3.8345
+  },
+  {
+    "nome": "poste_310",
+    "peca": "poste",
+    "x": -78.58054,
+    "z": -2.08969,
+    "giro": 54.46186,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_311",
+    "peca": "lampiao",
+    "x": -78.45035,
+    "z": -1.99669,
+    "giro": 54.46186,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 3.71829
+  },
+  {
+    "nome": "poste_312",
+    "peca": "poste",
+    "x": -58.65757,
+    "z": -23.60337,
+    "giro": 237.1061,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_313",
+    "peca": "lampiao",
+    "x": -58.79192,
+    "z": -23.69026,
+    "giro": 237.1061,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 5.91446
+  },
+  {
+    "nome": "poste_314",
+    "peca": "poste",
+    "x": -68.04275,
+    "z": 7.12944,
+    "giro": 42.79771,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_315",
+    "peca": "lampiao",
+    "x": -67.93404,
+    "z": 7.24684,
+    "giro": 42.79771,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 3.65412
+  },
+  {
+    "nome": "poste_316",
+    "peca": "poste",
+    "x": -45.86128,
+    "z": -13.12234,
+    "giro": 41.90608,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_317",
+    "peca": "lampiao",
+    "x": -45.75442,
+    "z": -13.00326,
+    "giro": 41.90608,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 6.02456
+  },
+  {
+    "nome": "poste_318",
+    "peca": "poste",
+    "x": -33.79919,
+    "z": -17.64295,
+    "giro": 221.81975,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_319",
+    "peca": "lampiao",
+    "x": -33.90588,
+    "z": -17.76219,
+    "giro": 221.81975,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 6.91048
+  },
+  {
+    "nome": "poste_320",
+    "peca": "poste",
+    "x": -53.11355,
+    "z": 29.81815,
+    "giro": 15.25441,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_321",
+    "peca": "lampiao",
+    "x": -53.07145,
+    "z": 29.97251,
+    "giro": 15.25441,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 3.8078
+  },
+  {
+    "nome": "poste_322",
+    "peca": "poste",
+    "x": -38.36866,
+    "z": 30.56875,
+    "giro": 195.94549,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_323",
+    "peca": "lampiao",
+    "x": -38.41262,
+    "z": 30.41491,
+    "giro": 195.94549,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 4.89401
+  },
+  {
+    "nome": "poste_324",
+    "peca": "poste",
+    "x": -24.73576,
+    "z": 24.95505,
+    "giro": 216.86962,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_325",
+    "peca": "lampiao",
+    "x": -24.83176,
+    "z": 24.82705,
+    "giro": 216.86962,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 6.04972
+  },
+  {
+    "nome": "poste_326",
+    "peca": "poste",
+    "x": -51.629,
+    "z": 44.72428,
+    "giro": -3.57561,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_327",
+    "peca": "lampiao",
+    "x": -51.63898,
+    "z": 44.88397,
+    "giro": -3.57561,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 3.6809
+  },
+  {
+    "nome": "poste_328",
+    "peca": "poste",
+    "x": -50.45125,
+    "z": 78.45145,
+    "giro": 131.63354,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_329",
+    "peca": "lampiao",
+    "x": -50.33167,
+    "z": 78.34515,
+    "giro": 131.63354,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 4.96161
+  },
+  {
+    "nome": "poste_330",
+    "peca": "poste",
+    "x": -73.17942,
+    "z": -25.69029,
+    "giro": 4.08562,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_331",
+    "peca": "lampiao",
+    "x": -73.16803,
+    "z": -25.5307,
+    "giro": 4.08562,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 5.58807
+  },
+  {
+    "nome": "poste_332",
+    "peca": "poste",
+    "x": -37.01635,
+    "z": -4.23663,
+    "giro": -50.01191,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_333",
+    "peca": "lampiao",
+    "x": -37.13893,
+    "z": -4.13381,
+    "giro": -50.01191,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 6.21936
+  },
+  {
+    "nome": "poste_334",
+    "peca": "poste",
+    "x": -34.40922,
+    "z": 10.17207,
+    "giro": 108.43495,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_335",
+    "peca": "lampiao",
+    "x": -34.25743,
+    "z": 10.12147,
+    "giro": 108.43495,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 5.75132
+  },
+  {
+    "nome": "poste_336",
+    "peca": "poste",
+    "x": -90.34307,
+    "z": -20.99856,
+    "giro": -39.80557,
+    "escala": 0.95,
+    "grupo": "Luzes"
+  },
+  {
+    "nome": "lampiao_337",
+    "peca": "lampiao",
+    "x": -90.4455,
+    "z": -20.87564,
+    "giro": -39.80557,
+    "escala": 1.0,
+    "grupo": "Luzes",
+    "y": 4.97739
+  },
+  {
+    "nome": "barril_338",
+    "peca": "barril",
+    "x": -138.67095,
+    "z": 9.59487,
+    "giro": 38.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "sacos_339",
+    "peca": "sacos",
+    "x": -127.43557,
+    "z": 1.72228,
+    "giro": 38.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "banco_340",
+    "peca": "banco",
+    "x": -132.06593,
+    "z": 4.63272,
+    "giro": 29.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "placa_341",
+    "peca": "placa",
+    "x": -128.72152,
+    "z": 2.49392,
+    "giro": 38.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "barril_aberto_342",
+    "peca": "barril_aberto",
+    "x": -120.38024,
+    "z": -8.3177,
+    "giro": 38.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_macas_343",
+    "peca": "caixa_macas",
+    "x": -119.70393,
+    "z": -8.96656,
+    "giro": 29.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "carrinho_344",
+    "peca": "carrinho",
+    "x": -103.12753,
+    "z": -12.75718,
+    "giro": -5.0,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "barril_345",
+    "peca": "barril",
+    "x": -103.80723,
+    "z": -7.54057,
+    "giro": 89.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_346",
+    "peca": "caixa",
+    "x": -103.53517,
+    "z": -11.34734,
+    "giro": 80.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_347",
+    "peca": "caixa",
+    "x": -103.25408,
+    "z": -20.90798,
+    "giro": 89.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "cesto_348",
+    "peca": "cesto",
+    "x": -103.29594,
+    "z": -21.91386,
+    "giro": 80.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "banco_349",
+    "peca": "banco",
+    "x": -91.72317,
+    "z": -22.4076,
+    "giro": -5.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_macas_350",
+    "peca": "caixa_macas",
+    "x": -90.75143,
+    "z": -22.16909,
+    "giro": -14.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "cesto_351",
+    "peca": "cesto",
+    "x": -93.24468,
+    "z": -22.62414,
+    "giro": -14.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_macas_352",
+    "peca": "caixa_macas",
+    "x": -83.80708,
+    "z": -18.4498,
+    "giro": -5.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "carrinho_353",
+    "peca": "carrinho",
+    "x": -85.2753,
+    "z": -18.30517,
+    "giro": -100.0,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "cesto_354",
+    "peca": "cesto",
+    "x": -80.17115,
+    "z": -3.62018,
+    "giro": 0.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "sacos_355",
+    "peca": "sacos",
+    "x": -79.25863,
+    "z": -3.43063,
+    "giro": -8.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "placa_356",
+    "peca": "placa",
+    "x": -74.61987,
+    "z": -25.61393,
+    "giro": 4.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "barril_aberto_357",
+    "peca": "barril_aberto",
+    "x": -78.48675,
+    "z": -25.48506,
+    "giro": -4.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_macas_358",
+    "peca": "caixa_macas",
+    "x": -72.21219,
+    "z": -25.6448,
+    "giro": 4.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "bandeirolas_359",
+    "peca": "bandeirolas",
+    "x": -64.5101,
+    "z": -25.737,
+    "giro": 4.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_360",
+    "peca": "caixa",
+    "x": -70.1165,
+    "z": -25.5998,
+    "giro": 4.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "cesto_361",
+    "peca": "cesto",
+    "x": -68.04104,
+    "z": -16.97404,
+    "giro": 64.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "banco_362",
+    "peca": "banco",
+    "x": -67.62342,
+    "z": -17.79931,
+    "giro": 64.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "placa_363",
+    "peca": "placa",
+    "x": -68.71155,
+    "z": -15.72056,
+    "giro": 55.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "sacos_364",
+    "peca": "sacos",
+    "x": -53.65875,
+    "z": -20.61076,
+    "giro": -34.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "banco_365",
+    "peca": "banco",
+    "x": -52.77183,
+    "z": -20.11954,
+    "giro": -43.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "barril_aberto_366",
+    "peca": "barril_aberto",
+    "x": -47.90483,
+    "z": -15.52358,
+    "giro": -34.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_macas_367",
+    "peca": "caixa_macas",
+    "x": -47.08659,
+    "z": -15.06653,
+    "giro": -43.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "carrinho_368",
+    "peca": "carrinho",
+    "x": -49.15855,
+    "z": -16.23303,
+    "giro": -129.0,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_369",
+    "peca": "caixa",
+    "x": -58.83177,
+    "z": 6.74492,
+    "giro": 144.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "cesto_370",
+    "peca": "cesto",
+    "x": -59.6415,
+    "z": 6.23434,
+    "giro": 135.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "sacos_371",
+    "peca": "sacos",
+    "x": -54.75428,
+    "z": 10.17146,
+    "giro": 144.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "banco_372",
+    "peca": "banco",
+    "x": -59.35002,
+    "z": -7.16052,
+    "giro": -33.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "placa_373",
+    "peca": "placa",
+    "x": -60.54449,
+    "z": -7.97062,
+    "giro": -42.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_macas_374",
+    "peca": "caixa_macas",
+    "x": -36.09459,
+    "z": -3.27696,
+    "giro": -51.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "barril_375",
+    "peca": "barril",
+    "x": -35.72319,
+    "z": -2.41351,
+    "giro": -51.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_376",
+    "peca": "caixa",
+    "x": -39.08917,
+    "z": -7.51244,
+    "giro": -60.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "carrinho_377",
+    "peca": "carrinho",
+    "x": -31.1807,
+    "z": 3.68387,
+    "giro": -146.0,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "barril_378",
+    "peca": "barril",
+    "x": -33.97457,
+    "z": -0.85605,
+    "giro": -60.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "cesto_379",
+    "peca": "cesto",
+    "x": -45.544,
+    "z": 9.0945,
+    "giro": -63.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "sacos_380",
+    "peca": "sacos",
+    "x": -45.29565,
+    "z": 10.04405,
+    "giro": -72.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "banco_381",
+    "peca": "banco",
+    "x": -47.54444,
+    "z": 4.0072,
+    "giro": -63.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "placa_382",
+    "peca": "placa",
+    "x": -41.07791,
+    "z": 15.63974,
+    "giro": -63.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "barril_aberto_383",
+    "peca": "barril_aberto",
+    "x": -43.14007,
+    "z": 10.87971,
+    "giro": -72.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "bandeirolas_384",
+    "peca": "bandeirolas",
+    "x": -29.66029,
+    "z": 12.0177,
+    "giro": -70.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_385",
+    "peca": "caixa",
+    "x": -30.19036,
+    "z": 10.56954,
+    "giro": -70.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "cesto_386",
+    "peca": "cesto",
+    "x": -31.11891,
+    "z": 6.60436,
+    "giro": -79.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "barril_387",
+    "peca": "barril",
+    "x": -34.80037,
+    "z": 21.80862,
+    "giro": -70.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_388",
+    "peca": "caixa",
+    "x": -34.48328,
+    "z": 22.75727,
+    "giro": -79.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "sacos_389",
+    "peca": "sacos",
+    "x": -49.77232,
+    "z": 13.55307,
+    "giro": 112.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "banco_390",
+    "peca": "banco",
+    "x": -48.33755,
+    "z": 18.53968,
+    "giro": 103.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "placa_391",
+    "peca": "placa",
+    "x": -49.40876,
+    "z": 14.92886,
+    "giro": 112.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "barril_aberto_392",
+    "peca": "barril_aberto",
+    "x": -47.34797,
+    "z": 21.94285,
+    "giro": 112.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_macas_393",
+    "peca": "caixa_macas",
+    "x": -47.78913,
+    "z": 21.10202,
+    "giro": 103.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_394",
+    "peca": "caixa",
+    "x": -46.50579,
+    "z": 35.97526,
+    "giro": 94.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "cesto_395",
+    "peca": "cesto",
+    "x": -46.63515,
+    "z": 35.02678,
+    "giro": 85.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "banco_396",
+    "peca": "banco",
+    "x": -33.59368,
+    "z": 46.077,
+    "giro": -72.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "placa_397",
+    "peca": "placa",
+    "x": -34.00782,
+    "z": 44.71444,
+    "giro": -81.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "barril_aberto_398",
+    "peca": "barril_aberto",
+    "x": -34.98036,
+    "z": 41.07481,
+    "giro": -72.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "carrinho_399",
+    "peca": "carrinho",
+    "x": -46.98415,
+    "z": 64.53254,
+    "giro": 148.0,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "barril_400",
+    "peca": "barril",
+    "x": -43.82455,
+    "z": 59.89593,
+    "giro": 233.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_401",
+    "peca": "caixa",
+    "x": -45.93001,
+    "z": 63.38003,
+    "giro": 242.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "cesto_402",
+    "peca": "cesto",
+    "x": -48.61628,
+    "z": 56.55932,
+    "giro": 56.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "sacos_403",
+    "peca": "sacos",
+    "x": -49.39216,
+    "z": 57.75615,
+    "giro": 47.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_macas_404",
+    "peca": "caixa_macas",
+    "x": -53.49249,
+    "z": 77.63547,
+    "giro": 141.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "bandeirolas_405",
+    "peca": "bandeirolas",
+    "x": -75.97236,
+    "z": 73.45366,
+    "giro": 204.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "barril_406",
+    "peca": "barril",
+    "x": -71.30683,
+    "z": 71.54488,
+    "giro": 195.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "barril_407",
+    "peca": "barril",
+    "x": -80.37804,
+    "z": -30.55191,
+    "giro": 79.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_408",
+    "peca": "caixa",
+    "x": -80.20767,
+    "z": -31.42252,
+    "giro": 70.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "cesto_409",
+    "peca": "cesto",
+    "x": -81.84797,
+    "z": -25.80062,
+    "giro": 79.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "banco_410",
+    "peca": "banco",
+    "x": -119.12914,
+    "z": 1.49498,
+    "giro": 15.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "caixa_macas_411",
+    "peca": "caixa_macas",
+    "x": -124.04554,
+    "z": 3.3548,
+    "giro": 24.58366,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "banco_412",
+    "peca": "banco",
+    "x": -50.83006,
+    "z": -3.10195,
+    "giro": 217.41634,
+    "escala": 0.95,
+    "grupo": "Rua"
+  },
+  {
+    "nome": "feno_413",
+    "peca": "feno",
+    "x": 54.05188,
+    "z": -54.29561,
+    "giro": 20.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "lenha_414",
+    "peca": "lenha",
+    "x": 48.76872,
+    "z": -52.73634,
+    "giro": 11.41634,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "balde_415",
+    "peca": "balde",
+    "x": 66.93627,
+    "z": -56.43617,
+    "giro": 20.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "banqueta_416",
+    "peca": "banqueta",
+    "x": 67.86908,
+    "z": -56.62413,
+    "giro": 11.41634,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "banco_417",
+    "peca": "banco",
+    "x": 61.8207,
+    "z": -54.9535,
+    "giro": 20.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "feno_418",
+    "peca": "feno",
+    "x": 78.5778,
+    "z": -50.43341,
+    "giro": -48.41634,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "lenha_419",
+    "peca": "lenha",
+    "x": 75.52528,
+    "z": -54.41341,
+    "giro": -57.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "balde_420",
+    "peca": "balde",
+    "x": 87.70188,
+    "z": -39.4422,
+    "giro": -48.41634,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "banqueta_421",
+    "peca": "banqueta",
+    "x": 88.19662,
+    "z": -38.65864,
+    "giro": -57.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "banco_422",
+    "peca": "banco",
+    "x": 84.56879,
+    "z": -43.57472,
+    "giro": -48.41634,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "feno_423",
+    "peca": "feno",
+    "x": 65.26295,
+    "z": -39.84079,
+    "giro": 169.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "lenha_424",
+    "peca": "lenha",
+    "x": 70.1187,
+    "z": -38.58383,
+    "giro": 160.41634,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "balde_425",
+    "peca": "balde",
+    "x": 78.74113,
+    "z": -35.75648,
+    "giro": 169.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "banqueta_426",
+    "peca": "banqueta",
+    "x": 77.81341,
+    "z": -36.0842,
+    "giro": 160.41634,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "banco_427",
+    "peca": "banco",
+    "x": 84.06566,
+    "z": -34.3455,
+    "giro": 169.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "feno_428",
+    "peca": "feno",
+    "x": 53.43394,
+    "z": 74.93897,
+    "giro": 133.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "lenha_429",
+    "peca": "lenha",
+    "x": 56.62351,
+    "z": 78.81002,
+    "giro": 124.41634,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "balde_430",
+    "peca": "balde",
+    "x": 62.18955,
+    "z": 95.221,
+    "giro": 133.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "banqueta_431",
+    "peca": "banqueta",
+    "x": 61.63164,
+    "z": 94.41057,
+    "giro": 124.41634,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "banco_432",
+    "peca": "banco",
+    "x": 65.66784,
+    "z": 99.49218,
+    "giro": 133.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "feno_433",
+    "peca": "feno",
+    "x": 72.93984,
+    "z": 92.68396,
+    "giro": 184.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "lenha_434",
+    "peca": "lenha",
+    "x": 74.36064,
+    "z": 92.64133,
+    "giro": 175.41634,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "balde_435",
+    "peca": "balde",
+    "x": 86.96087,
+    "z": 92.52146,
+    "giro": 184.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "banqueta_436",
+    "peca": "banqueta",
+    "x": 86.06768,
+    "z": 92.44502,
+    "giro": 175.41634,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "banco_437",
+    "peca": "banco",
+    "x": 91.97649,
+    "z": 92.50627,
+    "giro": 184.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "feno_438",
+    "peca": "feno",
+    "x": 86.03235,
+    "z": 65.07758,
+    "giro": -27.41634,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "lenha_439",
+    "peca": "lenha",
+    "x": 81.33847,
+    "z": 62.19478,
+    "giro": -36.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "balde_440",
+    "peca": "balde",
+    "x": 99.10667,
+    "z": 77.92712,
+    "giro": -27.41634,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "banqueta_441",
+    "peca": "banqueta",
+    "x": 99.89169,
+    "z": 78.50779,
+    "giro": -36.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "banco_442",
+    "peca": "banco",
+    "x": 94.46299,
+    "z": 75.04334,
+    "giro": -27.41634,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "feno_443",
+    "peca": "feno",
+    "x": 70.43451,
+    "z": 67.36997,
+    "giro": 60.58366,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "lenha_444",
+    "peca": "lenha",
+    "x": 69.66461,
+    "z": 68.58762,
+    "giro": 51.41634,
+    "escala": 0.95,
+    "grupo": "Quintais"
+  },
+  {
+    "nome": "carrinho_445",
+    "peca": "carrinho",
+    "x": -109.6,
+    "z": -5.0,
+    "giro": 19.52619,
+    "escala": 0.94,
+    "grupo": "Porto"
+  },
+  {
+    "nome": "caixa_446",
+    "peca": "caixa",
+    "x": -107.6,
+    "z": -5.0,
+    "giro": 19.52619,
+    "escala": 0.94,
+    "grupo": "Porto"
+  },
+  {
+    "nome": "barrilete_447",
+    "peca": "barrilete",
+    "x": -135.6,
+    "z": 10.0,
+    "giro": 19.52619,
+    "escala": 0.94,
+    "grupo": "Porto"
+  },
+  {
+    "nome": "caixa_448",
+    "peca": "caixa",
+    "x": -94.6,
+    "z": -5.0,
+    "giro": 19.52619,
+    "escala": 0.94,
+    "grupo": "Porto"
+  },
+  {
+    "nome": "cesto_449",
+    "peca": "cesto",
+    "x": -96.6,
+    "z": -4.0,
+    "giro": 19.52619,
+    "escala": 0.94,
+    "grupo": "Porto"
+  },
+  {
+    "nome": "barrilete_450",
+    "peca": "barrilete",
+    "x": -95.6,
+    "z": -4.0,
+    "giro": 19.52619,
+    "escala": 0.94,
+    "grupo": "Porto"
+  },
+  {
+    "nome": "sacos_451",
+    "peca": "sacos",
+    "x": -74.6,
+    "z": 1.0,
+    "giro": 19.52619,
+    "escala": 0.94,
+    "grupo": "Porto"
+  },
+  {
+    "nome": "carrinho_452",
+    "peca": "carrinho",
+    "x": -57.6,
+    "z": 24.0,
+    "giro": 19.52619,
+    "escala": 0.94,
+    "grupo": "Porto"
+  },
+  {
+    "nome": "caixa_453",
+    "peca": "caixa",
+    "x": -55.6,
+    "z": 24.0,
+    "giro": 19.52619,
+    "escala": 0.94,
+    "grupo": "Porto"
+  },
+  {
+    "nome": "sacos_454",
+    "peca": "sacos",
+    "x": -54.6,
+    "z": 24.0,
+    "giro": 19.52619,
+    "escala": 0.94,
+    "grupo": "Porto"
+  },
+  {
+    "nome": "barrilete_455",
+    "peca": "barrilete",
+    "x": -56.6,
+    "z": 25.0,
+    "giro": 19.52619,
+    "escala": 0.94,
+    "grupo": "Porto"
+  },
+  {
+    "nome": "barril_aberto_456",
+    "peca": "barril_aberto",
+    "x": -55.6,
+    "z": 25.0,
+    "giro": 19.52619,
+    "escala": 0.94,
+    "grupo": "Porto"
+  },
+  {
+    "nome": "amarra_457",
+    "peca": "amarra",
+    "x": -129.59018,
+    "z": 13.96361,
+    "giro": 34.38042,
+    "escala": 1.0,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "amarra_458",
+    "peca": "amarra",
+    "x": -132.64382,
+    "z": 16.05295,
+    "giro": 34.38042,
+    "escala": 1.0,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "amarra_459",
+    "peca": "amarra",
+    "x": -115.4407,
+    "z": 6.77644,
+    "giro": 29.05448,
+    "escala": 1.0,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "amarra_460",
+    "peca": "amarra",
+    "x": -118.67508,
+    "z": 8.57332,
+    "giro": 29.05448,
+    "escala": 1.0,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "amarra_461",
+    "peca": "amarra",
+    "x": -87.21402,
+    "z": 5.16414,
+    "giro": -19.65411,
+    "escala": 1.0,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "amarra_462",
+    "peca": "amarra",
+    "x": -90.69846,
+    "z": 3.91968,
+    "giro": -19.65411,
+    "escala": 1.0,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "amarra_463",
+    "peca": "amarra",
+    "x": -70.92253,
+    "z": 17.07539,
+    "giro": -47.91091,
+    "escala": 1.0,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "amarra_464",
+    "peca": "amarra",
+    "x": -73.40259,
+    "z": 14.32961,
+    "giro": -47.91091,
+    "escala": 1.0,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "amarra_465",
+    "peca": "amarra",
+    "x": -62.04792,
+    "z": 34.89136,
+    "giro": -73.44278,
+    "escala": 1.0,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "amarra_466",
+    "peca": "amarra",
+    "x": -63.10232,
+    "z": 31.34478,
+    "giro": -73.44278,
+    "escala": 1.0,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "amarra_467",
+    "peca": "amarra",
+    "x": -64.20376,
+    "z": 57.27774,
+    "giro": 254.93176,
+    "escala": 1.0,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "amarra_468",
+    "peca": "amarra",
+    "x": -63.24188,
+    "z": 53.70496,
+    "giro": 254.93176,
+    "escala": 1.0,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "amarra_469",
+    "peca": "amarra",
+    "x": -84.79954,
+    "z": 69.21308,
+    "giro": 205.11476,
+    "escala": 1.0,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "amarra_470",
+    "peca": "amarra",
+    "x": -81.44934,
+    "z": 67.64268,
+    "giro": 205.11476,
+    "escala": 1.0,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "caixa_peixe",
+    "peca": "caixa",
+    "x": -56.5,
+    "z": -3.35,
+    "giro": 43,
+    "escala": 1.35,
+    "grupo": "Feira",
+    "y": 2.96
+  },
+  {
+    "nome": "caixa_castanhas",
+    "peca": "caixa",
+    "x": -50.1,
+    "z": -7.2,
+    "giro": 43,
+    "escala": 1.35,
+    "grupo": "Feira",
+    "y": 3.54
+  },
+  {
+    "nome": "caixa_carga",
+    "peca": "caixa",
+    "x": -87.9,
+    "z": 2.8,
+    "giro": -19,
+    "escala": 1.5,
+    "grupo": "Porto",
+    "y": 1.6
+  },
+  {
+    "nome": "caixa_carga_b",
+    "peca": "caixa",
+    "x": -87,
+    "z": 2.95,
+    "giro": -19,
+    "escala": 1.1,
+    "grupo": "Porto",
+    "y": 1.6
+  }
+]

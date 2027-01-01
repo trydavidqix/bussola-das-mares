@@ -15,12 +15,16 @@ var _alvo := Vector2.ZERO
 var _pisca := 2.4
 var _atencao := 1.8
 var _aleatorio := RandomNumberGenerator.new()
+## Quanto cada som abre a boca, quando o rosto é pintado e não tem formas na malha
+const ABRE := {&"A":1.,&"O":.8,&"E":.55,&"I":.35,&"U":.45,&"L":.4,&"FV":.15,&"rir":.8,&"surpreso":.75,&"assustado":.5}
+var _pintado := false
 
 func _init(alvo: MeshInstance3D) -> void:
 	malha=alvo
 	_aleatorio.seed=947 if alvo.get_parent().name=="menino" else alvo.get_instance_id()
 	for i in malha.get_blend_shape_count():
 		indices[malha.mesh.get_blend_shape_name(i)]=i
+	_pintado=malha.mesh.get_surface_count()>0 and malha.mesh.surface_get_format(0)&Mesh.ARRAY_FORMAT_COLOR and malha.mesh.surface_get_format(0)&Mesh.ARRAY_FORMAT_TEX_UV2 and indices.has(&"A") and malha.name==&"Rosto" and _so_pintura()
 
 func expressao(nome: StringName, tempo:=0.22) -> void:
 	if nome==&"dentes": nome=&"E"
@@ -54,6 +58,7 @@ func _process(dt:float) -> void:
 	var pai:=get_parent()
 	if not pai.is_processing():
 		if pai.material.get_shader_parameter("piscar")==1.: malha.set_blend_shape_value(indices[&"piscar"],1.)
+		if _pintado: _pintar()
 		return
 	_pisca-=dt
 	_atencao-=dt
@@ -84,10 +89,26 @@ func _atualizar(dt:float) -> void:
 		valor=valor*(1.-voz)+fala.get(k,0.)
 		valor=lerpf(valor,float(k==&"piscar"),piscar)
 		_aplicar(indices[k],valor)
+	if _pintado: _pintar()
 	_olhar=_olhar.lerp(_alvo,1.-exp(-dt*13.))
 	for k in [&"esquerda",&"direita",&"cima",&"baixo"]:
 		var v:=_olhar.x if k in [&"esquerda",&"direita"] else _olhar.y
 		_aplicar(indices[k],maxf(0.,v if k in [&"esquerda",&"cima"] else -v))
+
+## No rosto pintado as formas da malha não mexem nada: quem fecha e abre é a pintura
+func _so_pintura() -> bool:
+	var uv: PackedVector2Array=malha.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV2]
+	return not uv.is_empty() and uv[0].x<-3.
+
+func _pintar() -> void:
+	var mt:=malha.material_override as ShaderMaterial
+	if mt==null: return
+	var boca:=0.
+	for k:StringName in ABRE:
+		if indices.has(k): boca+=malha.get_blend_shape_value(indices[k])*ABRE[k]
+	mt.set_shader_parameter(&"rosto_pintado",true)
+	mt.set_shader_parameter(&"fecha_olhos",malha.get_blend_shape_value(indices[&"piscar"]))
+	mt.set_shader_parameter(&"abre_boca",clampf(boca,0.,1.))
 
 func _aplicar(i:int, v:float) -> void:
 	if absf(malha.get_blend_shape_value(i)-v)>.0001:

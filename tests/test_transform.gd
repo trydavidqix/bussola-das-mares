@@ -12,7 +12,10 @@ func _initialize() -> void:
 	m._poses.clear(); m.barco.desembarcar(); m.camera.set_physics_process(false); m.camera.set_process_unhandled_input(false); m.rumo.process_mode = Node.PROCESS_MODE_DISABLED
 	for c: Node in m.rumo.get_children(): if c is CanvasLayer or c is CanvasItem or c is Node3D: c.hide()
 	p.tela.escurece(1.0, 0.0); var man: Node3D = load("res://story/morning.gd").new(); man.historia = p; man.mar = m; p.add_child(man); await quadros(2); man.comecar(); await quadros(4); await espera(func() -> bool: return man.modo == "maleta" and not man._falando, "manha pronta"); man.modo = "fim"; man.objetivo(); man.convite.hide(); await quadros(4)
-	n = load("res://story/transform.gd").new(); n.historia = p; n.mar = m; n.manha = man; p.add_child(n); await quadros(2); n.comecar(); await quadros(120); await foto("01-medalhao"); ver(n.pista() == "medalhao", "convite do medalhao")
+	n = load("res://story/transform.gd").new(); n.historia = p; n.mar = m; n.manha = man; p.add_child(n)
+	var retornos := [0]
+	n.voltou.connect(func() -> void: retornos[0] += 1)
+	await quadros(2); n.comecar(); await quadros(120); await foto("01-medalhao"); ver(n.pista() == "medalhao", "convite do medalhao")
 	await toca(&"agir"); await quadros(200); await foto("02-brilha"); await espera(func() -> bool: return n.roda.aberta, "a roda abre"); await quadros(70); await foto("02a-roda")
 	Input.action_press(&"mover_direita"); await quadros(30); Input.action_release(&"mover_direita"); await quadros(30); ver(n.roda.qual == 2 and not n.roda.livre(2), "aponta para uma forma escondida"); await foto("02b-escondida"); await toca(&"agir"); await quadros(90); ver(n.roda.aberta and n.modo == "medalhao", "forma escondida nao transforma")
 	n.roda.voltar(); await quadros(10); ver(n.pista() == "medalhao" and not n.roda.aberta, "voltar deixa olhar outra vez"); await toca(&"agir"); await espera(func() -> bool: return n.roda.aberta, "a roda abre outra vez"); await quadros(60); ver(n.roda.qual == 0, "comeca no peixe"); await toca(&"agir"); await quadros(30); await foto("02c-confirma")
@@ -26,6 +29,8 @@ func _initialize() -> void:
 	n.peixe.global_position = Vector3(900 + 36, -1.2, 900); n.camera._guinada = -PI * .5; Input.action_press(&"mover_frente"); Input.action_press(&"correr"); await quadros(420); Input.action_release(&"mover_frente"); Input.action_release(&"correr"); ver(n.peixe.global_position.x < 943.0, "nao sai da bacia: %.1f" % n.peixe.global_position.x); ver(await nada(n._marca("subida"), "subida"), "volta a subida")
 	ver(n.apanhadas >= 1, "apanhou perolas: %d" % n.apanhadas); ver(n.visto.size() >= 3, "comentou o que viu"); await quadros(20); ver(n.pista() == "subir", "convite de voltar"); await toca(&"agir")
 	await espera(func() -> bool: return n.modo == "sobe" and n.barco.visible, "volta ao barco"); await quadros(130); await foto("19-volta"); await espera(func() -> bool: return n.modo == "fim", "acaba")
+	ver(retornos[0] == 1, "esperava o sinal voltou uma vez, recebi %d" % retornos[0])
+	await conferir_saida()
 	print("TESTES TRANSFORMA %d, falhas %d" % [contas, falhas]); quit(1 if falhas else 0)
 
 

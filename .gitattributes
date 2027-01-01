@@ -1,6 +1,12 @@
 * text=auto eol=lf
-*.ps1 text eol=crlf
 *.glb binary
-*.hdr binary
-*.jpg binary
+*.res binary
+*.scn binary
 *.png binary
+*.jpg binary
+*.webp binary
+*.wav binary
+*.ogg binary
+*.ttf binary
+*.bin binary
+*.mp4 binary

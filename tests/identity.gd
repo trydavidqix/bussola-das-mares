@@ -1,5 +1,12 @@
 extends RefCounted
-# Teste externo aos geradores. Lê o NPZ original convertido para mm, não a malha do gerador.
+# Elenco de 30/12/2026, ver CREDITOS.md. Referências independentes da importação.
+# Arquivos da equipe, posições POSITION em mm e índices da pose de repouso:
+# menino-novo/jogo/menino.glb 8d004710d91e1d6321dc35f8f24b567f19a315571a6eae20486414259caef112
+# mico-folha/mico.glb 8275a690124d43420b776ee6279c85b45ac1d1b6fe6c4e086959a3d023a993e1
+const REFERENCIAS := {
+	"menino": "9e7e26253ed46752380fd5ce475f11c8d8a08f2f0651fde8888156223fbc3b75",
+	"mico": "60c57be0f7092676b41cd6fee9445bf51c5401043bce22aada30ebee61615da7"
+}
 const PASSO:=10.
 var vertices:=PackedVector3Array()
 var idx:=PackedInt32Array()
@@ -18,11 +25,25 @@ func avaliar(nome:String,modelo:Node,ver:Callable):
 	altura=1250. if menino else 620.
 	corte=965. if menino else 397.
 	teste=ver
-	var arquivo:=FileAccess.open(OS.get_environment("BUSSOLA_PROVA")+"/"+nome+".bin",FileAccess.READ)
+	var caminho:="res://tests/"+nome+"-3012.bin"
+	if not FileAccess.file_exists(caminho) or FileAccess.get_sha256(caminho)!=REFERENCIAS[nome]:
+		ver.call(false, "referência ausente ou alterada: "+caminho)
+		return
+	var arquivo:=FileAccess.open(caminho,FileAccess.READ)
+	if arquivo==null or arquivo.get_length()<8:
+		ver.call(false, "referência ilegível ou incompleta: "+caminho)
+		return
 	var nv:=arquivo.get_32()
 	var nf:=arquivo.get_32()
+	if nv<3 or nf<1 or arquivo.get_length()!=8+12*(nv+nf):
+		ver.call(false, "tamanho inválido da referência: "+caminho)
+		return
 	vertices=arquivo.get_buffer(nv*12).to_vector3_array()
 	idx=arquivo.get_buffer(nf*12).to_int32_array()
+	for i in idx:
+		if i<0 or i>=nv:
+			ver.call(false, "índice inválido na referência: "+caminho)
+			return
 	for mi:MeshInstance3D in modelo.find_children("*","MeshInstance3D",true,false):
 		for i in mi.mesh.get_surface_count():
 			var d:=mi.mesh.surface_get_arrays(i)
@@ -30,14 +51,15 @@ func avaliar(nome:String,modelo:Node,ver:Callable):
 			for q:Vector3 in d[Mesh.ARRAY_VERTEX]:novo.append(q*1000.)
 			for j:int in d[Mesh.ARRAY_INDEX]:faces.append(j+base)
 	ver.call(absf(altura-topo())<1.,id+" altura original")
+	var largura:=1344 if menino else 1024
 	for ang in [0.,45.,90.,180.]:
-		var a:=mascara(vertices,idx,ang)
-		var b:=mascara(novo,faces,ang)
+		var a:=mascara(vertices,idx,ang,largura)
+		var b:=mascara(novo,faces,ang,largura)
 		var un:=0
 		var inter:=0
 		var uc:=0
 		var ic:=0
-		var lim:=int(corte/altura*1200)*1024
+		var lim:=int(corte/altura*1200)*largura
 		for i in a.size():
 			if a[i] or b[i]:
 				un+=1
@@ -48,8 +70,7 @@ func avaliar(nome:String,modelo:Node,ver:Callable):
 		var todo:=float(inter)/maxi(1,un)
 		var cab:=float(ic)/maxi(1,uc)
 		print("%s %d° IoU corpo %.3f%% cabeca %.3f%%"%[id,ang,todo*100,cab*100])
-		# O corpo do menino foi refeito a pedido em 26/12; o rosto e o cabelo continuam presos ao aprovado.
-		ver.call(todo>=(.89 if menino else .97) and cab>=.95,id+" silhueta "+str(ang))
+		ver.call(todo>=(.99 if menino else .97) and cab>=.95,id+" silhueta "+str(ang))
 	distancia()
 
 func topo()->float:
@@ -57,14 +78,14 @@ func topo()->float:
 	for p in novo:h=maxf(h,p.y)
 	return h
 
-func mascara(v:PackedVector3Array,f:PackedInt32Array,ang:float)->PackedByteArray:
+func mascara(v:PackedVector3Array,f:PackedInt32Array,ang:float,largura:int)->PackedByteArray:
 	var pts:=PackedVector2Array()
 	var escala:=1200./altura
 	var a:=cos(deg_to_rad(ang))
 	var b:=sin(deg_to_rad(ang))
-	for q in v:pts.append(Vector2(512+(q.x*a-q.z*b)*escala,q.y*escala))
+	for q in v:pts.append(Vector2(0.5*largura+(q.x*a-q.z*b)*escala,q.y*escala))
 	var m:=PackedByteArray()
-	m.resize(1024*1248)
+	m.resize(largura*1248)
 	for i in range(0,f.size(),3):
 		var p:=pts[f[i]]
 		var q:=pts[f[i+1]]
@@ -77,8 +98,8 @@ func mascara(v:PackedVector3Array,f:PackedInt32Array,ang:float)->PackedByteArray
 			var yy:=y+.5
 			var x0:=lerpf(p.x,r.x,(yy-p.y)/(r.y-p.y))
 			var x1:=lerpf(p.x,q.x,(yy-p.y)/(q.y-p.y)) if yy<q.y else lerpf(q.x,r.x,(yy-q.y)/(r.y-q.y))
-			for x in range(maxi(0,ceili(minf(x0,x1)-.5)),mini(1024,ceili(maxf(x0,x1)-.5))):
-				m[1024*y+x]=1
+			for x in range(maxi(0,ceili(minf(x0,x1)-.5)),mini(largura,ceili(maxf(x0,x1)-.5))):
+				m[largura*y+x]=1
 	return m
 
 func distancia():
@@ -119,11 +140,14 @@ func distancia():
 	for k in 2:
 		var valores:Array=medidas[k]
 		valores.sort()
+		if valores.is_empty():
+			teste.call(false,id+" superfície sem amostras")
+			continue
 		var med:float=valores[valores.size()/2]
 		var p95:float=valores[ceili(.95*valores.size())-1]
 		var zona:String=["corpo","cara"][k]
 		print("%s %s n=%d med=%.3f p95=%.3f mm (inf se fora da busca)"%[id,zona,valores.size(),med,p95])
-		if not (menino and k==0): teste.call(valores.size()>300 and med<=2. and p95<=6.,id+" superficie "+zona)
+		teste.call(valores.size()>300 and med<=2. and p95<=6.,id+" superficie "+zona)
 
 func regiao(p:Vector3)->int:
 	if p.y<corte:return 0

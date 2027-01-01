@@ -3,18 +3,18 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5ffgjobopkbh"
-path="res://.godot/imported/avo-cozinheira_avo-cozinheira_cor.jpg-53851003aa57718cd9b1f3ebe2773693.ctex"
+path="res://.godot/imported/avo-cozinheira_avo-cozinheira_cor.jpg-82dd3995cc4eee8e9929801b202abc10.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "d82129744e7be188f4782b8f46d0e468"
+"md5": "a899ce9cb6a4d6aa428ff6994655ae06"
 }
 
 [deps]
 
 source_file="res://characters/avo-cozinheira_avo-cozinheira_cor.jpg"
-dest_files=["res://.godot/imported/avo-cozinheira_avo-cozinheira_cor.jpg-53851003aa57718cd9b1f3ebe2773693.ctex"]
+dest_files=["res://.godot/imported/avo-cozinheira_avo-cozinheira_cor.jpg-82dd3995cc4eee8e9929801b202abc10.ctex"]
 
 [params]
 

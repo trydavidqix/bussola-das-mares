@@ -55,12 +55,13 @@ func equipar(pai:Node3D,longe:bool) -> void:
 	for x in [-1.01,.703]:
 		caixa(Vector3(x,.506,0),Vector3(.32,.08,1.267),MEL,.019)
 	tubo(Vector3(.496,.165,0),Vector3(.39,3.892,0),.084,P,10,.058)
-	var a:=Vector3(-1.986,1.241,0)
+	var a:=Vector3(-1.986,1.561,0)
 	var b:=Vector3(-1.478,3.492,0)
-	var c:=Vector3(.455,1.023,0)
+	var c:=Vector3(.445,1.343,0)
 	var d:=Vector3(.395,2.964,0)
 	tubo(a-X*.135,c+X*.196,.054,MEL)
 	tubo(b-X*.138+Y*.037,d+X*.111,.063,MEL)
+	var madeira := [Vector2i(0,ix.size())]
 	fio([casco(0,1),a,b,Vector3(.39,3.846,0),casco(1,1)],.014,"ffd896")
 	var e:=Vector3(.472,3.626,.01)
 	var f:=Vector3(.642,1.055,.01)
@@ -76,13 +77,15 @@ func equipar(pai:Node3D,longe:bool) -> void:
 		rede(Vector3(-.973,.762,.888),Vector3(1.002,.779,.887),.597)
 		cesto(Vector3(-1.41,.2,.031),.256,.413)
 		corda(Vector3(1.24,.379,-.109),.296,6)
+		var inicio_remos := ix.size()
 		for j in [-1,1]:
 			remo(Vector3(.535,.281,j*.305),Vector3(-1.46,.36,j*.369))
+		madeira.append(Vector2i(inicio_remos,ix.size()))
 		for q in [-1.595,.455,1.676]:
 			var p:=casco((q+2.382)/5,1)
 			tubo(p,p+Y*.115,.036,P)
 			tubo(p+Y*.114-X*.091,p+Y*.114+X*.091,.033,MEL)
-	juntar(pai,"Caravela",155,not longe)
+	juntar(pai,"Caravela",155,not longe).set_meta("trechos_madeira",madeira)
 	pano(a,b,c,d,false)
 	pano(f,e,g,e,true)
 	var material:=pintar(preload("sail.gdshader"))

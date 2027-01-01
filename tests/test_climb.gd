@@ -155,20 +155,15 @@ func pouso(a: Animador, p: Companheiro, pele: Pele):
 	ver(baixo>=-.0005, "quina livre no arco inteiro")
 	ver(pior<=LIMITE and altura<=LIMITE,"pés ficam no topo")
 
-# O ensaio de integração também usa a cópia do controle quando estiver disponível.
+# O controle usado pelo jogo deve chegar à borda pela parede real do teste.
 func controle_real(p: Companheiro, a: Animador, pele: Pele):
-	var fonte := ""
-	for caminho in ["res://companion/tamarin_control.gd","res://player/tamarin_control.gd",ProjectSettings.globalize_path("res://")+"../escalada/tamarin_control.gd"]:
-		if FileAccess.file_exists(caminho):
-			fonte = FileAccess.get_file_as_string(caminho)
-			break
-	if fonte.is_empty():
-		print("Sem cópia de tamarin_control.gd. Somente ensaio de metadados.")
+	const CAMINHO := "res://characters/duo/tamarin_control.gd"
+	if not ResourceLoader.exists(CAMINHO):
+		ver(false, "falta o controle do mico: " + CAMINHO)
 		return
-	var script := GDScript.new()
-	script.source_code = fonte
-	if script.reload() != OK:
-		ver(false,"ler o controle do mico")
+	var script := load(CAMINHO) as Script
+	if script == null or not script.can_instantiate():
+		ver(false, "controle do mico inválido: " + CAMINHO)
 		return
 	var c: Node = script.new()
 	root.add_child(c)
@@ -176,10 +171,19 @@ func controle_real(p: Companheiro, a: Animador, pele: Pele):
 	var ap := a.reprodutor
 	var s: Skeleton3D = a.corpo.esqueleto
 	p.position = Vector3(0,47.,.47)
-	p.set_meta("escalada","")
+	p.velocity = Vector3.ZERO
+	Entradas.garantir_acoes()
+	c.ativar(true)
 	a._process(PASSO)
+	Input.action_press(&"mover_frente")
 	await physics_frame
-	ver(c._tentar_iniciar_escalada(Vector3.FORWARD,false),"parede escalável do controle")
+	var iniciou: bool = c.escalando and p.get_meta("escalada") == "parede"
+	ver(iniciou,"mico não iniciou a escalada com mover_frente")
+	if not iniciou:
+		Input.action_release(&"mover_frente")
+		c.ativar(false)
+		c.queue_free()
+		return
 	var topo := false
 	var pior := 0.
 	var pior_parede := 0.
@@ -190,10 +194,6 @@ func controle_real(p: Companheiro, a: Animador, pele: Pele):
 	var arrasto := 0.
 	for i in 94:
 		await physics_frame
-		if c.subindo_borda(): c._processar_subida_borda(PASSO)
-		elif c.escalando: c._processar_escalada(PASSO,Vector2.UP,false,false)
-		p.set_meta("escalada","borda" if c.subindo_borda() else ("parede" if c.escalando else ""))
-		p.set_meta("escalada_vel",Vector2(0,c.velocidade_escalar) if c.escalando else Vector2.ZERO)
 		if a.has_method("_physics_process"): a._physics_process(PASSO)
 		a._process(PASSO)
 		ap.advance(0.)
@@ -220,6 +220,8 @@ func controle_real(p: Companheiro, a: Animador, pele: Pele):
 				if absf(wrapf(u+[0.,.5,.30,.80][k],-.5,.5))<=.065:
 					pior_parede = maxf(pior_parede,absf(pontas[k].z))
 		else: break
+	Input.action_release(&"mover_frente")
+	c.ativar(false)
 	print("Controle, borda a %.1f mm em %d poses, pé final %.3f, penetra %.2f mm, apoio %.2f mm"%[(50.-inicio)*1000,contei,p.position.y,pior*1000,pior_parede*1000])
 	print("Apoio no remate %.2f mm de deslize"%[arrasto*1000.])
 	ver(arrasto<=LIMITE,"palmas não escorregam na quina")
@@ -294,7 +296,7 @@ class Pele:
 	var ossos := []
 	func _init(modelo: Node, s: Skeleton3D):
 		for mc: MeshInstance3D in modelo.find_children("*","MeshInstance3D",true,false):
-			if mc.find_blend_shape_by_name("dobra_canelaE")<0: continue
+			if mc.find_blend_shape_by_name("dobra_canelaE")<0 and (not OssosBussola.ual(s) or mc.find_blend_shape_by_name("piscar")>=0): continue
 			var dados := mc.mesh.surface_get_arrays(0)
 			var pos: PackedVector3Array = dados[0]
 			var pesos: PackedFloat32Array = dados[Mesh.ARRAY_WEIGHTS]
@@ -306,6 +308,13 @@ class Pele:
 				for raiz in ["mao","dedos","indicador","medio","anelar","minimo","polegar","bico","pe"]:
 					if nome.begins_with(raiz) and nome.right(1) in ["E","D"]:
 						k = (2 if raiz in ["pe","bico"] else 0) + int(nome.ends_with("D"))
+				if OssosBussola.ual(s):
+					for l in ["E","D"]:
+						for base in ["mao","pe","bico"]:
+							if nome==OssosBussola.nome(s,base+l): k=(0 if base=="mao" else 2)+int(l=="D")
+						for dedo in OssosBussola.DEDOS:
+							for falange in [1,2,3]:
+								if nome==OssosBussola.nome(s,dedo+str(falange)+l): k=int(l=="D")
 				grupos.append(k)
 				ossos.append([s.find_bone(nome),mc.skin.get_bind_pose(i)])
 			for v in pos.size():

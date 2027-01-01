@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dtkjtnhryf1un"
-path="res://.godot/imported/poco.glb-a13200cef1493604857591bd196a8941.scn"
+path="res://.godot/imported/poco.glb-9fe20ab403e4bc8e135e48a542efd0c2.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/poco.glb"
-dest_files=["res://.godot/imported/poco.glb-a13200cef1493604857591bd196a8941.scn"]
+dest_files=["res://.godot/imported/poco.glb-9fe20ab403e4bc8e135e48a542efd0c2.scn"]
 
 [params]
 

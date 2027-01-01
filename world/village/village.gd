@@ -13,6 +13,7 @@ var dentro := false
 var trancada := false  ## a porta do quarto espera pelo fim da conversa
 var exterior := Node3D.new()
 var origem_quarto := Vector3(-12,ALTO+3.45,-16.92)
+var orbita := preload("res://player/manual_orbit.gd").new()
 var vista_quarto: Camera3D
 
 func _ready() -> void:
@@ -33,7 +34,7 @@ func _ready() -> void:
 	sol.shadow_normal_bias=.85
 	sol.directional_shadow_blend_splits=true
 	var ar:Environment=get_child(primeiro+1).environment
-	ar.sky.sky_material.shader=preload("res://sky/horizon.gdshader")
+	ar.sky.sky_material.shader=preload("res://wildlife/sky/horizon.gdshader")
 	ar.ambient_light_color=Color("a1b9c9")
 	ar.ambient_light_energy=.50
 	ar.fog_light_color=Color("a8c9c4")
@@ -61,7 +62,7 @@ func _ready() -> void:
 	_mar()
 	var agua:ShaderMaterial=$Mar.material_override
 	var alturas:Texture2D=agua.get_shader_parameter("relevo")
-	agua.shader=preload("cove.gdshader")
+	agua.shader=preload("res://wildlife/sky/tide.gdshader")
 	agua.set_shader_parameter("relevo",alturas)
 	agua.set_shader_parameter("lado",float(LADO))
 	sol.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
@@ -85,6 +86,8 @@ func _ready() -> void:
 	vista_quarto.fov=65
 	vista_quarto.near=.04
 	add_child(vista_quarto)
+	vista_quarto.add_child(orbita)
+	load("res://story/sea.gd").instalar_ondas(self)
 
 func dupla() -> void:
 	menino = Jogador.new()
@@ -126,6 +129,8 @@ func dupla() -> void:
 	camera.distancia_min=1.8
 	add_child(camera)
 	mico.camera=camera.camera
+	var efeitos_de_chao := preload("res://effects/ground.gd").new()
+	efeitos_de_chao.ligar(self, menino, mico)
 
 var porta:Node3D
 func construir() -> void:
@@ -169,7 +174,7 @@ func _physics_process(_dt:float) -> void:
 		if p.z < origem_quarto.z-3.68 and absf(p.x-origem_quarto.x)<.85:
 			if trancada: menino.position.z = origem_quarto.z-3.6
 			else: mudar(false)
-	elif absf(p.x-PORTA)<.7 and p.z < -14.25 and p.z > -15.3 and absf(p.y-ALTO-.36)<1.9:
+	elif menino.is_physics_processing() and absf(p.x-PORTA)<.7 and p.z < -14.25 and p.z > -15.3 and absf(p.y-ALTO-.36)<1.9:
 		mudar(true)
 
 func mudar(entrar:bool) -> void:
@@ -186,11 +191,15 @@ func mudar(entrar:bool) -> void:
 		corpo.velocity=Vector3.ZERO
 		corpo.reset_physics_interpolation()
 	if entrar:
+		orbita.zerar()
 		_interior()
 		vista_quarto.reset_physics_interpolation()
 		vista_quarto.current=true
 		mico.camera=vista_quarto
 	else:
+		# Ao voltar do interior o menino já cruzou a soleira.
+		porta.rotation.y=PI*.5
+		porta.reset_physics_interpolation()
 		camera._guinada=0
 		camera._tempo_sem_mexer=0
 		camera._inclinacao=-.16
@@ -213,4 +222,4 @@ func _interior() -> void:
 func _process(_dt:float) -> void:
 	var perto:=menino.position.distance_to($porta_casa.position)<2.06
 	porta.rotation.y=move_toward(porta.rotation.y,PI*.5 if perto else 0.0,5*_dt)
-	if dentro: _interior()
+	if dentro and not orbita.atualizar(menino,_dt,camera.distancia_base): _interior()

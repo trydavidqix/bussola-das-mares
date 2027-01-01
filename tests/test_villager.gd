@@ -1,5 +1,5 @@
 extends SceneTree
-## godot --headless --path . --script res://tests/test_villager.gd
+## godot --headless --path jogos/bussola --script res://tests/test_villager.gd
 
 const _Morador := preload("res://characters/villager.gd")
 const _Animador := preload("res://characters/animator.gd")

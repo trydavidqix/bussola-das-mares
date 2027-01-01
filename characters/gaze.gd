@@ -71,11 +71,6 @@ func definir_alvo(ponto: Vector3) -> void:
 	usar_ponto_alvo = true
 
 
-func limpar_alvo() -> void:
-	usar_ponto_alvo = false
-	no_alvo = null
-
-
 func tem_piscar() -> bool:
 	return _malha_resolvida != null and _idx_piscar != -1
 
@@ -234,7 +229,7 @@ func _vincular_piscar(esqueleto: Skeleton3D) -> void:
 
 func _encontrar_osso(esqueleto: Skeleton3D, nome: StringName, alternativas: Array) -> int:
 	if nome != &"":
-		var idx: int = esqueleto.find_bone(String(nome))
+		var idx: int = OssosBussola.id(esqueleto,nome)
 		if idx != -1:
 			return idx
 	var alvo_min: String = String(nome).to_lower()

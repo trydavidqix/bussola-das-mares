@@ -48,4 +48,5 @@ func _initialize() -> void:
 	await espera(func() -> bool: return n.modo == "fogo" and not n._falando, "volta ao barco"); await foto("30-fogareiro"); await toca(&"agir"); await espera(func() -> bool: return n.modo == "assa" and not n._falando, "fogo aceso"); await foto("31-assa")
 	await segura(&"agir", 240); ver(n.assado > .4 and n.assado < .85, "assa enquanto se segura: %.2f" % n.assado); await segura(&"agir", 180); ver(n.pista() == "servir", "fica dourado"); await foto("32-dourado"); await toca(&"agir")
 	await quadros(100); await foto("33-serve"); await quadros(72); await quadros(26); await foto("34-come"); await quadros(180); await foto("34b-come"); await espera(func() -> bool: return n.modo == "fim", "comem"); await foto("35-fim"); ver(visto[2] == 1, "comeram uma vez")
+	await conferir_saida()
 	print("TESTES MANHA %d, falhas %d" % [contas, falhas]); quit(1 if falhas else 0)

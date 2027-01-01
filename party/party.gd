@@ -1,4 +1,5 @@
 extends Node3D
+const Trilha = preload("res://music/music.gd")
 ## Cena de prova com Porto como filho ou componente chamado pela história.
 signal prato_pronto
 signal velas_apagadas
@@ -28,6 +29,7 @@ var porto:Node3D  ## quem oferece a porta da taverna; vazio = a historia chama e
 var _demonstracao:=false
 
 func _ready() -> void:
+	efeito.connect(func(id): SomDaCena.tocar(id, palco.menino.global_position if is_instance_valid(palco.menino) and palco.menino.is_inside_tree() else Vector3.INF))
 	Entradas.garantir_acoes()
 	if not get_tree().get_first_node_in_group(&"entradas"): add_child(Entradas.new())
 	var camada:=CanvasLayer.new()
@@ -40,12 +42,11 @@ func _ready() -> void:
 		porto=$Porto
 		entrar(porto)
 
-func entrar(cais) -> void:
-	if modo!="fora" or cais.vila.dentro: return
+func preparar_sala(cais) -> void:
 	if not sala:
 		sala=Sala.new()
 		sala.name="Interior"
-		sala.position=Vector3(0,2.3,154.)
+		sala.position=Vector3(0,82.3,154.)
 		add_child(sala)
 		prato=preload("dish.tscn").instantiate()
 		sala.add_child(prato)
@@ -55,6 +56,13 @@ func entrar(cais) -> void:
 		sala.sombra(prato,Vector3(.121,0,.098),.582,.436).rotation.y=.36
 		palco.montar(cais,sala)
 		lente.montar(sala)
+		sala.hide()
+		sala.process_mode=Node.PROCESS_MODE_DISABLED
+
+func entrar(cais) -> void:
+	SomDaCena.lugar("taverna","lareira")
+	if modo!="fora" or cais.vila.dentro: return
+	preparar_sala(cais)
 	sala.show()
 	sala.process_mode=Node.PROCESS_MODE_INHERIT
 	palco.entrar()
@@ -67,12 +75,17 @@ func entrar(cais) -> void:
 	efeito.emit(&"porta")
 
 func _trocar(novo:String) -> void:
+	match novo:
+		"cozinha": Trilha.tocar("06-Uma-Pitada-de-Sol_loop")
+		"prato", "palmas": Trilha.tocar()
+		"velas": Trilha.tocar("07-Mesa-Comprida_loop")
 	modo=novo
 	tempo=0.
 	_segurava=Input.is_action_pressed(&"agir")
 	convite.queue_redraw()
 
 func cozinhar(peixe:StringName) -> void:
+	SomDaCena.lugar("taverna","fritar")
 	if modo!="sala" or sala.acesa: return
 	peixe_da_vez=peixe
 	prato.escolher(peixe)
@@ -87,6 +100,7 @@ func cozinhar(peixe:StringName) -> void:
 	_trocar("cozinha")
 
 func comemorar() -> void:
+	SomDaCena.lugar("taverna","lareira")
 	if modo not in ["sala","prato"]: return
 	apagou=false
 	sopro=-1.
@@ -120,24 +134,69 @@ func _apagar() -> void:
 	sala.soprar(0.)
 	efeito.emit(&"sopro")
 	velas_apagadas.emit()
+	if is_instance_valid(palco.menino): SomDaCena.tocar("petalas",palco.menino.global_position,-4.0)
 
 func _concluir() -> void:
 	if not em_festa(): return
 	_apagar()
 	if not em_festa(): return
+	Trilha.tocar()
 	palco.menino.rotation.x=0.
 	sala.confete.hide()
 	sala.vento(-1.)
 	palco.andar(Vector3(0,.03,2.69))
+	palco.menino.orientar_passagem = _passagem
 	lente.seguir(palco.menino,0.)
 	_trocar("sala")
 	efeito.emit(&"fim")
 	festa_acabou.emit()
 
+## O corredor externo passa por trás dos convidados e desemboca na porta.
+## Só orientar enquanto o jogador insistir no sentido da travessia.
+var _desvio := 0
+var _sentido := 0.0
+
+func _passagem(pos: Vector3, dir: Vector3) -> Vector3:
+	var p := sala.to_local(pos)
+	var sentido := signf(dir.z)
+	if not sala.acesa or absf(dir.z) < .75 * dir.length() or sentido == 0.0:
+		_desvio = 0
+		return dir
+	if sentido != _sentido:
+		_desvio = 0
+		_sentido = sentido
+	var inicio := -2.25 if sentido > 0 else 1.95
+	var fim := 1.95 if sentido > 0 else -2.25
+	if _desvio == 0:
+		if p.z * sentido > 0 or absf(p.x) > 3.9:
+			return dir
+		_desvio = 1
+	var alvo := Vector3(4.25, p.y, inicio)
+	if _desvio == 1:
+		if (p.z - inicio) * sentido > .12:
+			return Vector3.FORWARD * sentido * dir.length()
+		_desvio = 2
+	if _desvio == 2 and p.x > 4.05:
+		_desvio = 3
+	if _desvio == 3:
+		alvo.z = fim
+		if (p.z - fim) * sentido > -.12:
+			_desvio = 4
+	if _desvio == 4:
+		alvo.x = 0
+		alvo.z = 5.55 if sentido > 0 else -2.44
+		if absf(p.x) < .35:
+			_desvio = 0
+			return dir
+	return (alvo - p).normalized() * dir.length()
+
+
 func sair() -> void:
+	SomDaCena.lugar("sol")
 	if modo=="fora": return
 	if em_festa(): _concluir()
 	if modo=="fora": return
+	palco.menino.orientar_passagem = Callable()
 	palco.devolver()
 	prato.scale=Vector3.ONE
 	sala.hide()
@@ -222,12 +281,18 @@ func _gesto(dt:float,fazer:bool) -> void:
 	efeito.emit(&"prato")
 	prato_pronto.emit()
 
+func musica_palmas() -> void:
+	Trilha.tocar("07-Mesa-Comprida_loop")
+	Trilha.baixo = true
+
 func _aniversario(dt:float,fazer:bool,pular:bool) -> void:
 	if pular:
 		_concluir()
 		return
 	if modo=="velas":
-		if fazer and tempo>=7. and sopro<0.: sopro=0.
+		if fazer and tempo>=7. and sopro<0.:
+			sopro=0.
+			Trilha.tocar()
 		if sopro>=0.:
 			sopro+=dt
 			if sopro>=.56:
@@ -236,6 +301,7 @@ func _aniversario(dt:float,fazer:bool,pular:bool) -> void:
 				if modo!="palmas": return
 	else:
 		sopro+=dt
+		if tempo >= 2.5 and tempo - dt < 2.5: musica_palmas()
 		sala.soprar(sopro-.56)
 		if tempo>=22.:
 			_concluir()

@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dl6a6frp2h7xx"
-path="res://.godot/imported/vila_taverna.glb-c64eff86e83535a8c4b7dc952bb8f95b.scn"
+path="res://.godot/imported/vila_taverna.glb-51f839c9886b942743b8b61946c2b0e9.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/vila_taverna.glb"
-dest_files=["res://.godot/imported/vila_taverna.glb-c64eff86e83535a8c4b7dc952bb8f95b.scn"]
+dest_files=["res://.godot/imported/vila_taverna.glb-51f839c9886b942743b8b61946c2b0e9.scn"]
 
 [params]
 

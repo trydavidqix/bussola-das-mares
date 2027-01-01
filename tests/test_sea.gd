@@ -46,7 +46,7 @@ func _initialize() -> void:
 	await toca(&"mapa"); await quadros(40); ver(not n.rumo.carta.aberta, "mapa guardado")
 	await toca(&"lanterna"); ver(not n.rumo.lanterna.acesa, "apaga"); await foto("5-escuro"); await toca(&"lanterna"); ver(n.rumo.lanterna.acesa, "acende")
 	# vira de costas para o rumo e larga o leme: tem de voltar sozinho, sem perder nada
-	b._guinada = 0.0; await espera(func() -> bool: return b.position.z > n.SAIDA.z + 25.0 and absf(angle_difference(b._guinada, PI)) < .8, "quem se perde volta", 5400)
+	b._guinada = n.INICIO + PI; await espera(func() -> bool: return (b.position - n.SAIDA).dot(n.CANAL) > 25.0 and absf(angle_difference(b._guinada, n.INICIO)) < .8, "quem se perde volta", 5400)
 	var k := 0
 	while visto[1] == 0 and k < 7200:
 		var d: Vector3 = n.FAROL - b.position; var e := angle_difference(b._guinada, atan2(-d.x, -d.z))

@@ -121,8 +121,17 @@ func _rodar() -> void:
 	# Verifica percurso do mico de entrada ate pouso (saltos <= 1,6 m horiz e <= 1,2 m cima).
 	var espaco: PhysicsDirectSpaceState3D = root.get_world_3d().direct_space_state
 	var rota: Array = sc_obra_int.call("rota_mico") as Array
-	var ent_pos: Vector3 = (interior.get_node("entrada") as Marker3D).global_position
-	var pouso_pos: Vector3 = (interior.get_node("pouso") as Marker3D).global_position
+	var entrada := interior.get_node_or_null("entrada") as Marker3D
+	var pouso := interior.get_node_or_null("pouso") as Marker3D
+	_verificar(not rota.is_empty(), "Rota do mico vazia")
+	if entrada == null or pouso == null or rota.is_empty():
+		# A lista acima já identifica os marcadores que faltam.
+		interior.queue_free()
+		await process_frame
+		quit(1)
+		return
+	var ent_pos := entrada.global_position
+	var pouso_pos := pouso.global_position
 	_verificar((rota[0] as Vector3).distance_to(ent_pos) < 0.15, "Rota do mico nao comeca em entrada")
 	_verificar((rota[rota.size() - 1] as Vector3).distance_to(pouso_pos) < 0.15, "Rota do mico nao termina em pouso")
 
@@ -189,7 +198,11 @@ func _rodar() -> void:
 		st_b["malhas"], st_b["triangulos"], st_b["area_zero"], st_b["normais_ruins"],
 		st_b["luzes"], st_b["luzes_sombra"]
 	])
-	_verificar(int(st_b["malhas"]) > 0 and int(st_b["malhas"]) <= 8, "B malhas fora do limite (<=8): %d" % st_b["malhas"])
+	# Sete lotes de madeira e acessórios, vela e manchas com materiais próprios.
+	var partes := ["CascoEConves","AcessoriosConves","EscadaDeCorda","Verga","AcessoriosAreia","Arca","Armas","VelaRasgada","Manchas"]
+	for parte in partes:
+		_verificar(barco.find_child(parte, true, false) is MeshInstance3D, "B falta " + parte)
+	_verificar(int(st_b["malhas"]) == partes.size(), "B malhas inesperadas: %d" % st_b["malhas"])
 	_verificar(int(st_b["triangulos"]) > 1000 and int(st_b["triangulos"]) <= 40000, "B triangulos fora do limite (<=40000): %d" % st_b["triangulos"])
 	_verificar(int(st_b["area_zero"]) == 0, "B triangulos de area zero: %d" % st_b["area_zero"])
 	_verificar(int(st_b["normais_ruins"]) == 0, "B normais invalidas: %d" % st_b["normais_ruins"])

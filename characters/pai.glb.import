@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b85bke1loj6ut"
-path="res://.godot/imported/pai.glb-ecb2f645080b420b91ae8174a40992b2.scn"
+path="res://.godot/imported/pai.glb-faca190184db3e96cf4ced4e818025f1.scn"
 
 [deps]
 
 source_file="res://characters/pai.glb"
-dest_files=["res://.godot/imported/pai.glb-ecb2f645080b420b91ae8174a40992b2.scn"]
+dest_files=["res://.godot/imported/pai.glb-faca190184db3e96cf4ced4e818025f1.scn"]
 
 [params]
 

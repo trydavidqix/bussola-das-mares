@@ -4,7 +4,8 @@ extends "res://world/village/painter.gd"
 ## falesia rochosa esculpida (tecnica de hillside.gd com planos partidos, fendas e
 ## tufos de relva) e fachada completa da ferraria.
 
-const ObraScript = preload("build_city.gd")
+const Objetos := preload("res://world/kit/props.gd")
+const ObraScript = preload("res://world/city/build_city.gd")
 const BosqueScript = preload("res://world/village/woods.gd")
 
 const MINERAL := ["9d9981", "858978", "828880", "95937f", "737970", "898778"]
@@ -109,9 +110,7 @@ func _construir_enquadramento(pai: Node3D) -> MeshInstance3D:
 	caixa(Vector3(0.0, 2.30, -0.36), Vector3(20.8, 0.20, 0.86), "e0c8a8", 0.022)
 	camada = -1
 	fundacao(Vector3(0.0, 0.0, 0.04), 20.6, 0.95, 3)
-	caixa(Vector3(1.5, 0.48, 0.42), Vector3(2.4, 0.12, 0.48), MEL, 0.016)
-	for sx: float in [-0.95, 0.95]:
-		caixa(Vector3(1.5 + sx, 0.24, 0.42), Vector3(0.18, 0.46, 0.44), P, 0.015)
+	Objetos.solido(pai, "banco", origem * Vector3(1.5, 0, .49), .435, PI * .5)
 	volta()
 
 	return juntar(pai, "PracaMuros")
@@ -244,21 +243,14 @@ func _construir_ferraria(pai: Node3D, p: Vector3) -> Dictionary:
 	camada = -1
 	volta()
 
-	_bigorna_cepo(Vector3(-3.35, 0.0, 1.85))
-	local(Vector3(3.40, 0.0, 1.72))
-	barril(O, 0.94)
+	Objetos.solido(pai, "bigorna", p + Vector3(-3.35, 0, 1.85), .71, .35)
+	Objetos.solido(pai, "barril", p + Vector3(4.32, 0, 1.92), .68, -.25)
+	Objetos.solido(pai, "barril", p + Vector3(3.85, 0, .88), .74, .41)
+	Objetos.solido(pai, "balde", p + Vector3(3.57, 0, 1.85), .38)
 	camada = 5
-	tubo(Y * 0.90, Y * 0.92, 0.28, "3e7f96", 12)
+	tubo(Vector3(3.57, .278, 1.85), Vector3(3.57, .28, 1.85), .179, "3e7f96", 16)
 	camada = -1
-	volta()
-	barril(Vector3(4.32, 0.0, 1.92), 0.88)
-	barril(Vector3(3.85, 0.0, 0.88), 0.96)
-	for i: int in 3:
-		var mp := Vector3(2.35 + i * 0.22, 0.0, 2.52)
-		tubo(mp, mp + Vector3(0.04, 0.88, -0.08), 0.028, MEL, 6)
-		camada = 5
-		caixa(mp + Vector3(0.04, 0.86, -0.08), Vector3(0.24, 0.10, 0.10), FERRO, 0.015)
-		camada = -1
+	Objetos.solido(pai, "rebolo", p + Vector3(2.74, 0, 1.53), .86, -.34)
 	lampiao(Vector3(-1.35, 2.45, 0.10))
 	lampiao(Vector3(1.35, 2.45, 0.10))
 	volta()
@@ -280,21 +272,6 @@ func _construir_ferraria(pai: Node3D, p: Vector3) -> Dictionary:
 		"fumaca_mm": mmi_f.multimesh if mmi_f != null else null,
 		"chamine_topo": topo_cham,
 	}
-
-func _bigorna_cepo(pos: Vector3) -> void:
-	local(pos, 0.35)
-	torno(O, [0.0, 0.46, 0.56, 0.39, 0.62, 0.40], MEL, 12)
-	for i: int in 10:
-		var d := Vector3(cos(i * TAU / 10.0), 0.0, sin(i * TAU / 10.0))
-		tubo(d * 0.44, d * 0.38 + Y * 0.58, 0.024, P, 4)
-	camada = 5
-	caixa(Y * 0.68, Vector3(0.66, 0.12, 0.40), FERRO, 0.022)
-	faixa(anel(0.28, 0.17, 0.73, 0.026), anel(0.15, 0.11, 0.88, 0.018), FERRO)
-	faixa(anel(0.15, 0.11, 0.88, 0.018), anel(0.36, 0.16, 1.03, 0.02), "504757")
-	caixa(Y * 1.08, Vector3(0.86, 0.13, 0.36), "736770", 0.024)
-	tubo(Vector3(-0.42, 1.04, 0.0), Vector3(-0.92, 1.11, 0.0), 0.125, "605764", 8, 0.016)
-	camada = -1
-	volta()
 
 func _chamine_pedra(pos: Vector3, alt: float) -> void:
 	local(pos)
@@ -378,143 +355,3 @@ func _estrato(baixo: Array, alto: Array, cores_face: Array, grau: float, estante
 				if raiz.y > ObraScript.Y_PRACA + 1.0:
 					_relva_falesia.append(Transform3D(Basis(Y, raiz.x * 2.1 + raiz.y).scaled(Vector3.ONE * 1.45), raiz - Y * 0.04))
 		ultima = linha
-
-func _pedra_falesia(p: Vector3, l: float, h: float, verde: bool = true, escarpa: bool = true) -> void:
-	local(p, rng.randf() * TAU)
-	var d := Vector3(rng.randf_range(-0.24, 0.24), 0.0, rng.randf_range(-0.26, 0.26))
-	var a: Array = []
-	var ks: Array[float] = [0.0, 0.62, 0.86, 1.0]
-	for k: float in ks:
-		var b: Array = []
-		for i: int in 8:
-			var u := float(i) * PI / 4.0
-			var r: float = l * (1.10 - 0.28 * k * k - (0.18 if is_equal_approx(k, 1.0) else 0.0)) * rng.randf_range(0.84, 1.18)
-			b.append(Vector3(r * cos(u), h * k + rng.randf_range(-0.05, 0.05) * l, r * sin(u)) + d * k * l)
-		if not a.is_empty():
-			var tintas_rocha: Array = []
-			for i: int in 8:
-				tintas_rocha.append(sorte(MINERAL))
-			camada = 8
-			_estrato(a, b, tintas_rocha, k, escarpa or h > 4.5)
-		a = b
-	face(a, sorte(MATA if verde else MINERAL), Y)
-	if verde:
-		for i: int in 8:
-			var ai: Vector3 = a[i] as Vector3
-			var ao: Vector3 = a[(i + 4) % 8] as Vector3
-			var raiz: Vector3 = origem * (ai * 0.80 + ao * 0.20)
-			_relva_falesia.append(Transform3D(Basis(Y, raiz.x * 5.7).scaled(Vector3.ONE * 1.35), raiz - Y * 0.05))
-	camada = -1
-	volta()
-
-func _moita_falesia(p: Vector3, raio: float, alto: float) -> void:
-	_moitas_falesia.append(Transform3D(Basis(Y, p.x * 0.81 + p.z).scaled(Vector3(raio, alto, raio)), p))
-
-func _folhagem_falesia(n: int) -> ArrayMesh:
-	var s := SurfaceTool.new()
-	s.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var fonte := RandomNumberGenerator.new()
-	fonte.seed = 4711
-	for ramo: int in 4:
-		var meio := Vector3(0.44 * cos(float(ramo) * TAU / 3.0), -0.07, 0.42 * sin(float(ramo) * TAU / 3.0)) if ramo != 3 else Vector3(0.04, 0.35, 0.04)
-		for j: int in n:
-			var a := float(j) * 2.39996 + float(ramo)
-			var h := 1.0 - 2.0 * (float(j) + 0.5) / float(n)
-			var r := sqrt(maxf(0.0, 1.0 - h * h))
-			var d := Vector3(r * cos(a), h, r * sin(a))
-			var p_f := meio + d * fonte.randf_range(0.37, 0.54)
-			var u_raw := d.cross(Vector3(0.11, 1.0, 0.05))
-			var u_v := u_raw.normalized() if u_raw.length_squared() > 1e-6 else Vector3.RIGHT
-			var w_v := d.cross(u_v).normalized()
-			var n_raw := d * 0.54 + p_f + Y * 0.33
-			var nrm := n_raw.normalized() if n_raw.length_squared() > 1e-6 else Vector3.UP
-			var cor_f := Color(clampf(0.39 + p_f.y * 0.55 + 0.08 * sin(float(ramo) * 3.1), 0.0, 1.0), fonte.randf(), 0.0)
-			var l_f := fonte.randf_range(0.20, 0.29)
-			for uv: Vector2 in [Vector2(0.0, 0.0), Vector2(1.0, 0.0), Vector2(0.0, 1.0), Vector2(1.0, 0.0), Vector2(1.0, 1.0), Vector2(0.0, 1.0)]:
-				s.set_normal(nrm)
-				s.set_color(cor_f)
-				s.set_uv(uv)
-				s.add_vertex(p_f + (u_v * (2.0 * uv.x - 1.0) + w_v * (2.0 * uv.y - 1.0)) * l_f)
-	var m := s.commit()
-	m.surface_set_material(0, _bosque.copa(false, true))
-	return m
-
-func _construir_falesia(pai: Node3D) -> void:
-	# Paredao rochoso continuo atras da praca e da ferraria (x = -4..+44, z = -76..-81),
-	# a frente do terreno recuado, com contrafortes fendidos, saliencias de 1 a 3 m e relva.
-	var y_base := ObraScript.Y_PRACA - 0.8
-	for i: int in 24:
-		var t := float(i) / 23.0
-		var x := lerpf(-4.0, 44.0, t)
-		# Atras da ferraria (x = 18.0..31.5), recua para limpar a parede traseira (z = -76.0) e o telhado (-76.25).
-		var atras_ferr := x > 18.0 and x < 31.5
-		var recuo_ferr := 2.6 if atras_ferr else 0.0
-		var z := -76.8 - recuo_ferr + sin(float(i) * 1.37) * 0.95
-		var y_topo := maxf(ObraScript.relevo_cidade(x, -86.5), ObraScript.relevo_cidade(x, z - 6.0)) + rng.randf_range(0.6, 2.0)
-		var h := maxf(12.5, y_topo - y_base)
-		var larg := rng.randf_range(2.0, 2.8) if atras_ferr else rng.randf_range(2.2, 3.1)
-		_pedra_falesia(Vector3(x, y_base, z), larg, h, true, true)
-
-		# Contrafortes fendidos com planos partidos projetando 1 a 3 m a frente da rocha.
-		var tom: String = sorte(["656e6b", "858a79", "7f8578", "888571"])
-		for lado: float in [-1.0, 1.0]:
-			var z_pe := minf(z + larg * 0.86, -77.6 if atras_ferr else -75.9)
-			var pe := Vector3(x + lado * 0.72, y_base + 0.5, z_pe)
-			var alto := Vector3(x + lado * 0.52, y_base + h - rng.randf_range(0.8, 2.6), z + larg * 0.58)
-			var dobra := pe.lerp(alto, rng.randf_range(0.45, 0.66)) + Z * (0.62 if atras_ferr else 0.95) + X * 0.42 * sin(float(i) * 0.74)
-			var pontos: Array[Vector3] = [
-				pe - X * 0.85, pe + Z * 0.55, pe + X * 0.72,
-				dobra - X * 0.62, dobra + Z * 0.65, dobra + X * 0.54,
-				alto - X * 0.42, alto + Z * 0.30, alto + X * 0.52,
-			]
-			for k: int in 9:
-				var ang := 1.44 * float(i) + lado * 0.38 + float(k) * 1.38
-				pontos[k] += Vector3(0.40 * cos(ang), 0.72 * sin(ang), 0.35 * sin(ang * 0.74))
-			camada = 8
-			for j: int in [0, 3]:
-				for k: int in 2:
-					var f_i: int = j + k
-					var p0: Vector3 = pontos[f_i]
-					var p1: Vector3 = pontos[f_i + 1]
-					var p2: Vector3 = pontos[f_i + 4]
-					var p3: Vector3 = pontos[f_i + 3]
-					var frac := 0.36 + 0.14 * sin(x * 0.55 + float(j))
-					var pa := p0.lerp(p3, frac) + Z * 0.24
-					var pb := p1.lerp(p2, frac) + Z * 0.24
-					var vinco := Vector3(0.11, 0.22, -0.22)
-					var mineral: String = tom if k == 0 else "989581"
-					face([p0, p1, pb, pa], mineral, Z)
-					face([pa, pb, pb + vinco, pa + vinco], "aca78d", Y + Z)
-					face([pa + vinco, pb + vinco, p2, p3], variar(mineral, 0.86), Z)
-			camada = -1
-			_moita_falesia(Vector3(alto.x, y_base + h - 0.35, z + 0.45), larg * 0.85, 1.05)
-
-		# Patamar intermediario escalonado com tufo verde em metade das colunas (fora do telhado da ferraria).
-		if i % 2 == 0 and not atras_ferr:
-			var nivel := h * rng.randf_range(0.42, 0.64)
-			var p_pat := Vector3(x + 0.35, y_base + nivel, minf(z + larg * 0.95, -76.2))
-			_pedra_falesia(Vector3(p_pat.x, y_base, p_pat.z), 1.85, nivel, true, true)
-			_moita_falesia(p_pat + Vector3(0.0, 0.15, 0.35), 1.75, 0.92)
-
-	# Escarpa lateral esquerda atras do muro oeste da praca e da arvore (x = 4..7, z = -75..-61).
-	for i: int in 5:
-		var pz := -74.5 + float(i) * 3.2
-		var px := 5.6 + sin(float(i) * 1.5) * 0.9
-		var yb := ObraScript.Y_PRACA - 0.8
-		var h_o := rng.randf_range(8.5, 12.0)
-		_pedra_falesia(Vector3(px, yb, pz), rng.randf_range(1.9, 2.5), h_o, true, true)
-		_moita_falesia(Vector3(px + 0.5, yb + h_o - 0.3, pz), 1.8, 0.95)
-
-	# Escarpa lateral direita acima da casa leste da praca (x = 38..48, z = -72..-56).
-	for i: int in 6:
-		var pz := -72.0 + float(i) * 3.1
-		var px := 42.5 + sin(float(i) * 1.3) * 1.5
-		var yb := ObraScript.relevo_cidade(px, pz) - 4.5
-		_pedra_falesia(Vector3(px, yb, pz), rng.randf_range(2.2, 3.0), rng.randf_range(9.5, 13.5), true, true)
-		_moita_falesia(Vector3(px - 0.6, yb + 10.5, pz), 2.1, 1.15)
-
-	juntar(pai, "FalesiaPraca", 240.0, false)
-	if not _relva_falesia.is_empty():
-		lote(pai, "RelvaFalesia", _bosque.tufo(true), _relva_falesia, 150.0, false)
-	if not _moitas_falesia.is_empty():
-		lote(pai, "MoitasFalesia", _folhagem_falesia(54), _moitas_falesia, 180.0, false)

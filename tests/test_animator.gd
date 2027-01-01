@@ -1,16 +1,13 @@
-extends SceneTree
-## godot --headless --path . --script res://tests/test_animator.gd
+extends "res://tests/body_base.gd"
+## godot --headless --path jogos/bussola --script res://tests/test_animator.gd
 
 const _Entradas := preload("res://player/input_actions.gd")
 const _Jogador := preload("res://player/player.gd")
-const _Companheiro := preload("res://companion/companion.gd")
-const _Vento := preload("res://boat/wind.gd")
+const _Companheiro := preload("res://characters/companion/companion.gd")
+const _Vento := preload("res://sailing/boat/wind.gd")
 const _Animador := preload("res://characters/animator.gd")
 const _Molas := preload("res://characters/springs.gd")
 const _Olhar := preload("res://characters/gaze.gd")
-
-var feitos: int = 0
-var falhas: int = 0
 
 
 func _initialize() -> void:
@@ -18,13 +15,6 @@ func _initialize() -> void:
 	await _correr()
 	print("TESTES ANIMADOR %d, falhas %d" % [feitos, falhas])
 	quit(1 if falhas > 0 else 0)
-
-
-func ver(cond: bool, nome: String) -> void:
-	feitos += 1
-	if not cond:
-		falhas += 1
-		printerr("FALHOU: ", nome)
 
 
 func _correr() -> void:
@@ -52,15 +42,6 @@ func _avancar_fisica(quadros: int) -> void:
 func _avancar_quadros(quadros: int) -> void:
 	for _i: int in quadros:
 		await process_frame
-
-
-func _soltar_tudo() -> void:
-	for acao: StringName in [
-		&"mover_esquerda", &"mover_direita", &"mover_frente", &"mover_tras",
-		&"saltar", &"correr", &"agir",
-	]:
-		if InputMap.has_action(acao):
-			Input.action_release(acao)
 
 
 func _criar_reprodutor(clipes: Dictionary) -> AnimationPlayer:
@@ -171,11 +152,6 @@ func _criar_esqueleto_cabeca(com_piscar: bool) -> Array:
 	mi.mesh = malha
 	esq.add_child(mi)
 	return [esq, mi]
-
-
-func _limpar(cena: Node) -> void:
-	cena.queue_free()
-	await process_frame
 
 
 func test_animador_estados_e_reservas() -> bool:

@@ -53,16 +53,6 @@ func plantar(aldeia: Node3D, terreno: Solo) -> void:
 	_finalizar(jardim)
 
 # A margem é optativa. Usar em um terreno com água e o nível no mesmo referencial da altura.
-func juncos(pai:Node3D,mascara:Mascara,area:Rect2,nivel:float,quantidade:int=90) -> int:
-	_r.seed=31021
-	var faixa:={"altura":Vector2(nivel-.12,nivel+.23),"inclinacao":Vector2(0.,18.),
-		"casa":Vector2(.55,INF),"trilha":Vector2(1.32,INF),"espacamento":.36}
-	var pontos:=mascara.espalhar(area,quantidade,faixa,7231)
-	for p in pontos:
-		_instanciar(p,"junco",_r.randf_range(.66,1.21))
-	_finalizar(pai)
-	return pontos.size()
-
 func _ponto(c: Array,tipo: String,raio: float,esc: float) -> void:
 	var p:=Vector2(c[0],c[1])+Vector2.from_angle(_r.randf()*TAU)*sqrt(_r.randf())*raio
 	var solo:=_solo.amostra(p.x,p.y)

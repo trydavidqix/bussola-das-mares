@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://db2fn5ngnewod"
-path="res://.godot/imported/barril.glb-97bcd0049f32c365ee26edd53969ce74.scn"
+path="res://.godot/imported/barril.glb-f09290de20e771a296f08a0b8a4cbdcd.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/barril.glb"
-dest_files=["res://.godot/imported/barril.glb-97bcd0049f32c365ee26edd53969ce74.scn"]
+dest_files=["res://.godot/imported/barril.glb-f09290de20e771a296f08a0b8a4cbdcd.scn"]
 
 [params]
 

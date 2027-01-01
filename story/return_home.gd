@@ -1,4 +1,5 @@
 extends Node3D
+const Trilha = preload("res://music/music.gd")
 ## Depois da festa: a mamae busca o menino, levam-se a casa, ele arruma o quarto e vao os dois a forja.
 signal chegou_casa
 signal quarto_arrumado
@@ -7,9 +8,15 @@ signal pistas_achadas
 signal hora_de_dormir
 const CESTO := Vector3(1.75, .5, -.03)  ## cesto de roupa do quarto
 const LUGAR_MAE := Vector3(1.3, 0, 1.1)
-const CASA: Array[Vector2] = [Vector2(-3.4, 3.2), Vector2(-7, .8), Vector2(-7, -9.6), Vector2(-8.6, -11.4), Vector2(-9.0, -12.6)]
-const FORJA: Array[Vector2] = [Vector2(-8.6, -11.4), Vector2(-7, -9.6), Vector2(-7, .8), Vector2(-3.4, 3.2), Vector2(3.0, 3.4), Vector2(9.4, 2.4), Vector2(12.4, 3.35)]  ## para ao lado, sem tapar a porta
-const REGRESSO: Array[Vector2] = [Vector2(9.4, 2.4), Vector2(3.0, 3.4), Vector2(-3.4, 3.2), Vector2(-7, .8), Vector2(-7, -9.6), Vector2(-8.6, -11.4), Vector2(-9.0, -12.6)]
+var CASA: Array[Vector2]:
+	get: return [historia.PRACA,Vector2(95,47),Vector2(87.6,45.4),Vector2(79.4,26.6),Vector2(72,23),vila.plano("home",-9,-12.6)]
+var FORJA: Array[Vector2]:
+	get: return [Vector2(72,23),Vector2(79.4,26.6),Vector2(87.6,45.4),Vector2(95,47),historia.PRACA,vila.plano("tavern",3,3.4),vila.plano("smith",9.4,2.4),vila.plano("smith",12.4,3.35)]
+var REGRESSO: Array[Vector2]:
+	get:
+		var pontos: Array[Vector2] = [vila.plano("smith",9.4,2.4),vila.plano("tavern",3,3.4)]
+		pontos.append_array(CASA)
+		return pontos
 const NA_FORJA := Vector3(-.5, 0, -.95)
 var historia: Node3D
 var vila: Node3D
@@ -23,7 +30,7 @@ var _na_sala: Ator
 var _na_forja: Ator
 var oficina: Node3D
 var pistas := 0
-var _caminho: Array[Vector2] = CASA
+var _caminho: Array[Vector2] = []
 var _corpo := StaticBody3D.new()
 var _rota: Array[Vector2] = []
 var _falando := false
@@ -33,18 +40,26 @@ var _brilhos: Array[Node3D] = []
 
 
 func _ready() -> void:
-	vila = historia.vila; tela = historia.tela; mae = historia.porto.get_node("Mae")
+	chegou_casa.connect(func(): SomDaCena.tocar("porta_fechar",vila.menino.global_position))
+	hora_de_dormir.connect(func(): SomDaCena.tocar("cama",vila.menino.global_position))
+	pistas_achadas.connect(func(): SomDaCena.lugar("noite"))
+	vila = historia.vila; _caminho = CASA; tela = historia.tela; mae = historia.porto.get_node("Mae")
 	var camada := CanvasLayer.new(); camada.layer = 14; add_child(camada); camada.add_child(convite); convite.festa = self
 	for m: Node3D in historia.bagunca.get_children(): montes.append(m); _brilhos.append(_brilho(m))
-	_na_sala = Ator.criar("mae", Color(.90, .62, .48), .58); vila.quarto.add_child(_na_sala); _na_sala.hide()
+
+	if not historia.maes.is_empty(): _na_sala = historia.maes[0]
+	else: _na_sala = Ator.criar("mae", Color(.90, .62, .48), .58); vila.quarto.add_child(_na_sala); _na_sala.hide()
 	var f := CollisionShape3D.new(); var c := CapsuleShape3D.new(); c.radius = .26; c.height = 1.6; f.shape = c; f.position.y = .8; f.disabled = true; _corpo.add_child(f); _corpo.position = LUGAR_MAE; vila.quarto.add_child(_corpo)
-	oficina = historia.oficina; _na_forja = Ator.criar("mae", Color(.90, .62, .48), .58); oficina.sala.add_child(_na_forja); _na_forja.hide()
+	oficina = historia.oficina
+	if not historia.maes.is_empty(): _na_forja = historia.maes[1]
+	else: _na_forja = Ator.criar("mae", Color(.90, .62, .48), .58); oficina.sala.add_child(_na_forja); _na_forja.hide()
 	var na_forja := _corpo.duplicate() as StaticBody3D; (na_forja.get_child(0) as CollisionShape3D).disabled = false; na_forja.position = NA_FORJA; oficina.sala.add_child(na_forja)
-	var pecas := preload("res://story/clues.gd").new(); oficina.get_node("achado_menino").add_child(pecas.mapa()); oficina.get_node("achado_mico").add_child(pecas.bussola()); oficina.sala.brilho_alto = .32
+	historia.preparar_pistas()
+	oficina.sala.brilho_alto = .32
 	oficina.entrou.connect(_na_oficina); oficina.saiu.connect(_saiu); oficina.efeito.connect(func(e: StringName) -> void: if e == &"achado": _achou(oficina.marca_atual))
-	mae.position = Vector3(-8.5, vila.altura(-8.5, 3.0) + .05, 3.0); mae.velocity = Vector3.ZERO; mae.pontos_passeio.clear(); mae.pausa_min = 0.0; mae.pausa_max = 0.0; mae.velocidade_andar = 2.0; mae.distancia_acenar = 3.0; mae.distancia_olhar = 3.0; mae.reset_physics_interpolation()
-	var livre: Array[Vector2] = [Vector2(1.7, 2.4)]; historia._espera(&"AvoCozinheira", livre)  # deixa a porta livre
-	_rota.assign([Vector2(-3.4, 3.3), Vector2(-1.7, 2.9)]); _mostra(); objetivo()
+	mae.position = vila.ponto("tavern",-8.5,3,.05); mae.velocity = Vector3.ZERO; mae.pontos_passeio.clear(); mae.pausa_min = 0.0; mae.pausa_max = 0.0; mae.velocidade_andar = 2.0; mae.distancia_acenar = 3.0; mae.distancia_olhar = 3.0; mae.reset_physics_interpolation()
+	var livre: Array[Vector2] = [vila.plano("tavern",1.1,.85)]; historia._espera(&"AvoCozinheira", livre)  # ao lado do menino: colada a lente parecia tombar
+	_rota.assign([vila.plano("tavern",-3.4,2.9), vila.plano("tavern",-1.3,1.6)]); _mostra(); objetivo()
 
 
 func _brilho(m: Node3D) -> Node3D:
@@ -60,7 +75,7 @@ func objetivo() -> void:
 		"quarto": tela.objetivo("Arrume o quarto: %d de %d" % [arrumados, montes.size()] if vila.dentro else "Volte para casa: falta arrumar o quarto")
 		"caminho": tela.objetivo("Vá com a mamãe até a forja do papai")
 		"forja": tela.objetivo("Abra a porta da forja")
-		"busca": tela.objetivo("Procure pistas com o mico: %d de 2" % pistas if oficina.modo != &"fora" else "Volte para a forja: ainda faltam pistas")
+		"busca": tela.objetivo("Procure pistas com o Caju: %d de 2" % pistas if oficina.modo != &"fora" else "Volte para a forja: ainda faltam pistas")
 		"noite": tela.objetivo("Volte para casa com a mamãe" if oficina.modo == &"fora" else "Saia da forja com a mamãe")
 		_: tela.objetivo("")
 
@@ -135,15 +150,40 @@ func _a_frente() -> bool:
 	return dele < resta - 1.0 or m.distance_to(fim) < 3.0
 
 
+## O passeio guiado tem um único destino por vez. Mantém o lado escolhido
+## até passar pelo menino, sem gravar um ponto temporário na rota da história.
+var _desvio := 0.0
+
+func _contornar(p: Vector2, filho: Vector2, alvo: Vector2) -> Vector2:
+	var rumo := p.direction_to(alvo)
+	var ate := filho - p
+	var d := ate.length()
+	if d > 1.65 or ate.dot(rumo) <= 0.0 or absf(ate.cross(rumo)) >= .80:
+		_desvio = 0.0
+		return alvo
+	if _desvio == 0.0:
+		_desvio = 1.0 if ate.cross(rumo) >= 0.0 else -1.0
+	# O alvo da tangente avança com ela, fora do raio de parada do Morador.
+	var angulo := asin(minf(.81 / maxf(.01, d), 1.0))
+	return p + ate.normalized().rotated(_desvio * angulo)
+
+
 func _guiar() -> bool:
 	if vila.dentro: return false
 	var p := Vector2(mae.position.x, mae.position.z); var perto: float = mae.position.distance_to(vila.menino.position)
-	if not _rota.is_empty() and p.distance_to(_rota[0]) < .6: _rota.pop_front()
+	var filho := Vector2(vila.menino.position.x, vila.menino.position.z)
+	if not _rota.is_empty():
+		var ocupado := filho.distance_to(_rota[0]) < .85 and perto < 1.6
+		if p.distance_to(_rota[0]) < .6 or (ocupado and p.distance_to(_rota[0]) < 1.05):
+			_rota.pop_front()
+			_desvio = 0.0
 	mae.pontos_passeio.clear()
 	if _rota.is_empty(): return perto < 4.0
 	if modo == "encontro" and perto < 2.4: _rota.clear(); return true
 	var frente := modo != "encontro" and _a_frente(); mae.velocidade_andar = 3.4 if frente and perto > 3.0 else 2.0
-	if perto < 6.0 or frente or modo == "encontro": mae.pontos_passeio.append(Vector3(_rota[0].x, vila.altura(_rota[0].x, _rota[0].y), _rota[0].y))
+	if perto < 6.0 or frente or modo == "encontro":
+		var alvo := _contornar(p, filho, _rota[0])
+		mae.pontos_passeio.append(Vector3(alvo.x, vila.altura(alvo.x, alvo.y), alvo.y))
 	return false
 
 
@@ -152,16 +192,22 @@ func _ator() -> Ator:
 
 
 func _leva(pontos: Array[Vector2]) -> void:
+	_desvio = 0.0
 	_caminho = pontos; _rota.assign(pontos)
 
 
 func _fala(nome: String, texto: String, t := 2.8) -> void:
+	if nome == "Vovó":
+		var avo: Morador = historia.porto.get_node("AvoCozinheira")
+		avo.corpo.cara.falar(texto,t)
 	if nome == "Mamãe":
+		var rosto = _ator().corpo.cara if _ator() != null else mae.corpo.cara
+		if rosto: rosto.falar(texto,t)
 		if _ator() != null: _ator().toca(&"conversar")
 		else: mae.get_node("Animador").gesto(&"conversar", t)
-	tela.diz(nome, texto); await get_tree().create_timer(t).timeout; tela.diz("", "")
+	tela.diz(nome, texto); await get_tree().create_timer(t, false).timeout; tela.diz("", "")
 	if nome == "Mamãe" and _ator() != null: _ator().toca(&"parado")
-	await get_tree().create_timer(.2).timeout
+	await get_tree().create_timer(.2, false).timeout
 
 
 func _encontro() -> void:
@@ -173,14 +219,16 @@ func _encontro() -> void:
 
 func _quarto() -> void:
 	_falando = true; tela.objetivo("")
-	if mae.position.distance_to(Vector3(-9, vila.altura(-9, -12.6), -12.6)) > 5.0:  # ele chegou primeiro
+	if mae.position.distance_to(vila.ponto("home",-9,-12.6)) > 5.0:  # ele chegou primeiro
 		modo = "espera"; await _fala("Mico", "Ganhamos da mamãe!", 2.6)
+	Trilha.tocar()
 	modo = "quarto"; chegou_casa.emit(); _mostra()
 	await _fala("Mamãe", "Filho, seu quarto está uma bagunça!"); await _fala("Mamãe", "Arruma para mim, por favor?")
 	_falando = false; objetivo()
 
 
 func _arruma(i: int) -> void:
+	SomDaCena.tocar("arrumar",vila.menino.global_position)
 	var m := montes[i]; m.set_meta(&"feito", true); arrumados += 1; objetivo()
 	vila.menino.get_node("Animador").gesto(&"pegar", .9)
 	var de := m.position; var w := create_tween(); w.tween_interval(.25)
@@ -192,8 +240,8 @@ func _arruma(i: int) -> void:
 
 
 func _mico(texto: String) -> void:
-	tela.diz("Mico", texto); await get_tree().create_timer(2.4).timeout
-	if tela.quem.text == "Mico": tela.diz("", "")
+	tela.diz("Mico", texto); await get_tree().create_timer(2.4, false).timeout
+	if tela.quem.text == tela.NOMES.get("Mico", "Mico") and tela.fala.text == texto: tela.diz("", "")
 
 
 ## O dia vai escurecendo enquanto o quarto fica arrumado
@@ -202,9 +250,9 @@ func _hora(h: float) -> void:
 
 
 func _preocupada() -> void:
-	modo = "conversa"; _falando = true; tela.objetivo(""); quarto_arrumado.emit(); await get_tree().create_timer(1.4).timeout
+	modo = "conversa"; _falando = true; tela.objetivo(""); quarto_arrumado.emit(); await get_tree().create_timer(1.4, false).timeout
 	await _fala("Mamãe", "Que quarto lindo! Obrigada, filho."); await _fala("Mamãe", "Já está escurecendo e o papai não voltou..."); await _fala("Mamãe", "Filho, tô preocupada com o papai."); await _fala("Você", "Vamos na forja procurar ele!"); await _fala("Mamãe", "Vamos. Fica perto de mim.")
-	mae.position = Vector3(-8.9, vila.altura(-8.9, -12.0) + .05, -12.0); mae.velocity = Vector3.ZERO; mae.reset_physics_interpolation()
+	mae.position = vila.ponto("home",-8.9,-12,.05); mae.velocity = Vector3.ZERO; mae.reset_physics_interpolation()
 	_leva(FORJA); modo = "caminho"; _falando = false; objetivo()
 
 
@@ -217,6 +265,7 @@ func _forja() -> void:
 func _na_oficina() -> void:
 	_mostra()
 	if modo != "forja": objetivo(); return
+	Trilha.tocar("09-Cinzas-na-Oficina_loop")
 	modo = "busca"; _falando = true; tela.objetivo(""); historia.relogio.hora(historia.porto, 1.45, 12.0)
 	await _fala("Mamãe", "Está tudo quebrado..."); await _fala("Você", "Papai? Papai!", 2.2); await _fala("Mamãe", "Ele não está aqui. Fica calmo, filho."); await _fala("Mico", "Vamos procurar pistas!", 2.4)
 	_falando = false; objetivo()
@@ -225,26 +274,31 @@ func _na_oficina() -> void:
 ## O menino acha o mapa, o mico acha a bussola; ficam os dois com o segredo
 func _achou(marca: StringName) -> void:
 	if _falando or oficina.feitas.has(marca): return
-	_falando = true; tela.objetivo(""); await get_tree().create_timer(1.2).timeout
+	Trilha.baixo = true
+	_falando = true; tela.objetivo(""); await get_tree().create_timer(1.2, false).timeout
 	if marca == &"achado_menino": await _fala("Você", "Um mapa... com uma faca neste reino!", 3.2); await _fala("Você", "E um brasão. De quem será?")
 	else: await _fala("Mico", "Olha! Uma bússola quebrada.", 2.8); await _fala("Mico", "A agulha não mexe. Só aponta para um lado!", 3.2)
 	pistas += 1; oficina.recolher(marca); oficina.afastar()
+	Trilha.baixo = false
 	if pistas == 2:
+		Trilha.tocar()
 		oficina.dupla.parar(); historia.relogio.hora(historia.porto, 2.0, 8.0)
 		await _fala("Mico", "Shhh... vamos guardar isso com a gente."); await _fala("Mamãe", "Não achei nada, filho. Já é noite."); await _fala("Mamãe", "Vamos esperar o papai em casa.")
+		Trilha.tocar("10-Depois-do-Sol_loop")
 		oficina.dupla.andar(); modo = "noite"; _leva(REGRESSO); pistas_achadas.emit()
 	_falando = false; objetivo()
 
 
 func _saiu() -> void:
+	if modo == "noite": SomDaCena.lugar("noite")
 	if modo == "forja": objetivo(); return  # desistiu com a chave na porta: ninguem entrou
-	mae.position = Vector3(15.7, vila.altura(15.7, 2.7) + .05, 2.7); mae.velocity = Vector3.ZERO; mae.pontos_passeio.clear(); mae.reset_physics_interpolation(); _mostra()
+	mae.position = vila.ponto("smith",15.7,2.7,.05); mae.velocity = Vector3.ZERO; mae.pontos_passeio.clear(); mae.reset_physics_interpolation(); _mostra()
 	if not _falando: objetivo()
 
 
 func _boa_noite() -> void:
 	_falando = true; tela.objetivo("")
-	if mae.position.distance_to(Vector3(-9, vila.altura(-9, -12.6), -12.6)) > 5.0:  # ele chegou primeiro
+	if mae.position.distance_to(vila.ponto("home",-9,-12.6)) > 5.0:  # ele chegou primeiro
 		modo = "espera"; await _fala("Mico", "Ganhamos da mamãe de novo!", 2.6)
 	modo = "fim"; _mostra()
 	await _fala("Mamãe", "Vai tomar banho e dormir, filho."); await _fala("Mamãe", "Daqui a pouco o papai chega.")

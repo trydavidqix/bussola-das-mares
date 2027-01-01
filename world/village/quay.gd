@@ -105,6 +105,32 @@ func arco_cais(x:float,l:float) -> void:
 	for i in 5: caixa(Vector3((i-2)*l/5,1.492,-.115),Vector3(l/5-.007,.173,.52),sorte(LAJES),.021)
 	volta()
 
+func _cabeco(b:Vector3) -> void:
+	# Ombro arredondado, cerne descentrado e dois veios interrompidos.
+	local(b)
+	torno(O,[-4.137,.158,-.017,.142,0,.139],P,32)
+	torno(O,[0,.139,.014,.131,.021,.118],MEL,32)
+	for j in 2:
+		var a:=_cerne(.052+.037*j,.0215)
+		var b_v:=_cerne(.057+.037*j,.0215)
+		for i in 32:
+			if (i+11*j)%17<3: continue
+			var k:=(i+1)%32
+			face([a[i],a[k],b_v[k],b_v[i]],P,Y)
+	face([Vector3(.112,.022,.02),Vector3(.031,.022,.008),Vector3(.11,.022,.031)],ESC,Y)
+	_voltas(-Y*.208,.166,.024,24,3,.046,"d6964c")
+	volta()
+
+func _cerne(r:float,y:float) -> Array:
+	var pts:=[]
+	for i in 32:
+		var a:=TAU*i/32
+		var d:=X*cos(a)+Z*sin(a)
+		var q:=d*r+Y*y
+		if r<.11: q+=X*.009+d*.003*sin(3*a+.4)
+		pts.append(q)
+	return pts
+
 func pier(pai:Node3D) -> void:
 	for i in 43:
 		var z:=5.172+i*.34
@@ -117,12 +143,10 @@ func pier(pai:Node3D) -> void:
 		caixa(Vector3(-10+j*1.085,.836,12.49),Vector3(.213,.233,14.4),ESC,.019)
 		for i in 6:
 			var b:=Vector3(-10+j*1.367,1.446+(.43 if i==0 else .03*cos(i)),5.09+i*2.849)
-			tubo(b-Y*4.137,b,.158,P,10,.141)
-			tubo(b,b+Y*.021,.134,MEL,10)
-			corda(b-Y*.124,.159,3)
+			_cabeco(b)
 	rede(Vector3(-11.428,1.624,8),Vector3(-11.43,1.487,10.784),.45,false)
 	corda(Vector3(-10.97,1.243,14.4),.242,4)
-	cesto(Vector3(-11.01,1.091,8.52),.371,.668)
+	_vime(Vector3(-11.01,1.091,8.52),.371,.668)
 	juntar(pai,"Pier")
 
 

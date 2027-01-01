@@ -49,21 +49,43 @@ func banca(c:Variant,fruta:bool) -> void:
 			dupla([b,b+w,b+w-Y*.172,b+.12*X-.234*Y,b-Y*.172],tecido)
 	mesa(Vector3(0,0,.166),2.564,1.089,.729)
 	for j in 3:
-		local(Vector3((j-1)*.81,.743,.218),Basis(X,.253))
+		# A aresta dianteira toca o tampo e uma travessa sustenta o fundo.
+		var altura:=.729+.052*cos(.253)+.414*sin(.253)
+		var apoio:=altura-.729-.052/cos(.253)+.3*tan(.253)
+		caixa(Vector3((j-1)*.81,.729+apoio*.5,-.102),Vector3(.66,apoio,.04),P)
+		local(Vector3((j-1)*.81,altura,.218),Basis(X,.253))
 		caixa(O,Vector3(.791,.104,.828),P)
 		for i in [-1,1]:
 			caixa(Vector3(.368*i,.092,0),Vector3(.047,.174,.854),MEL)
 			caixa(Vector3(0,.086,.402*i),Vector3(.737,.151,.033),MEL)
 		if fruta:
-			for u in 15:
-				bola(Vector3(rng.randf_range(-.276,.276),.169+.061*sin(u*3.2),rng.randf_range(-.302,.302)),Vector3(.107,.102,.107),["e54320","ffc542","89ac2d"][j],6)
+			var tom:String=["e54320","ffc542","89ac2d"][j]
+			var r:=.109
+			var base:=.052+r*(1. if redondo else .98)
+			for z in [-1,0,1]:
+				for x in [-1,0,1]:
+					bola(Vector3(x*.22,base,z*.22),Vector3.ONE*r,tom,10)
+			for z in [-1,1]:
+				for x in [-1,1]:
+					bola(Vector3(x*.11,base+.146,z*.11),Vector3.ONE*r,tom,10)
 		else:
+			camada=5
 			for u in 4:
-				local(Vector3(.161*u-.219,.151,0),PI*.5)
-				peixe(O,.647,"5290a1" if (u+j)%2 else "c3d4d6")
+				var escala:=.596+.014*((u+j)%3)
+				# A barriga e a ponta inferior da cauda apoiam no mesmo plano.
+				var f:=1. if redondo else .98
+				var raio:=.06 if redondo else .16
+				var ang:=-atan((.083+.091*f-.164*f)/(.44+(.417-.113)*raio))
+				var h:=.052+escala*(.164*f*cos(ang)-.417*raio*sin(ang))
+				local(Vector3(.171*(u-1.5),h,.026),Basis(Y,PI*(.5 if u%2 else -.5))*Basis(Z,ang))
+				peixe(O,escala,"5290a1" if (u+j)%2 else "c3d4d6")
 				volta()
+			camada=-1
 		volta()
 	cesto(Vector3(-.849,0,1.026),.313,.5)
 	if fruta:
-		for i in 8: bola(Vector3(-.849+.197*sin(i*3.8),.548+.078*sin(i),1.026+.162*cos(i*3.8)),Vector3.ONE*.121,"faa329",6)
+		for i in 6:
+			var angulo:=TAU*i/6
+			bola(Vector3(-.849+.193*sin(angulo),.6,1.026+.193*cos(angulo)),Vector3.ONE*.096,"faa329",10)
+		bola(Vector3(-.849,.6,1.026),Vector3.ONE*.096,"faa329",10)
 	else: barril(Vector3(.657,0,1.018),.688)

@@ -1,4 +1,5 @@
 extends Node3D
+const Trilha = preload("res://music/music.gd")
 ## Amanhecer no mar: os dois acordam com fome, montam a linha com a maleta do avo, pescam e comem.
 ## Sem pressa e sem derrota: nenhuma escolha e errada e nada queima.
 signal acordaram
@@ -44,6 +45,9 @@ var _balanco := true
 
 
 func _ready() -> void:
+	acordaram.connect(func(): SomDaCena.lugar("mar_aberto"); SomDaCena.tocar("sol_abre",vila.menino.global_position))
+	linha_pronta.connect(func(): SomDaCena.tocar("linha_pronta",vila.menino.global_position))
+	comeram.connect(func(): SomDaCena.lugar("mar_aberto"))
 	vila = historia.vila; tela = historia.tela; process_physics_priority = 6
 	var camada := CanvasLayer.new(); camada.layer = 14; add_child(camada); camada.add_child(convite); convite.festa = self
 	for q: Array in [["maleta", "Abrir a maleta"], ["escolher", "Usar esta"], ["pescar", "Pescar"], ["fogo", "Acender o fogo"], ["assar", "Segure para assar"], ["servir", "Vamos comer!"]]: convite.palavras[q[0]] = q[1]
@@ -56,6 +60,10 @@ func completa() -> bool: return ResourceLoader.exists("res://world/morning/suitc
 
 ## Ecra ja escuro
 func comecar() -> void:
+	# A ilha fica a ré depois da deriva noturna.
+	mar.farol.rotation.y = 0.
+	mar.farol.position = ONDE + Vector3(50,0,-172)
+	mar.farol.torre.luz_acesa = false
 	barco = mar.barco; _falando = true; mar.modo = "espera"; tela.objetivo(""); tela.diz("", "( ao amanhecer... )")
 	barco.set_physics_process(false); barco.global_transform = Transform3D(Basis(Vector3.UP, PI * .5), ONDE)
 	mar._agua.set_shader_parameter("amarra", Vector2(ONDE.x, ONDE.z)); mar._agua.set_shader_parameter("giro_amarra", PI)
@@ -68,9 +76,10 @@ func comecar() -> void:
 		var p := PoseAlvo.new(); p.peso = 1.0; _corpo(q).esqueleto.add_child(p); _poses[q] = p; _corpo(q).rotation = Vector3.ZERO
 	vila.menino.estado = Jogador.Estado.PARADO; vila.mico.estado = Companheiro.Estado.SENTADO
 	_poe(vila.menino, Vector3(-.36, .42, 1.12), .5); _poe(vila.mico, Vector3(-.3, .84, .42), .9); _poses[vila.menino].alvo = DEITADO
-	modo = "acorda"; await get_tree().create_timer(1.8).timeout; tela.diz("", "")
+	Trilha.tocar("18-Cafe-na-Proa_loop")
+	modo = "acorda"; await get_tree().create_timer(1.8, false).timeout; tela.diz("", "")
 	_mostra(Vector3(-2.7, 1.75, -1.0), Vector3(-.2, 1.05, .8), 0.0, 46.0); tela.escurece(0.0, 1.8); historia.relogio.hora(historia.porto, .45, 26.0)
-	await get_tree().create_timer(1.4).timeout; _pose(vila.menino, DEITADO.merged(ESTICA, true), .8); _cara(&"alegre"); await _fala("Você", "Aaaah! Bom dia, mico!", 2.6)
+	await get_tree().create_timer(1.4, false).timeout; _pose(vila.menino, DEITADO.merged(ESTICA, true), .8); _cara(&"alegre"); await _fala("Você", "Aaaah! Bom dia, Caju!", 2.6)
 	_pose(vila.menino, DEITADO, .6); await _fala("Mico", "Bom dia! Olha o sol!", 2.4)
 	_pose(vila.menino, DEITADO.merged(BARRIGA, true), .5); _mostra(Vector3(-1.9, 1.5, -.5), Vector3(-.3, 1.05, .8), 1.4, 40.0)
 	await _fala("Mico", "Que barulho foi esse?", 2.4); await _fala("Você", "Minha barriga! Estou com fome.", 2.6); await _fala("Mico", "Eu também! E agora?", 2.2)
@@ -132,7 +141,7 @@ func _physics_process(dt: float) -> void:
 func _abre() -> void:
 	_falando = true; objetivo(); maleta.abrir(true); await _fala("Mico", "Uau! Quanta coisa!", 2.0)
 	_mostra_de(maleta.get_node("camera"), 1.2); _luz.show()
-	await get_tree().create_timer(1.2).timeout; passo = 0; indice = 0; modo = "escolhe"; _falando = false; _realca(); objetivo()
+	await get_tree().create_timer(1.2, false).timeout; passo = 0; indice = 0; modo = "escolhe"; _falando = false; _realca(); objetivo()
 
 
 ## A linha fica pendurada ao lado da maleta, a frente da camara
@@ -152,8 +161,8 @@ func _escolhe() -> void:
 	var g: String = PASSOS[passo]; escolhas[g] = indice; _falando = true; maleta.tira(g + str(indice))
 	if g == "linha": _pendura(indice)
 	else: montagem.poe(g, indice)
-	await get_tree().create_timer(.6).timeout
-	if g == "boia": montagem.poe("chumbinho", 0); await get_tree().create_timer(.55).timeout
+	await get_tree().create_timer(.6, false).timeout
+	if g == "boia": montagem.poe("chumbinho", 0); await get_tree().create_timer(.55, false).timeout
 	passo += 1; indice = 0; _falando = false
 	if passo < PASSOS.size(): _realca(); objetivo(); return
 	_falando = true; maleta.realca(""); linha_pronta.emit(); await _fala("Você", "Igual o vovô ensinou.", 2.4); montagem.hide(); _luz.hide()
@@ -165,8 +174,8 @@ func _pesca() -> void:
 	_falando = true; objetivo(); modo = "pesca"; await tela.escurece(1.0, .4).finished
 	maleta.hide(); caixote.hide(); for q: CharacterBody3D in _poses: _poses[q].peso = 0.0
 	if historia.pesca: historia.pesca.process_mode = Node.PROCESS_MODE_DISABLED; historia.pesca.painel.hide()
-	var marca := Marker3D.new(); add_child(marca); marca.global_position = barco.global_transform * Vector3(-.36, CONVES, .25) - Vector3(-.21, 0, 2.77)
 	pesca = preload("res://fishing/fishing.gd").new(); pesca.name = "PescaNoBarco"; pesca.palco = preload("res://fishing/boat_stage.gd").new(); add_child(pesca)
+	var marca := Marker3D.new(); pesca.add_child(marca); marca.global_position = barco.global_transform * Vector3(-.36, CONVES, .25) - Vector3(-.21, 0, 2.77)
 	pesca.terminou.connect(_pescou); pesca.comecar(vila.menino, marca); pesca.objetivo(1); tela.escurece(0.0, .5)
 
 
@@ -192,13 +201,14 @@ func _cozinha() -> void:
 
 
 func _acende() -> void:
-	refeicao.acende(true); _falando = true; objetivo(); _mostra(Vector3(-1.3, 1.4, .12), Vector3(-.08, .46, .24), 1.2, 46.0); await get_tree().create_timer(1.2).timeout; modo = "assa"; _falando = false; objetivo()
+	SomDaCena.tocar("acender_fogo",vila.menino.global_position); SomDaCena.lugar("mar_aberto","fritar")
+	refeicao.acende(true); _falando = true; objetivo(); _mostra(Vector3(-1.3, 1.4, .12), Vector3(-.08, .46, .24), 1.2, 46.0); await get_tree().create_timer(1.2, false).timeout; modo = "assa"; _falando = false; objetivo()
 
 
 func _serve() -> void:
-	_falando = true; modo = "come"; objetivo(); refeicao.serve(); await _fala("Mico", "Hummm! Que cheiro bom!", 2.2); _mostra(Vector3(-1.75, 1.75, .1), Vector3(-.05, .62, .22), 1.4, 48.0)
+	_falando = true; SomDaCena.tocar("comer",vila.menino.global_position); modo = "come"; objetivo(); refeicao.serve(); await _fala("Mico", "Hummm! Que cheiro bom!", 2.2); _mostra(Vector3(-1.75, 1.75, .1), Vector3(-.05, .62, .22), 1.4, 48.0)
 	for i in 3:
-		_pose(vila.menino, mar.SENTADO.merged(BOCA, true), .35); await get_tree().create_timer(.75).timeout; refeicao.come((i + 1) / 3.0); _pose(vila.menino, mar.SENTADO.merged(TRABALHA, true), .35); await get_tree().create_timer(.75).timeout
+		_pose(vila.menino, mar.SENTADO.merged(BOCA, true), .35); await get_tree().create_timer(.75, false).timeout; refeicao.come((i + 1) / 3.0); _pose(vila.menino, mar.SENTADO.merged(TRABALHA, true), .35); await get_tree().create_timer(.75, false).timeout
 	_cara(&"alegre"); await _fala("Você", "Ficou igualzinho ao da vovó.", 2.8); await _fala("Mico", "Barriga cheia!", 2.0); modo = "fim"; objetivo(); comeram.emit()
 
 
@@ -214,7 +224,7 @@ func _cara(qual: StringName) -> void:
 func _pose(q: CharacterBody3D, nova: Dictionary, t := .5) -> void:
 	var p: PoseAlvo = _poses[q]; var velha := p.alvo.duplicate(); var e := _corpo(q).esqueleto
 	for osso: StringName in nova:
-		if not velha.has(osso): var i := e.find_bone(osso); var f := e.find_bone(PoseAlvo.FILHO[osso]); velha[osso] = (e.get_bone_global_pose(f).origin - e.get_bone_global_pose(i).origin).normalized()
+		if not velha.has(osso): var i := OssosBussola.id(e,osso); var f := OssosBussola.id(e,PoseAlvo.FILHO[osso]); velha[osso] = (e.get_bone_global_pose(f).origin - e.get_bone_global_pose(i).origin).normalized()
 	create_tween().set_trans(Tween.TRANS_SINE).tween_method(func(k: float) -> void:
 		var a := {}
 		for osso: StringName in nova: a[osso] = (velha[osso] as Vector3).normalized().slerp((nova[osso] as Vector3).normalized(), k)
@@ -240,4 +250,4 @@ func _leva(fim: Transform3D, t: float, campo: float) -> void:
 func _fala(nome: String, texto: String, t := 2.6) -> void:
 	var c := _corpo(vila.mico if nome == "Mico" else vila.menino)
 	if c.cara: c.cara.falar(texto, t)
-	tela.diz(nome, texto); await get_tree().create_timer(t).timeout; tela.diz("", ""); await get_tree().create_timer(.18).timeout
+	tela.diz(nome, texto); await get_tree().create_timer(t, false).timeout; tela.diz("", ""); await get_tree().create_timer(.18, false).timeout

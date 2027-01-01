@@ -1,4 +1,5 @@
 extends Node3D
+const Trilha = preload("res://music/music.gd")
 ## A primeira transformacao: o medalhao brilha, o menino mergulha e vira peixe. Depois, nadar a vontade.
 ## Exploracao livre: nenhum enigma, nenhum relogio, nenhuma derrota. Volta-se a subir quando se quiser.
 signal virou_peixe
@@ -24,10 +25,13 @@ var _ja_brilhou := false
 var modo := "espera"  ## espera, medalhao, mergulha, nado, sobe, fim
 var perolas: Array = []
 var apanhadas := 0
+var _parado_recife := 0.0
+var _bolhas_volta: CPUParticles3D
 var visto := {}
 var _plano := Camera3D.new()
 var _falando := false
 var _segurava := true
+var _meio_nado := ""
 var _aneis: Array[MeshInstance3D] = []
 var _luz: OmniLight3D
 var _claro := ColorRect.new()
@@ -39,10 +43,12 @@ func _ready() -> void:
 	_claro.color = Color(.84, .97, 1.0, 0.0); _claro.set_anchors_preset(Control.PRESET_FULL_RECT); _claro.mouse_filter = Control.MOUSE_FILTER_IGNORE; camada.add_child(_claro)
 	convite.palavras["medalhao"] = "Olhar o medalhão"; convite.palavras["subir"] = "Voltar para o barco"
 	_plano.fov = 48.0; add_child(_plano)
-	add_child(roda); roda.escolheu.connect(func(_f: StringName) -> void: _parte()); roda.fechou.connect(func() -> void: _falando = false; objetivo())
+	add_child(roda)
+	roda.escolheu.connect(func(_f: StringName) -> void: convite.meio = roda._meio; _parte())
+	roda.fechou.connect(func() -> void: convite.meio = roda._meio; _falando = false; objetivo())
 
 
-static func completa() -> bool: return ResourceLoader.exists("res://world/reef/reef.gd") and ResourceLoader.exists("res://fish/peixe.glb")
+static func completa() -> bool: return ResourceLoader.exists("res://world/reef/reef.gd") and ResourceLoader.exists("res://world/fish/peixe.glb")
 
 
 func comecar() -> void:
@@ -78,7 +84,10 @@ func _physics_process(dt: float) -> void:
 	var segura := Input.is_action_pressed(&"agir"); var fazer: bool = convite.pedido or (segura and not _segurava); _segurava = segura; convite.pedido = false; convite.salto = false
 	convite.queue_redraw(); _gira_aneis(dt)
 	if _falando: return
-	if modo == "nado": _repara()
+	if modo == "nado":
+		if _meio_nado != "" and _meio_nado != convite.meio: _comandos_nado()
+		_repara()
+		if apanhadas > 0 and apanhadas == perolas.size(): _mostrar_subida(dt)
 	if not fazer: return
 	match pista():
 		"medalhao": _transforma()
@@ -100,6 +109,11 @@ func _segura_medalhao() -> void:
 
 ## O corpo olha para -Z; `onde` conta com +Z para a frente dele
 func _leva_medalhao(q: Node3D, onde: Vector3) -> void:
+	var postura: PoseAlvo = manha._poses[q]
+	if OssosBussola.ual(postura.get_skeleton()):
+		postura.segurar(medalhao,.068)
+		_luz.global_position = medalhao.global_position
+		return
 	medalhao.global_transform = q.global_transform * Transform3D(Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, -.45).scaled(Vector3.ONE * .068), Vector3(-onde.x, onde.y, -onde.z)); _luz.global_position = medalhao.global_position
 
 
@@ -108,6 +122,8 @@ func _transforma() -> void:
 	if not _ja_brilhou:
 		_ja_brilhou = true; await _fala("Você", "Este medalhão... Ele está quente!", 2.6)
 		create_tween().tween_property(_luz, "light_energy", 1.6, 1.4).set_trans(Tween.TRANS_SINE); await _fala("Mico", "Está brilhando! Olha o peixinho!", 2.8)
+	# A roda consome as entradas enquanto está aberta.
+	if convite.meio != "●": roda._meio = convite.meio
 	roda.abrir()
 
 
@@ -127,14 +143,15 @@ func _mergulha() -> void:
 		var p := de.lerp(ate, k) + Vector3.UP * 3.4 * k * (1.0 - k); var q := de.lerp(ate, minf(1.0, k + .03)) + Vector3.UP * 3.4 * minf(1.0, k + .03) * (1.0 - minf(1.0, k + .03))
 		var rumo := (q - p).normalized() if k < .97 else (ate - de).normalized(); var eixo := frente.cross(Vector3.UP).normalized()
 		m.global_transform = Transform3D(Basis(eixo, Vector3.UP.signed_angle_to(rumo, eixo) * smoothstep(0.0, .35, k)) * Basis.looking_at(frente), p), 0.0, 1.0, 1.15).set_trans(Tween.TRANS_LINEAR)
-	await get_tree().create_timer(.92).timeout; _espirra(Vector3(ate.x, barco.global_position.y, ate.z).lerp(Vector3(de.x, barco.global_position.y, de.z), .18)); await w.finished
-	await get_tree().create_timer(.5).timeout; await tela.escurece(1.0, .5).finished
+	await get_tree().create_timer(.92, false).timeout; _espirra(Vector3(ate.x, barco.global_position.y, ate.z).lerp(Vector3(de.x, barco.global_position.y, de.z), .18)); await w.finished
+	await get_tree().create_timer(.5, false).timeout; await tela.escurece(1.0, .5).finished
 
 
 func _espirra(onde: Vector3) -> void:
+	SomDaCena.tocar("mergulhar",onde); SomDaCena.lugar("fundo","corrente")
 	var g := CPUParticles3D.new(); g.one_shot = true; g.amount = 90; g.lifetime = .9; g.explosiveness = .95; g.direction = Vector3.UP; g.spread = 38.0; g.initial_velocity_min = 2.0; g.initial_velocity_max = 5.2; g.gravity = Vector3(0, -9.8, 0); g.scale_amount_min = .5; g.scale_amount_max = 1.3
 	var e := SphereMesh.new(); e.radius = .035; e.height = .07; e.radial_segments = 6; e.rings = 3; var m := StandardMaterial3D.new(); m.albedo_color = Color("e6f7ff"); m.emission_enabled = true; m.emission = Color("bfe6f2") * .25; e.material = m; g.mesh = e
-	add_child(g); g.global_position = onde; g.emitting = true; get_tree().create_timer(2.0).timeout.connect(g.queue_free)
+	add_child(g); g.global_position = onde; g.emitting = true; get_tree().create_timer(2.0, false).timeout.connect(g.queue_free)
 
 
 ## --- debaixo de agua ---
@@ -156,24 +173,33 @@ func _vira() -> void:
 	m.global_transform = Transform3D(Basis.IDENTITY, onde - Vector3.UP * .8); m.reset_physics_interpolation(); manha._poses[m].alvo = FLUTUA.merged(SEGURA, true); medalhao.show(); _leva_medalhao(m, Vector3(.0, .80, .36))
 	var olho := onde + Vector3(.35, .35, -2.1); _corta(olho, onde + Vector3(0, .1, 0), 42.0); _bolhas(onde); _faz_aneis(onde + Vector3(0, .1, 0)); tela.escurece(0.0, .8)
 	create_tween().tween_property(_luz, "light_energy", 3.2, 2.6).set_trans(Tween.TRANS_SINE); var sobe := create_tween().set_trans(Tween.TRANS_SINE); sobe.tween_method(func(k: float) -> void: m.global_position = onde - Vector3.UP * (.8 - .12 * sin(k * PI)); _leva_medalhao(m, Vector3(.0, .80, .36)), 0.0, 1.0, 3.4)
-	await _fala("Você", "Eu consigo respirar!", 2.4); await get_tree().create_timer(.9).timeout
+	await _fala("Você", "Eu consigo respirar!", 2.4); await get_tree().create_timer(.9, false).timeout
 	await _clarao().finished
-	m.hide(); medalhao.hide(); _nasce_peixe(onde); _clarao(0.0, 1.2); virou_peixe.emit(); create_tween().tween_property(_luz, "light_energy", 0.0, 1.6)
+	Trilha.tocar("19-Escamas-de-Vidro_loop")
+	m.hide(); medalhao.hide(); _nasce_peixe(onde); _clarao(0.0, 1.2); SomDaCena.tocar("virar_peixe",onde); virou_peixe.emit(); create_tween().tween_property(_luz, "light_energy", 0.0, 1.6)
 	for a in _aneis: create_tween().tween_property(a, "scale", Vector3.ONE * 3.2, 1.2).set_trans(Tween.TRANS_SINE); create_tween().tween_property(a, "transparency", 1.0, 1.1)
-	_corta(onde + Vector3(.9, .25, -1.5), onde, 40.0); await get_tree().create_timer(1.2).timeout
+	_corta(onde + Vector3(.9, .25, -1.5), onde, 40.0); await get_tree().create_timer(1.2, false).timeout
 	await _fala("Você", "Eu virei um peixe!", 2.6); for a in _aneis: a.queue_free()
 	_aneis.clear(); camera.camera.current = true; camera.camera.environment = camera.get_meta(&"ar"); peixe.set_physics_process(true); modo = "nado"; _falando = false; objetivo(); _ensina()
 
 
 func _ensina() -> void:
-	var pad := not Input.get_connected_joypads().is_empty()
-	tela.diz("", "( %s sobe · %s desce · %s dá um arranco )" % ([Entradas.rotulo("A"), "L2", Entradas.rotulo("B")] if pad else ["Espaço", "C", "Shift"])); await get_tree().create_timer(4.5).timeout
-	if not _falando: tela.diz("", "")
+	_comandos_nado()
+	await get_tree().create_timer(4.5, false).timeout
+	if not _falando and _meio_nado != "": tela.diz("", "")
+	_meio_nado = ""
+
+
+func _comandos_nado() -> void:
+	_meio_nado = convite.meio
+	var pad := _meio_nado == Entradas.rotulo("X")
+	var descer := "L2" if _meio_nado == "□" else "LT"
+	tela.diz("", "( %s sobe · %s desce · %s nada rápido )" % ([Entradas.rotulo("A"), descer, Entradas.rotulo("B")] if pad else ["Espaço", "C", "Shift"]))
 
 
 func _nasce_peixe(onde: Vector3) -> void:
 	peixe = Nado.new(); peixe.name = "Peixe"; add_child(peixe); peixe.global_position = onde; peixe.superficie = FUNDO.y - .8; peixe.centro = FUNDO; peixe.bacia = Vector2(39, 30); peixe.correntes = _correntes(); peixe.set_physics_process(false)
-	peixe.guinada = 0.0; peixe.corpo.add_child(load("res://fish/fish_model.gd").new()); peixe.reset_physics_interpolation()
+	peixe.guinada = 0.0; peixe.corpo.add_child(load("res://world/fish/fish_model.gd").new()); peixe.reset_physics_interpolation()
 	camera.alvo = peixe; camera.deslocamento_alvo = Vector3(0, .35, 0); camera.distancia_base = 1.9; camera.distancia_min = 1.3; camera.distancia_max = 4.5; camera.distancia_extra_correr = .5; camera.inclinacao_padrao_graus = -12.0; add_child(camera); peixe.camera = camera
 	camera._guinada = 0.0; camera.teletransportar(); _plano.current = true
 
@@ -195,16 +221,35 @@ func _repara() -> void:
 	if recife.has_method("assusta"): recife.assusta(p)
 
 
+func _mostrar_subida(dt: float) -> void:
+	if visto.has("bolhas") and not _bolhas_volta: return
+	var parado := peixe.vontade.is_zero_approx() and peixe.velocity.length_squared() < .04 and pista() == "" and not tela.caixa.visible
+	_parado_recife = _parado_recife + dt if parado else 0.0
+	if _bolhas_volta:
+		if not parado or _parado_recife >= 10.0:
+			_bolhas_volta.queue_free()
+			_bolhas_volta = null
+	elif _parado_recife >= 6.0:
+		visto["bolhas"] = true
+		var rumo := peixe.global_position.direction_to(_marca("subida"))
+		_bolhas_volta = _bolhas(peixe.global_position + rumo * .35, rumo)
+
+
 func _comenta(nome: String, texto: String) -> void:
-	tela.diz(nome, texto); await get_tree().create_timer(2.6).timeout
-	if not _falando: tela.diz("", "")
+	_meio_nado = ""
+	tela.diz(nome, texto); await get_tree().create_timer(2.6, false).timeout
+	if not _falando and tela.fala.text == texto: tela.diz("", "")
 
 
 func _volta() -> void:
+	Trilha.tocar()
 	_falando = true; objetivo(); peixe.set_physics_process(false); modo = "sobe"; await _clarao().finished
+	SomDaCena.lugar("mar_aberto")
 	peixe.hide(); recife.hide(); recife.process_mode = Node.PROCESS_MODE_DISABLED; _sol_de_cima(true); vila.exterior.show(); mar.farol.show(); barco.show(); vila.get_node("Mar").show(); vila.mico.show(); vila.menino.show(); camera.set_physics_process(false); _plano.environment = null
 	manha._poses[vila.menino].alvo = mar.SENTADO.merged(manha.TRABALHA, true); manha._poe(vila.menino, Vector3(-.12, .06, 1.02)); manha._poe(vila.mico, Vector3(-.1, .62, -.72), PI); manha._mostra(Vector3(-2.3, 1.75, -1.1), Vector3(-.1, .9, .35), 0.0, 44.0); _clarao(0.0, 1.0)
-	await _fala("Mico", "Você sumiu! E voltou todo molhado!", 2.8); await _fala("Você", "Mico, eu virei um peixe de verdade!", 2.8); await _fala("Mico", "E eu perdi isso?", 2.2); modo = "fim"; objetivo(); voltou.emit()
+	SomDaCena.tocar("voltar_menino",vila.menino.global_position)
+	SomDaCena.tocar("emergir",vila.menino.global_position)
+	await _fala("Mico", "Você sumiu! E voltou todo molhado!", 2.8); await _fala("Você", "Caju, eu virei um peixe de verdade!", 2.8); await _fala("Mico", "E eu perdi isso?", 2.2); modo = "fim"; objetivo(); voltou.emit()
 
 
 ## --- brilho ---
@@ -224,10 +269,20 @@ func _gira_aneis(dt: float) -> void:
 	for i in _aneis.size(): if is_instance_valid(_aneis[i]): _aneis[i].rotate_y(dt * (1.4 + i * .7)); _aneis[i].rotate_x(dt * (.9 - i * .5))
 
 
-func _bolhas(onde: Vector3) -> void:
+func _bolhas(onde: Vector3, rumo := Vector3.ZERO) -> CPUParticles3D:
+	if rumo == Vector3.ZERO: SomDaCena.tocar("bolhas",onde)
 	var g := CPUParticles3D.new(); g.amount = 36; g.lifetime = 3.0; g.preprocess = 1.0; g.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE; g.emission_sphere_radius = .9; g.gravity = Vector3(0, .5, 0); g.direction = Vector3.UP; g.initial_velocity_min = .2; g.initial_velocity_max = .6; g.scale_amount_min = .4; g.scale_amount_max = 1.4
 	var e := SphereMesh.new(); e.radius = .025; e.height = .05; e.radial_segments = 8; e.rings = 4; var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.albedo_color = Color(.8, .96, 1, .55); m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; e.material = m; g.mesh = e
-	add_child(g); g.global_position = onde - Vector3.UP * .6; get_tree().create_timer(9.0).timeout.connect(func() -> void: g.emitting = false)
+	if rumo == Vector3.ZERO:
+		onde -= Vector3.UP * .6
+		get_tree().create_timer(9.0, false).timeout.connect(func() -> void: g.emitting = false)
+	else:
+		g.emission_sphere_radius = .18
+		g.gravity = rumo * .65
+		g.direction = rumo
+	add_child(g)
+	g.global_position = onde
+	return g
 
 
 func _corta(de: Vector3, para: Vector3, campo: float) -> void:
@@ -237,4 +292,4 @@ func _corta(de: Vector3, para: Vector3, campo: float) -> void:
 func _fala(nome: String, texto: String, t := 2.6) -> void:
 	var c: ModeloPersonagem = manha._corpo(vila.mico if nome == "Mico" else vila.menino)
 	if c.cara: c.cara.falar(texto, t)
-	tela.diz(nome, texto); await get_tree().create_timer(t).timeout; tela.diz("", ""); await get_tree().create_timer(.18).timeout
+	tela.diz(nome, texto); await get_tree().create_timer(t, false).timeout; tela.diz("", ""); await get_tree().create_timer(.18, false).timeout

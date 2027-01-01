@@ -13,6 +13,8 @@ var fonte: Font
 var forte: Font
 var escala := 1.
 var tempo := 0.
+var _chegada_avo := -1.
+var _guardou := -9.
 var botao := Rect2()
 var voltar := Rect2()
 var pesca := Rect2()
@@ -60,6 +62,7 @@ func montar(dono) -> void:
 
 func _process(dt: float) -> void:
 	tempo += dt
+	if jogo and jogo.lance.fase != &"livre": _guardou = tempo
 	queue_redraw()
 
 func _input(e: InputEvent) -> void:
@@ -82,8 +85,10 @@ func _input(e: InputEvent) -> void:
 	else: return
 	get_viewport().set_input_as_handled()
 
+var _estilo := StyleBoxFlat.new()
+
 func caixa(r: Rect2, fundo: Color, raio: int, linha:=Color.TRANSPARENT, esp:=0) -> void:
-	var s:=StyleBoxFlat.new()
+	var s := _estilo
 	s.bg_color = fundo
 	s.set_corner_radius_all(raio)
 	s.set_border_width_all(esp)
@@ -141,10 +146,19 @@ func _draw() -> void:
 	match f:
 		&"livre":
 			if jogo.perto():
-				comando = "Pescar"
-				fala = "Vem pescar comigo?"
-			elif not jogo.menino.get_parent().dentro and tempo<8.0 and jogo.quantos==0:
-				fala = "Estou no píer. Vamos pescar?"
+				# Com o peixe na mao o vovo ja esta a falar dele: o convite nao volta por cima
+				if jogo.quantos==0:
+					comando = "Pescar"
+					fala = "Vem pescar comigo?"
+				elif tempo - _guardou > 5.: comando = "Pescar"
+			elif not jogo.menino.get_parent().dentro and jogo.quantos==0:
+				var delta_avo: Vector3 = jogo.palco.elenco[1].global_position - jogo.lugar.global_position
+				# O destino do avô fica a 20 cm da marca e ele para a até 45 cm do destino.
+				if Vector2(delta_avo.x, delta_avo.z).length() <= .65:
+					if _chegada_avo < 0.: _chegada_avo = tempo
+					if tempo - _chegada_avo < 8.: fala = "Estou no píer. Vamos pescar?"
+				elif tempo < 8.:
+					fala = "Vou para o píer. Vem pescar!"
 		&"chegada": fala = "Aqui, bem na pontinha!"
 		&"pronto": comando = "Segure"
 		&"carrega": comando = "Solte para lançar"

@@ -2,7 +2,7 @@ extends Node3D
 ## Do alto da escada: os dois ouvem o capitao da guarda contar a mamae o que se diz do papai.
 ## A sala traz os lugares e as cameras prontos; aqui ha so atores, falas e cortes.
 signal acabou
-const LONGE := Vector3(-70, 2.3, 154)
+const LONGE := Vector3(-70, 82.3, 154)
 const AGACHADO := {&"coluna": Vector3(0, 1, .3), &"coxaE": Vector3(.3, -.55, 1), &"canelaE": Vector3(.05, -1, -.55), &"coxaD": Vector3(-.3, -.55, 1), &"canelaD": Vector3(-.05, -1, -.55), &"peE": Vector3(.1, -.35, 1), &"peD": Vector3(-.1, -.35, 1), &"bracoE": Vector3(.2, -.45, 1), &"antebracoE": Vector3(-.05, .3, 1), &"bracoD": Vector3(-.2, -.45, 1), &"antebracoD": Vector3(.05, .3, 1)}
 var tela: Legenda
 var cena: PackedScene
@@ -15,9 +15,14 @@ var _a := {}
 var _plano: Tween
 
 
+func _input(evento: InputEvent) -> void:
+	if _toca and _solto and evento is InputEventJoypadButton and evento.button_index == JOY_BUTTON_START and evento.pressed:
+		pulou = true
+
+
 func _process(_dt: float) -> void:
 	if not _toca: return
-	var aperta := Input.is_key_pressed(KEY_ESCAPE) or Input.is_joy_button_pressed(0, JOY_BUTTON_START)
+	var aperta := Input.is_key_pressed(KEY_ESCAPE)
 	if aperta and _solto: pulou = true
 	_solto = not aperta
 
@@ -54,12 +59,25 @@ func _ator(nome: String, glb: String, palpebra: Color, passo: float, onde: Strin
 	var p := _ponto(onde).position; var q := _ponto(para).position; q.y = p.y; a.de_pe(p, q); return a
 
 
-func tocar() -> void:
+func montar() -> void:
 	sala = cena.instantiate(); sala.position = LONGE; add_child(sala)
 	if sala.has_method("preparar"): sala.preparar()
 	var menino := _ator("Você", "menino", Color(.87, .55, .40), .65, "menino", "visita"); var mico := _ator("Mico", "mico", Color(.42, .28, .27), .21, "mico", "visita")
 	_ator("Mamãe", "mae", Color(.90, .62, .48), .58, "mae", "visita"); _ator("Capitão", capitao_glb, Color(.70, .47, .35), .7, "visita", "mae")
-	menino.posar(AGACHADO); mico.posar(AGACHADO); menino.assenta(); mico.assenta(); pulou = false; _solto = false; _toca = true; tela.pular.text = "Esc para pular"
+	menino.posar(AGACHADO); mico.posar(AGACHADO); menino.assenta(); mico.assenta()
+	# A sala fica oculta até o diálogo. Mantenha os dois adultos prontos para o primeiro corte.
+	for adulto: Ator in [_a["Mamãe"], _a["Capitão"]]:
+		adulto.corpo.preparar_entrada()
+	sala.hide()
+	sala.process_mode = Node.PROCESS_MODE_DISABLED
+
+func tocar() -> void:
+	if not is_instance_valid(sala): montar()
+	sala.process_mode = Node.PROCESS_MODE_INHERIT
+	sala.show()
+	var mico: Ator = _a["Mico"]
+	pulou = false; _solto = false; _toca = true; tela.pular.text = "Esc para pular"
+	if not Input.get_connected_joypads().is_empty(): tela.pular.text = "Esc ou Options para pular" if Entradas.rotulo("X") != "X" else "Esc ou Start para pular"
 	_olha("cam_ombro", .3); tela.escurece(0.0, .9); await _t(1.4)
 	await _fala("Mamãe", "Capitão? A esta hora?", 2.4); _olha("cam_visita"); await _fala("Capitão", "Desculpe, senhora. É sobre o seu marido.", 3.2)
 	await _fala("Capitão", "Dizem que ele ajudou um rei inimigo.", 3.2); _olha("cam_mae"); await _fala("Mamãe", "Isso é mentira! Ele nunca faria isso.", 3.0)

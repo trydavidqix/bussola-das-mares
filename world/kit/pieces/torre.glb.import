@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bltpikw3was56"
-path="res://.godot/imported/torre.glb-9f18589c3aa73f4d538f599548fa5447.scn"
+path="res://.godot/imported/torre.glb-f1877886d9ba56658cc96dda392b7479.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/torre.glb"
-dest_files=["res://.godot/imported/torre.glb-9f18589c3aa73f4d538f599548fa5447.scn"]
+dest_files=["res://.godot/imported/torre.glb-f1877886d9ba56658cc96dda392b7479.scn"]
 
 [params]
 

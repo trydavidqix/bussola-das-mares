@@ -28,4 +28,7 @@ func montar() -> Node3D:
 	juntar(n, "Malha")
 	var corpo := StaticBody3D.new(); corpo.collision_layer = CAMADA; corpo.collision_mask = 0; corpo.add_to_group(&"escalavel")
 	var f := CollisionShape3D.new(); var b := BoxShape3D.new(); b.size = Vector3(LARGA, ALTO, .1); f.shape = b; f.position = Vector3(0, ALTO * .5, -.05); corpo.add_child(f); n.add_child(corpo)
+	# Por dentro o piso da varanda fecha a subida: ali a rede e so uma parede
+	var dentro := StaticBody3D.new(); dentro.name = "PorDentro"; dentro.collision_layer = CAMADA; dentro.collision_mask = 0
+	var g := CollisionShape3D.new(); var c := BoxShape3D.new(); c.size = Vector3(LARGA, 2.5, .06); g.shape = c; g.position = Vector3(0, 1.25, -.14); dentro.add_child(g); n.add_child(dentro)
 	return n

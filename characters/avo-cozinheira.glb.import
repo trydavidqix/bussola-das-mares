@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://clmho87r151w3"
-path="res://.godot/imported/avo-cozinheira.glb-c9f98f8fa59407dbc93ce716c16dc9a1.scn"
+path="res://.godot/imported/avo-cozinheira.glb-4c7d6fe0ff94ea836660d2fe2cb2b375.scn"
 
 [deps]
 
 source_file="res://characters/avo-cozinheira.glb"
-dest_files=["res://.godot/imported/avo-cozinheira.glb-c9f98f8fa59407dbc93ce716c16dc9a1.scn"]
+dest_files=["res://.godot/imported/avo-cozinheira.glb-4c7d6fe0ff94ea836660d2fe2cb2b375.scn"]
 
 [params]
 

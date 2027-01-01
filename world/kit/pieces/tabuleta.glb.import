@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://criupxbde7fx"
-path="res://.godot/imported/tabuleta.glb-23db517c5db590d026a7cc6c85102807.scn"
+path="res://.godot/imported/tabuleta.glb-1dda78a4726b9cd8f2875d5cf2ac0f7f.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/tabuleta.glb"
-dest_files=["res://.godot/imported/tabuleta.glb-23db517c5db590d026a7cc6c85102807.scn"]
+dest_files=["res://.godot/imported/tabuleta.glb-1dda78a4726b9cd8f2875d5cf2ac0f7f.scn"]
 
 [params]
 

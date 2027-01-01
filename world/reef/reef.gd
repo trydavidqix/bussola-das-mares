@@ -1,11 +1,11 @@
 class_name Recife
-extends Node3D
+extends "res://world/solid_scenery.gd"
 ## Bacia submarina de 90 x 70 m: chegada, arco de pedra, gruta, naufragio,
 ## cortina de algas, jardim de corais, correntes, cardumes e 12 perolas.
 
-const ObraRecifeScript = preload("build_reef.gd")
-const PerolaScript = preload("pearl.gd")
-const CardumesScript = preload("fish_schools.gd")
+const ObraRecifeScript = preload("res://world/reef/build_reef.gd")
+const PerolaScript = preload("res://world/reef/pearl.gd")
+const CardumesScript = preload("res://world/reef/fish_schools.gd")
 
 var correntes: Array = []
 var perolas: Array = []
@@ -16,8 +16,9 @@ var _bolhas_dados: Array = []
 var _tempo: float = 0.0
 var _construido: bool = false
 
-func _ready() -> void:
-	_garantir_construido()
+signal montado
+var em_lotes := false
+
 
 func _garantir_construido() -> void:
 	if _construido:
@@ -27,7 +28,10 @@ func _garantir_construido() -> void:
 	correntes = ObraRecifeScript.definicao_correntes()
 
 	var obra: Object = ObraRecifeScript.new()
-	var refs: Dictionary = obra.montar(self)
+	var refs := {"colisoes": []}
+	for passo in ObraRecifeScript.ETAPAS:
+		obra.montar_parte(self, refs, passo)
+		if em_lotes: await get_tree().process_frame
 
 	# Colisoes na camada 1 com malha igual a visivel nas rochas grandes e no casco.
 	var colisoes: Array = refs["colisoes"] as Array
@@ -35,19 +39,23 @@ func _garantir_construido() -> void:
 	for m_node: Variant in colisoes:
 		if m_node is MeshInstance3D:
 			_adicionar_colisao(m_node as MeshInstance3D)
+			if em_lotes: await get_tree().process_frame
 
 	_bolhas_mm = refs["bolhas"] as MultiMesh
 	_inicializar_bolhas()
 	_construir_marcadores_e_perolas()
+	if em_lotes: await get_tree().process_frame
 	_construir_cardumes()
 	_vestir()
 	_construir_luzes()
 	_atualizar_bolhas(0.0)
+	em_lotes = false
+	montado.emit()
 
 ## Pedras e corais esculpidos (tests/bake_reef.gd) e a pintura do porto vista debaixo de agua
 func _vestir() -> void:
 	if has_meta(&"cru"): return
-	var fundo := ShaderMaterial.new(); fundo.shader = preload("seabed.gdshader"); fundo.set_shader_parameter("tintas", preload("res://world/village/painting/tintas.res")); var coral: ShaderMaterial = fundo.duplicate(); coral.set_shader_parameter("coral", 1.0)
+	var fundo := ShaderMaterial.new(); fundo.shader = preload("res://world/reef/seabed.gdshader"); fundo.set_shader_parameter("tintas", preload("res://world/village/painting/tintas.res")); var coral: ShaderMaterial = fundo.duplicate(); coral.set_shader_parameter("coral", 1.0)
 	for m: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
 		var n := String(m.name).to_lower(); var f := "res://world/reef/shapes/%s.res" % n
 		var mt := m.get_active_material(0) as ShaderMaterial
@@ -75,17 +83,6 @@ func ambiente() -> Environment:
 	env.glow_bloom = 0.08
 	return env
 
-func _adicionar_colisao(mesh_inst: MeshInstance3D) -> void:
-	if mesh_inst == null or mesh_inst.mesh == null:
-		return
-	var corpo := StaticBody3D.new()
-	corpo.name = mesh_inst.name + "Col"
-	corpo.collision_layer = 1
-	corpo.collision_mask = 0
-	var forma := CollisionShape3D.new()
-	forma.shape = mesh_inst.mesh.create_trimesh_shape()
-	corpo.add_child(forma)
-	mesh_inst.add_child(corpo)
 
 func _construir_marcadores_e_perolas() -> void:
 	var marcas: Dictionary = ObraRecifeScript.marcadores_mapa()

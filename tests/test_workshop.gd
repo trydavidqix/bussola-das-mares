@@ -1,8 +1,4 @@
-extends SceneTree
-var n:=0
-var falhas:=0
-var jogo
-var b:Jogador
+extends "res://tests/visit_base.gd"
 var entradas:=0
 var saidas:=0
 var aberturas:=0
@@ -10,20 +6,6 @@ var efeitos:Array[StringName]=[]
 var enquadrado:=true
 var bloqueio:=""
 
-func _initialize() -> void:
-	call_deferred("_rodar")
-
-func confere(ok:bool,descricao:String) -> void:
-	n+=1
-	if not ok:
-		falhas+=1
-		print("FALHOU ",descricao)
-
-func quadros(k:int) -> void:
-	for i in k: await physics_frame
-
-func local() -> Vector3:
-	return jogo.sala.to_local(b.global_position)
 
 func andar(acao:StringName,quadros_max:int) -> void:
 	Input.action_press(acao)
@@ -39,41 +21,9 @@ func andar(acao:StringName,quadros_max:int) -> void:
 	Input.action_release(acao)
 	await quadros(12)
 
-func apertar() -> void:
-	Input.action_press("agir")
-	await quadros(4)
-	Input.action_release("agir")
-	await quadros(3)
-
-func tecla_voltar() -> void:
-	var e:=InputEventKey.new()
-	e.keycode=KEY_ESCAPE
-	e.pressed=true
-	root.push_input(e,true)
-	await quadros(3)
-	e.pressed=false
-	root.push_input(e,true)
-	await quadros(3)
-
-func controle() -> void:
-	for p in [true,false]:
-		var j:=InputEventJoypadButton.new()
-		j.button_index=JOY_BUTTON_X
-		j.pressed=p
-		Input.parse_input_event(j)
-		await quadros(4)
-
-func tocar(pos:Vector2) -> void:
-	for p in [true,false]:
-		var e:=InputEventScreenTouch.new()
-		e.index=0
-		e.position=pos
-		e.pressed=p
-		root.push_input(e,true)
-		await quadros(3)
 
 func _rodar() -> void:
-	jogo=preload("res://dad_workshop/workshop.tscn").instantiate()
+	jogo=preload("res://world/dad_workshop/workshop.tscn").instantiate()
 	root.add_child(jogo)
 	b=jogo.dupla.menino
 	jogo.entrou.connect(func(): entradas+=1)
@@ -204,7 +154,7 @@ func livre() -> bool:
 	return jogo.modo=="fora" and b.is_physics_processing() and jogo.dupla.mico.is_physics_processing() and jogo.dupla.pai.is_physics_processing() and jogo.porto.vila.camera.camera.current and jogo.porto.vila.camera.is_physics_processing() and jogo.dupla.sol.visible
 
 func relogio() -> void:
-	var tempo:=preload("res://sky/time_of_day.gd").new()
+	var tempo:=preload("res://wildlife/sky/time_of_day.gd").new()
 	var p:Node3D=jogo.porto
 	var v:Node3D=p.vila
 	var ceu:WorldEnvironment=v.find_children("*","WorldEnvironment",false,false)[0]

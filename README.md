@@ -1,97 +1,146 @@
 <div align="center">
 
-<img src="docs/images/cover.webp" alt="The boy and the tamarin in the harbour village" width="100%">
+<img src="docs/images/cover.webp" alt="A boy in a cape and his small monkey run along a beach towards a painted blue sea" width="100%">
 
 # Tide Compass
 
-**A 3D sailing adventure in third person. A boy and a golden lion tamarin leave their fishing village to follow an old compass.**
+### The needle is stuck. It only ever points one way.
+
+**A painted 3D sea adventure about a boy, his monkey and a strange old compass.**<br>
+Sail between four islands. Climb, glide and dive. Wake things that should have stayed asleep.
 
 [![Tests](https://github.com/trydavidqix/tide-compass/actions/workflows/tests.yml/badge.svg)](https://github.com/trydavidqix/tide-compass/actions/workflows/tests.yml)
-![Godot](https://img.shields.io/badge/Godot-4.8-478cbf)
-![PC](https://img.shields.io/badge/PC-in%20development-1f8a83)
+![Godot 4.8](https://img.shields.io/badge/Godot-4.8-1f8a83)
+![PC](https://img.shields.io/badge/PC-Windows-1f8a83)
+![Status](https://img.shields.io/badge/status-in%20development-d98b2b)
 
-[Run it](#run-it) · [Controls](#controls) · [Contribute](CONTRIBUTING.md) · [License](#license) · [Credits](CREDITS.md)
+**[Trailer](#trailer) · [The game](#the-game) · [Play it](#play-it) · [Work with us](#work-with-us) · [Contribute](CONTRIBUTING.md)**
 
 </div>
 
-> A father-and-son project in development, originally titled *Bússola das Marés*. There is no download yet: for now the game runs from the Godot editor, and its text is in Brazilian Portuguese.
+## Trailer
 
-## Teaser
+<a href="https://cdn.jsdelivr.net/gh/trydavidqix/tide-compass@main/docs/video/trailer.mp4"><img src="docs/images/trailer.webp" alt="Trailer: the boy fights a stone creature, sails, glides over a river, rides a zip line and boards a ghost ship" width="100%"></a>
 
-<a href="https://cdn.jsdelivr.net/gh/trydavidqix/tide-compass@main/docs/video/teaser.mp4"><img src="docs/images/teaser.webp" alt="The boy and the tamarin climb a mossy mound, which wakes up as a giant stone creature, leaps after them and falls asleep again" width="100%"></a>
+<div align="center">
 
-*Made with the game's own engine and characters. Select it to watch in Full HD, 17 seconds, no sound. The stone creature is not in the playable version yet.*
+**[▶ Watch in Full HD with sound](https://cdn.jsdelivr.net/gh/trydavidqix/tide-compass@main/docs/video/trailer.mp4)** · 22 seconds · captured in the game
 
-## What you can do so far
+</div>
 
-- Walk around the harbour village with the boy and the tamarin
-- Climb, glide, swim and dive
-- Catch five fish species and keep your records in a notebook
-- Sail with wind, canvas and a nautical chart
-- Visit the lighthouse island, the reef and the port city
+## The game
 
-<img src="docs/images/city.webp" alt="The port city" width="100%">
+On his birthday, a boy from a fishing village finds a broken compass. The needle won't turn. It just keeps pointing out to sea.
 
-## Run it
+*Tide Compass* (*Bússola das Marés* in Portuguese) is a third-person adventure made to look like a painting you can walk into. Talk to the villagers, learn to handle a boat, reach the lighthouse, and find out where that needle has been pointing all along.
 
-You need [Godot 4.8](https://godotengine.org/download), the standard version without .NET.
+<table>
+<tr>
+<td width="33%"><img src="docs/images/clip-sail.webp" alt="The boy sails a small wooden boat" width="100%"><br><b>Sail by the wind</b><br>Trim the sail, read the chart and follow the compass from island to island.</td>
+<td width="33%"><img src="docs/images/clip-glide.webp" alt="The boy glides over a river" width="100%"><br><b>Go anywhere</b><br>Run, climb, glide, swim and dive. If you can see it, try to reach it.</td>
+<td width="33%"><img src="docs/images/clip-fight.webp" alt="The boy strikes a mossy stone creature" width="100%"><br><b>Face giants</b><br>Read the move, find the opening. Foes vanish in smoke and light, never blood.</td>
+</tr>
+</table>
+
+### Four islands, one sea
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/island.webp" alt="The boy by a green lake" width="100%"><br><b>The home island</b>: a fishing village, fields, woods and a lake</td>
+<td width="50%"><img src="docs/images/lighthouse.webp" alt="A lighthouse at night under the moon" width="100%"><br><b>The lighthouse island</b>: cliffs, reefs and a light in the dark</td>
+</tr>
+<tr>
+<td><img src="docs/images/harbour.webp" alt="A sailing boat in a harbour town" width="100%"><br><b>The port city</b>: quays, market and old timber houses</td>
+<td><img src="docs/images/dreams.webp" alt="A waterfall runs to a hidden beach" width="100%"><br><b>The island of dreams</b>: waterfalls, ruins and something older</td>
+</tr>
+</table>
+
+### What's in it
+
+- **A full story in 15 chapters**, from the first morning to the credits
+- **Eight giant bosses**: three in the story and five optional challenges
+- **A companion with a mind of his own**: Caju, the monkey, who you can also play as
+- **Fishing, a tavern party and a notebook** to fill along the way
+- **An original soundtrack** of 28 pieces
+- **A calm mode** for players who want the journey without the pressure
+- **Keyboard or controller**, from start to finish
+
+<img src="docs/images/creature.webp" alt="The boy raises his sword in front of a huge stone turtle on the beach" width="100%">
+
+## Play it
+
+The game is in development and runs from the Godot editor. Its text is in Brazilian Portuguese for now.
+
+You need [Godot 4.8](https://godotengine.org/download) (standard version) and about 3 GB of free space.
 
 ```sh
 git clone --depth 1 https://github.com/trydavidqix/tide-compass.git
+cd tide-compass
+godot --import
+godot res://menu/demo.tscn -- campanha=completa
 ```
 
-1. Open Godot and choose **Import**.
-2. Select `project.godot`.
-3. Wait for the first import and press <kbd>F5</kbd>.
+The first launch takes a while, because Godot prepares the models.
 
-## Controls
+<details>
+<summary><b>Controls</b></summary>
 
 | Action | Keyboard and mouse | Controller |
 |---|---|---|
 | Move | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows | Left stick |
-| Run | <kbd>Shift</kbd> | B or ○ |
-| Jump | <kbd>Space</kbd> | A or ✕ |
-| Interact | <kbd>E</kbd> or <kbd>F</kbd> | X or □ |
 | Camera | Mouse | Right stick |
+| Jump | <kbd>Space</kbd> | A or ✕ |
+| Run | <kbd>Shift</kbd> | B or ○ |
+| Interact | <kbd>E</kbd> or <kbd>F</kbd> | X or □ |
+| Attack | Left click or <kbd>E</kbd> | X or □ |
+| Shield | Right click or <kbd>Q</kbd> | LB or L1 |
+| Dash | <kbd>C</kbd> | RB or R1 |
+| Change weapon | <kbd>Tab</kbd> | Y or △ |
 | Center the camera | <kbd>R</kbd> | Press the right stick |
-| Skip a scene | <kbd>Esc</kbd> | Start or Options |
 
-## Contribute
+</details>
 
-There are small tasks in code, modelling, translation and accessibility, labelled [`good first issue`](https://github.com/trydavidqix/tide-compass/labels/good%20first%20issue). The [guide](CONTRIBUTING.md) explains how to pick one, run the tests and send your work.
+## Work with us
 
-**Want to help? Start here:**
+*Tide Compass* is a father-and-son project, built in the open, and it is looking for company.
 
-- [Gameplay & input: camera sensitivity and inverted Y (#2)](https://github.com/trydavidqix/tide-compass/issues/2)
-- [Accessibility: subtitle size and background (#5)](https://github.com/trydavidqix/tide-compass/issues/5)
-- [3D art: fishing props (#9)](https://github.com/trydavidqix/tide-compass/issues/9)
-- [Testing: one command to run every test (#13)](https://github.com/trydavidqix/tide-compass/issues/13)
+| You are | What we can do together |
+|---|---|
+| **A publisher or platform** | Release, funding, porting and launch |
+| **A studio or artist** | Animation, sound, voices and translation |
+| **A tool maker** | Show your product at work in a real game |
+| **A creator or journalist** | Early access, images and footage |
 
-You don't need to be an expert in every part of the game. A reproducible bug report, tested change, accessibility suggestion or small model with a compatible license is welcome.
+**[Start a conversation](https://github.com/trydavidqix/tide-compass/issues/new?template=partnership.yml)**. It is public, so please leave out anything confidential.
 
-If the project interests you, a star is a simple way to follow its progress. Feedback from people who actually try the game is even more valuable.
+Want to build instead? The [contributing guide](CONTRIBUTING.md) has small tasks ready to pick up. And a ⭐ helps other people find the game.
 
-## Project layout
+## For developers
 
 | Folder | What it holds |
 |---|---|
-| `player`, `companion`, `duo` | Movement, camera, input and switching between the boy and the tamarin |
-| `characters` | Character models, animation and faces |
-| `world`, `wildlife`, `sky`, `art` | Village, islands, city, wildlife, time of day and shaders |
-| `boat`, `sailing` | Wind, sail, chart and compass |
-| `fishing`, `fish`, `party` | Fishing and the tavern party |
-| `story`, `book`, `medallion`, `dad_workshop`, `house` | Story scenes and puzzles |
-| `tests` | Automated tests and screenshot scripts |
+| `world` | Islands, houses, interiors and props |
+| `story` | Chapters and scenes. **Contains spoilers** |
+| `combat` | Fights, bosses and their panels |
+| `player` | The boy, camera, equipment, notebook and medallion |
+| `characters` | Caju, the family, villagers and creatures |
+| `sailing` | Boat, compass and chart |
+| `wildlife` | Birds, wind, sky and time of day |
+| `fishing`, `party` | Activities |
+| `effects`, `art` | Ground, water, light and outline |
+| `menu` | Menus, settings and saved games |
+| `sounds`, `music` | Audio |
+| `tests`, `tools` | Automated tests and code checks |
 
-Folders, scripts, scenes and shaders have English names. Variables, comments and some model file names are still in Portuguese.
+Folders, scripts, scenes and shaders have English names. Variables, comments and some model names are still in Portuguese.
 
 Part of the code and art is made with AI assistance and reviewed by the author.
 
 ## License
 
-The **code** written for this project is under the [MIT license](LICENSE).
+The **code** written for this project is under the [MIT license](LICENSE). MIT does **not** cover:
 
-MIT does **not** cover:
-
-- **Characters, story, dialogue and game images:** all rights reserved.
+- **Characters, story, dialogue, music, logo, images and video:** all rights reserved.
 - **Models, textures and sounds:** each follows the license listed in the [credits](CREDITS.md). If none is listed, all rights reserved.
+
+Found a security problem? See [SECURITY.md](SECURITY.md).

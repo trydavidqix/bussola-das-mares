@@ -1,10 +1,12 @@
 class_name Cidade
-extends Node3D
+extends "res://world/solid_scenery.gd"
 ## Cidade portuaria (parte 1): cais com 3 molhes e vaga para o barco, rua do
 ## mercado em curva suave com 10 casas distintas e 8 bancas, praca com fonte,
 ## arvore e ferraria, 3 rotas de trepar ate aos telhados e encosta/fundo do mar.
 
-const ObraCidadeScript = preload("build_city.gd")
+const ObraCidadeScript = preload("res://world/city/build_city.gd")
+const Objetos := preload("res://world/kit/props.gd")
+const PreloadSoltos := preload("res://world/loose_items/loose_items.gd")
 
 var _construido: bool = false
 var _velas_moinho: Node3D = null
@@ -15,14 +17,85 @@ var _tempo: float = 0.0
 const Oficina := preload("res://world/village/workshop.gd")
 static var macio := true  ## formas roladas
 
-func _ready() -> void:
-	_garantir_construido()
 
 func _garantir_construido() -> void:
 	if _construido:
 		return
 	_construido = true
 
+	# A obra arredondada usa sempre a semente 2026. A cena contém a mesma
+	# geometria e as mesmas colisões. A feira e os efeitos têm estado por instância.
+	if not macio or not _abrir_porto():
+		_montar_porto()
+
+	_construir_marcadores()
+	_construir_luzes()
+	_atualizar_fumaca(0.0)
+
+const ARQUIVO := "res://world/city/porto_pronto.scn"
+
+
+const Leitura := preload("res://world/city/harbour_reading.gd")
+var pacote: PackedScene
+
+static func adiantar(pai: Node, preparar := false) -> Leitura:
+	if not macio or not ResourceLoader.exists(ARQUIVO): return null
+	var leitura := Leitura.new(ARQUIVO, preparar)
+	pai.add_child(leitura)
+	return leitura
+
+
+func _abrir_porto() -> bool:
+	if not ResourceLoader.exists(ARQUIVO):
+		return false
+	var cena := pacote if pacote else load(ARQUIVO) as PackedScene
+	pacote = null
+	if not cena:
+		return false
+	var porto := cena.instantiate() as Node3D
+	if not porto.has_meta("mercado") or not porto.has_meta("kit"):
+		porto.free()
+		return false
+	_abastecer(porto)
+	_velas_moinho = porto.get_node(porto.get_meta("velas")) as Node3D
+	var fumaca := porto.get_node(porto.get_meta("fumaca")) as MultiMeshInstance3D
+	_fumaca_mm = fumaca.multimesh
+	_chamine_topo = porto.get_meta("topo")
+	# A raiz do pacote é temporária. Os filhos passam a pertencer ao porto instanciado.
+	for item: Node in porto.find_children("*", "", true, false):
+		item.owner = null
+	for parte: Node in porto.get_children():
+		porto.remove_child(parte)
+		add_child(parte)
+	porto.free()
+	return true
+
+
+## O pacote guarda a disposição inicial. Posições, apoios e golpes continuam
+## nas peças criadas pelo mesmo sistema de objetos soltos da montagem ao vivo.
+func _abastecer(porto: Node3D) -> void:
+	# A ferraria identifica a malha do kit por referência e reaproveita o corpo
+	# sólido do objeto. O PackedScene salva essas malhas como cópias internas.
+	var kit: Dictionary = porto.get_meta("kit")
+	for caminho: NodePath in kit:
+		var objeto := porto.get_node(caminho) as MeshInstance3D
+		objeto.mesh = Objetos.malha(kit[caminho])
+	var feira := porto.get_node("Soltos") as PreloadSoltos
+	feira.piso = ObraCidadeScript.altura_calcada
+	for item: Dictionary in porto.get_meta("mercado"):
+		var id := feira.incluir(item.tipo, item.modelo, item.malha, item.pose, item.tom, item.banca, item.suporte)
+		var p := feira.itens[id]
+		p.cor = item.cor
+		p.bases = item.bases
+		p.desnivel = item.desnivel
+		if p.tipo == "banca":
+			p.estrutura = porto.get_node(item.balcao) as StaticBody3D
+			p.painel = p.estrutura.get_node("Balcao") as MeshInstance3D
+			feira.bancas.append(p)
+	feira.finalizar_cidade.call_deferred(ObraCidadeScript.FERRARIA_POS)
+
+
+func _montar_porto() -> void:
 	Oficina.redondo = macio
 	var obra: Object = ObraCidadeScript.new()
 	var refs: Dictionary = obra.montar(self)
@@ -37,21 +110,6 @@ func _garantir_construido() -> void:
 	_fumaca_mm = refs.get("fumaca_mm", null) as MultiMesh
 	_chamine_topo = refs.get("chamine_topo", Vector3.ZERO) as Vector3
 
-	_construir_marcadores()
-	_construir_luzes()
-	_atualizar_fumaca(0.0)
-
-func _adicionar_colisao(mesh_inst: MeshInstance3D) -> void:
-	if mesh_inst == null or mesh_inst.mesh == null:
-		return
-	var corpo := StaticBody3D.new()
-	corpo.name = mesh_inst.name + "Col"
-	corpo.collision_layer = 1
-	corpo.collision_mask = 0
-	var forma := CollisionShape3D.new()
-	forma.shape = mesh_inst.mesh.create_trimesh_shape()
-	corpo.add_child(forma)
-	mesh_inst.add_child(corpo)
 
 func _construir_marcadores() -> void:
 	var marcas: Dictionary = ObraCidadeScript.marcadores_cidade()

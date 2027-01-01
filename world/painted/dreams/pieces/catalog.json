@@ -1,0 +1,734 @@
+[
+  {
+    "familia": "ruina",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      5.19,
+      4.647,
+      1.661
+    ],
+    "nome": "porta",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 207, 062",
+    "triangulos": 37094
+  },
+  {
+    "familia": "ruina",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      0.835,
+      1.563,
+      0.31
+    ],
+    "nome": "painel",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 005",
+    "triangulos": 4800
+  },
+  {
+    "familia": "ruina",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      1.995,
+      2.839,
+      1.992
+    ],
+    "nome": "pilar",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 063",
+    "triangulos": 5000
+  },
+  {
+    "familia": "ruina",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      0.63,
+      0.689,
+      0.197
+    ],
+    "nome": "alavanca",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 064",
+    "triangulos": 6536
+  },
+  {
+    "familia": "ruina",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      1.473,
+      3.1,
+      1.482
+    ],
+    "nome": "coluna",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 068",
+    "triangulos": 4000
+  },
+  {
+    "familia": "ruina",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      0.874,
+      0.811,
+      0.43
+    ],
+    "nome": "ombreira",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 062",
+    "triangulos": 5600
+  },
+  {
+    "familia": "ruina",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      2.049,
+      2.312,
+      1.114
+    ],
+    "nome": "muro2",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 2460
+  },
+  {
+    "familia": "ruina",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      4.267,
+      2.315,
+      1.112
+    ],
+    "nome": "muro4",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 4680
+  },
+  {
+    "familia": "ruina",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      6.475,
+      2.324,
+      1.118
+    ],
+    "nome": "muro6",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 7200
+  },
+  {
+    "familia": "ruina",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      0.995,
+      1.616,
+      0.823
+    ],
+    "nome": "coluna_partida",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 504
+  },
+  {
+    "familia": "ruina",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      1.28,
+      2.57,
+      0.883
+    ],
+    "nome": "menir",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 994
+  },
+  {
+    "familia": "ruina",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      1.649,
+      1.445,
+      0.981
+    ],
+    "nome": "pedra_gravada",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 1440
+  },
+  {
+    "familia": "ruina",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      1.685,
+      0.914,
+      1.08
+    ],
+    "nome": "bloco_caido",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 522
+  },
+  {
+    "familia": "ruina",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      2.006,
+      0.261,
+      2.004
+    ],
+    "nome": "piso_rachado",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 480
+  },
+  {
+    "familia": "ruina",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      3.3,
+      0.8,
+      2.005
+    ],
+    "nome": "degraus",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 300
+  },
+  {
+    "familia": "catacumba",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      4.19,
+      3.994,
+      4.053
+    ],
+    "nome": "corredor",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 5540
+  },
+  {
+    "familia": "catacumba",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      4.108,
+      3.994,
+      4.107
+    ],
+    "nome": "curva",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 5290
+  },
+  {
+    "familia": "catacumba",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      4.19,
+      3.994,
+      4.108
+    ],
+    "nome": "fim",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 7400
+  },
+  {
+    "familia": "catacumba",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      4.02,
+      4.717,
+      4.019
+    ],
+    "nome": "escada",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 3960
+  },
+  {
+    "familia": "catacumba",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      4.19,
+      3.994,
+      4.08
+    ],
+    "nome": "sala",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 8096
+  },
+  {
+    "familia": "catacumba",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      4.19,
+      3.994,
+      4.052
+    ],
+    "nome": "entrada",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 5540
+  },
+  {
+    "familia": "catacumba",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      3.305,
+      3.123,
+      0.845
+    ],
+    "nome": "galeria",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 068, 074",
+    "triangulos": 13360
+  },
+  {
+    "familia": "catacumba",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      1.006,
+      1.006,
+      0.01
+    ],
+    "nome": "teia",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 1300
+  },
+  {
+    "familia": "catacumba",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      0.32,
+      0.42,
+      0.465
+    ],
+    "nome": "suporte_luz",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 124
+  },
+  {
+    "familia": "catacumba",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      0.194,
+      0.194,
+      0.055
+    ],
+    "nome": "amuleto",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 1004
+  },
+  {
+    "familia": "catacumba",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      1.13,
+      1.005,
+      2.17
+    ],
+    "nome": "sepultura",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 072",
+    "triangulos": 4550
+  },
+  {
+    "familia": "catacumba",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      1.13,
+      0.78,
+      2.17
+    ],
+    "nome": "sarcofago",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 550
+  },
+  {
+    "familia": "catacumba",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      0.858,
+      0.738,
+      0.702
+    ],
+    "nome": "ossos",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 073",
+    "triangulos": 4600
+  },
+  {
+    "familia": "catacumba",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      0.153,
+      0.153,
+      0.023
+    ],
+    "nome": "broche",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 008",
+    "triangulos": 4000
+  },
+  {
+    "familia": "catacumba",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      0.172,
+      0.379,
+      0.166
+    ],
+    "nome": "lanterna",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 309",
+    "triangulos": 4500
+  },
+  {
+    "familia": "mata",
+    "licenca": "Projeto Bussola das Mares + Shadeland MIT",
+    "medidas": [
+      18.669,
+      16.135,
+      13.132
+    ],
+    "nome": "gigante",
+    "origem": "Blender 5.3 / oficina.py + mundo/pintada",
+    "triangulos": 93588
+  },
+  {
+    "familia": "mata",
+    "licenca": "Projeto Bussola das Mares + Shadeland MIT",
+    "medidas": [
+      8.496,
+      11.747,
+      8.289
+    ],
+    "nome": "selva1",
+    "origem": "Ilha pintada + mundo/pintada",
+    "triangulos": 3892
+  },
+  {
+    "familia": "mata",
+    "licenca": "Projeto Bussola das Mares + Shadeland MIT",
+    "medidas": [
+      12.495,
+      14.213,
+      11.358
+    ],
+    "nome": "selva3",
+    "origem": "Ilha pintada + mundo/pintada",
+    "triangulos": 3802
+  },
+  {
+    "familia": "mata",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta) + Shadeland MIT",
+    "medidas": [
+      4.859,
+      6.694,
+      4.712
+    ],
+    "nome": "coqueiro",
+    "origem": "Ilha pintada + Hyper3D 059 + mundo/pintada",
+    "triangulos": 21598
+  },
+  {
+    "familia": "mata",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      1.717,
+      1.116,
+      1.556
+    ],
+    "nome": "fruteira",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 058",
+    "triangulos": 30744
+  },
+  {
+    "familia": "mata",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      6.322,
+      1.073,
+      1.052
+    ],
+    "nome": "raiz_ponte",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 1276
+  },
+  {
+    "familia": "mata",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      0.548,
+      3.277,
+      0.335
+    ],
+    "nome": "cipo",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 1068
+  },
+  {
+    "familia": "mata",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      2.316,
+      1.0,
+      2.378
+    ],
+    "nome": "samambaia",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 1820
+  },
+  {
+    "familia": "mata",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      1.93,
+      1.25,
+      1.633
+    ],
+    "nome": "folhagem",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 1600
+  },
+  {
+    "familia": "mata",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      3.668,
+      3.527,
+      3.434
+    ],
+    "nome": "bananeira",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 1464
+  },
+  {
+    "familia": "mata",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      1.604,
+      0.159,
+      0.846
+    ],
+    "nome": "folha",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 100
+  },
+  {
+    "familia": "mata",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      3.006,
+      1.722,
+      1.909
+    ],
+    "nome": "vagalumes",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 1012
+  },
+  {
+    "familia": "mata",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      3.99,
+      0.819,
+      0.906
+    ],
+    "nome": "tronco",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 209",
+    "triangulos": 5000
+  },
+  {
+    "familia": "desfiladeiro",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      6.775,
+      5.498,
+      3.127
+    ],
+    "nome": "parede1",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 5016
+  },
+  {
+    "familia": "desfiladeiro",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      6.972,
+      7.061,
+      2.975
+    ],
+    "nome": "parede2",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 5016
+  },
+  {
+    "familia": "desfiladeiro",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      6.774,
+      7.634,
+      3.149
+    ],
+    "nome": "parede3",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 5016
+  },
+  {
+    "familia": "desfiladeiro",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      5.881,
+      4.025,
+      2.881
+    ],
+    "nome": "toca",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 720
+  },
+  {
+    "familia": "desfiladeiro",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      3.986,
+      3.205,
+      3.767
+    ],
+    "nome": "bloqueio",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 76
+  },
+  {
+    "familia": "desfiladeiro",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      3.722,
+      1.169,
+      1.772
+    ],
+    "nome": "queda",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 304
+  },
+  {
+    "familia": "desfiladeiro",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      1.385,
+      1.205,
+      0.534
+    ],
+    "nome": "raiz_trava",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 006",
+    "triangulos": 4000
+  },
+  {
+    "familia": "desfiladeiro",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      2.277,
+      1.235,
+      2.249
+    ],
+    "nome": "apoio",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 077",
+    "triangulos": 4000
+  },
+  {
+    "familia": "acampamento",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      3.166,
+      1.971,
+      3.091
+    ],
+    "nome": "tenda",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 2460
+  },
+  {
+    "familia": "acampamento",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      1.395,
+      0.313,
+      1.41
+    ],
+    "nome": "fogueira",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 1322
+  },
+  {
+    "familia": "acampamento",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      1.02,
+      0.62,
+      0.835
+    ],
+    "nome": "caixa_aberta",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 1260
+  },
+  {
+    "familia": "acampamento",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      0.798,
+      0.126,
+      0.672
+    ],
+    "nome": "corda",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 3260
+  },
+  {
+    "familia": "acampamento",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      1.358,
+      2.7,
+      0.25
+    ],
+    "nome": "bandeira",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 444
+  },
+  {
+    "familia": "acampamento",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      0.609,
+      0.518,
+      0.452
+    ],
+    "nome": "saco_vazio",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 060",
+    "triangulos": 4000
+  },
+  {
+    "familia": "acampamento",
+    "licenca": "Projeto Bussola das Mares / Hyper3D (confirmar termos da conta)",
+    "medidas": [
+      0.446,
+      0.551,
+      0.448
+    ],
+    "nome": "mochila",
+    "origem": "Blender 5.3 / oficina.py + Hyper3D 261",
+    "triangulos": 5000
+  },
+  {
+    "familia": "desfiladeiro",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      1.732,
+      4.071,
+      0.523
+    ],
+    "nome": "raizes_escalada",
+    "origem": "Blender 5.3 / oficina.py",
+    "triangulos": 8080
+  },
+  {
+    "familia": "desfiladeiro",
+    "licenca": "Projeto Bussola das Mares + Shadeland MIT",
+    "medidas": [
+      1.015,
+      1.07,
+      0.62
+    ],
+    "nome": "rocha",
+    "origem": "Ilha pintada + mundo/pintada",
+    "triangulos": 301
+  },
+  {
+    "familia": "acampamento",
+    "licenca": "Projeto Bussola das Mares",
+    "medidas": [
+      0.38,
+      4.159,
+      0.38
+    ],
+    "nome": "mastro",
+    "origem": "city/pieces/cais/amarra.scn",
+    "triangulos": 1353
+  }
+]

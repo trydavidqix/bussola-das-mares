@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://7c6asusupk3n"
-path="res://.godot/imported/capitao.glb-3a4a190b0f0be8b9c39e70f7eb2242be.scn"
+path="res://.godot/imported/capitao.glb-0319611cf250af0ee1dbbdb53ddb416f.scn"
 
 [deps]
 
 source_file="res://characters/capitao.glb"
-dest_files=["res://.godot/imported/capitao.glb-3a4a190b0f0be8b9c39e70f7eb2242be.scn"]
+dest_files=["res://.godot/imported/capitao.glb-0319611cf250af0ee1dbbdb53ddb416f.scn"]
 
 [params]
 

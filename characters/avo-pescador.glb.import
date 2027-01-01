@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dy48ug8vhsmg3"
-path="res://.godot/imported/avo-pescador.glb-3113a3618de224e5e4f8f5f6d4f98df7.scn"
+path="res://.godot/imported/avo-pescador.glb-c020ee84669be434d5a70d4322fcebfc.scn"
 
 [deps]
 
 source_file="res://characters/avo-pescador.glb"
-dest_files=["res://.godot/imported/avo-pescador.glb-3113a3618de224e5e4f8f5f6d4f98df7.scn"]
+dest_files=["res://.godot/imported/avo-pescador.glb-c020ee84669be434d5a70d4322fcebfc.scn"]
 
 [params]
 

@@ -1,4 +1,4 @@
-extends "res://world/village/painter.gd"
+extends "res://world/lighthouse/build_triangles.gd"
 ## Construtor geometrico do barco abandonado de 9 m, encalhado e adernado 14 graus.
 
 const ADERNAMENTO := 0.2443461  # 14 graus em radianos (pende para boreste +Z)
@@ -23,30 +23,12 @@ static func casco_ponto(t: float, k: float) -> Vector3:
 	var y: float = -0.68 + k * 1.90 + curva_quilha
 	return Vector3(x, y, z)
 
-static func meia_boca_conves(x: float) -> float:
-	var u: float = clampf(x / 4.15, -0.96, 0.96)
-	return (0.58 + 1.04 * sin(0.68 * 1.48)) * (0.06 + 0.94 * pow(maxf(0.0, 1.0 - u * u), 0.62)) - 0.10
-
 static func mastro_caido_extremos_mundo() -> Array:
 	var t_c := transform_casco()
 	var a_loc := Vector3(0.45, 2.55, 0.08)
 	var b_loc := Vector3(2.35, 0.46, 3.50)
 	return [t_c * a_loc, t_c * b_loc]
 
-static func _tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, n_guia: Vector3,
-		na: Vector3, nb: Vector3, nc: Vector3,
-		uva: Vector2, uvb: Vector2, uvc: Vector2) -> void:
-	if (b - a).cross(c - a).length_squared() < 1e-10:
-		return
-	var invertido: bool = (c - a).cross(b - a).dot(n_guia) < 0.0
-	if invertido:
-		st.set_normal(na); st.set_uv(uva); st.add_vertex(a)
-		st.set_normal(nc); st.set_uv(uvc); st.add_vertex(c)
-		st.set_normal(nb); st.set_uv(uvb); st.add_vertex(b)
-	else:
-		st.set_normal(na); st.set_uv(uva); st.add_vertex(a)
-		st.set_normal(nb); st.set_uv(uvb); st.add_vertex(b)
-		st.set_normal(nc); st.set_uv(uvc); st.add_vertex(c)
 
 func montar(pai: Node3D, casco_pivo: Node3D) -> Dictionary:
 	rng.seed = 5813
@@ -206,6 +188,8 @@ func _construir_acessorios(pai: Node3D, casco_pivo: Node3D) -> void:
 		var pd: Vector3 = topo_esc_w.lerp(base_esc_w, u)
 		caixa(pd, Vector3(larg_esc + 0.08, 0.048, 0.095), MEL, 0.008)
 
+	juntar(pai, "EscadaDeCorda", 0, true)
+
 	# Verga amarrada ao mastro tombado (sustenta a vela rasgada a re da escada de corda).
 	var ext_m: Array = mastro_caido_extremos_mundo()
 	var m_a_w: Vector3 = ext_m[0] as Vector3
@@ -215,6 +199,8 @@ func _construir_acessorios(pai: Node3D, casco_pivo: Node3D) -> void:
 	var v_dir: Vector3 = no_verga + Vector3(0.30, -0.14, 0.42)
 	tubo(v_esq, v_dir, 0.068, P, 8, 0.056)
 	corda(no_verga + Vector3(0.0, 0.02, 0.05), 0.13, 3)
+
+	juntar(pai, "Verga", 0, true)
 
 	# Terceiro barril tombado diretamente na areia junto a popa.
 	local(Vector3(-4.10, 0.35, 1.55), Basis(Y, 0.85) * Basis(Z, PI * 0.5))
@@ -358,7 +344,7 @@ func _construir_vela_rasgada(pai: Node3D) -> Vector3:
 			_tri(st, p00, p11, p01, n0, n0, n0, n0, uvs[k], uvs[k + cols + 1], uvs[k + cols])
 
 	var mat_vela := ShaderMaterial.new()
-	mat_vela.shader = preload("crest_sail.gdshader")
+	mat_vela.shader = preload("res://world/lighthouse/crest_sail.gdshader")
 	var m_vela := MeshInstance3D.new()
 	m_vela.name = "VelaRasgada"
 	m_vela.mesh = st.commit()
@@ -373,7 +359,7 @@ func _construir_vela_rasgada(pai: Node3D) -> Vector3:
 	return pos_br
 
 func _construir_manchas(casco_pivo: Node3D) -> void:
-	# Duas manchas escuras secas pequenas e discretas sobre as tabuas do conves (8 mm acima para zero z-fighting).
+	# Duas manchas de oleo escuro pequenas e discretas sobre as tabuas do conves (8 mm acima para zero z-fighting).
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var manchas_def: Array = [
@@ -385,19 +371,35 @@ func _construir_manchas(casco_pivo: Node3D) -> void:
 		var rx: float = float(md[1])
 		var rz: float = float(md[2])
 		var fase: float = float(md[3])
-		var segs: int = 10
-		var borda: Array = []
-		for i: int in range(segs):
-			var a: float = TAU * float(i) / float(segs)
-			var k: float = 1.0 + 0.22 * sin(a * 3.0 + fase) + 0.14 * cos(a * 5.0 - fase)
-			borda.append(c + Vector3(cos(a) * rx * k, 0.0, sin(a) * rz * k))
-		for i: int in range(segs):
-			var j: int = (i + 1) % segs
-			_tri(st, c, borda[i] as Vector3, borda[j] as Vector3, Y, Y, Y, Y, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO)
+		# Poca arredondada: miolo cheio e borda que some, com pingos em volta.
+		var pocas: Array = [[c, rx, rz]]
+		for g: int in range(4):
+			var ag: float = fase * 2.0 + float(g) * 1.7
+			var rg: float = 0.016 + 0.007 * float(g % 3)
+			pocas.append([c + Vector3(cos(ag) * (rx + 0.05 + 0.02 * float(g)), 0.0, sin(ag) * (rz + 0.05)), rg, rg])
+		for pc: Array in pocas:
+			var cp: Vector3 = pc[0] as Vector3
+			var aneis: Array = []
+			for q: float in [0.0, 0.80, 1.0]:
+				var anel: Array = []
+				for i: int in range(33):
+					var a: float = TAU * float(i % 32) / 32.0
+					var k: float = q * (1.0 + 0.10 * sin(a * 2.0 + fase) + 0.06 * cos(a * 3.0 - fase))
+					anel.append(cp + Vector3(cos(a) * float(pc[1]) * k, 0.0, sin(a) * float(pc[2]) * k))
+				aneis.append(anel)
+			for i: int in range(32):
+				for t: Array in [[0, i, 1, i, 1, i + 1], [1, i, 2, i, 2, i + 1], [1, i, 2, i + 1, 1, i + 1]]:
+					for v: int in range(3):
+						st.set_color(Color(1.0, 1.0, 1.0, 0.0 if int(t[v * 2]) == 2 else 0.88))
+						st.set_normal(Y)
+						st.add_vertex(aneis[int(t[v * 2])][int(t[v * 2 + 1])] as Vector3)
 	var mat_m := StandardMaterial3D.new()
-	mat_m.albedo_color = Color("2d1413")
-	mat_m.roughness = 0.96
-	mat_m.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+	mat_m.albedo_color = Color("23262a")
+	mat_m.vertex_color_use_as_albedo = true
+	mat_m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat_m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat_m.roughness = 0.18
+	mat_m.metallic_specular = 0.7
 	var m := MeshInstance3D.new()
 	m.name = "Manchas"
 	m.mesh = st.commit()

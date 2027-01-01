@@ -3,18 +3,18 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://p62cc64i66na"
-path="res://.godot/imported/mae_mae_cor.jpg-6735cc84b79772847e8965653c883d67.ctex"
+path="res://.godot/imported/mae_mae_cor.jpg-4b318c0d578af57dc2bd3cf723794da8.ctex"
 metadata={
 "vram_texture": false
 }
 generator_parameters={
-"md5": "4ea4ff85e5a9ac5d734407a56f3bb8a1"
+"md5": "1cc333b0821287d08e28dff119f2b3ea"
 }
 
 [deps]
 
 source_file="res://characters/mae_mae_cor.jpg"
-dest_files=["res://.godot/imported/mae_mae_cor.jpg-6735cc84b79772847e8965653c883d67.ctex"]
+dest_files=["res://.godot/imported/mae_mae_cor.jpg-4b318c0d578af57dc2bd3cf723794da8.ctex"]
 
 [params]
 

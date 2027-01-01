@@ -1,18 +1,33 @@
 # Credits
 
-The project's code is under the [MIT license](LICENSE). Models, textures and images follow what is stated here and in the [README](README.md#license).
+Every third-party resource keeps its own license. Read it before reusing anything outside the game. The project's code is under the [MIT license](LICENSE); see also the [README](README.md#license).
 
-- Engine: [Godot](https://godotengine.org/license), MIT.
-- Characters: original drawings made with AI assistance and 3D shapes generated locally with [TripoSG](https://github.com/VAST-AI-Research/TripoSG) (MIT), then remodelled, painted and animated for this game.
-- Teaser video: the stone creature and the tamarin started as original drawings made with AI assistance, with 3D shapes generated in Hyper3D and Voyager. The creature was rigged and animated in Blender.
+## Free code and models
 
-## Character movement
+| Resource | Author | License | Where |
+|---|---|---|---|
+| [Godot](https://godotengine.org/license) | Godot Engine contributors | MIT | Engine |
+| [TreeGen Studio 2.28.0](https://github.com/SamG-Coder/ProcThreeTree): vegetation, base materials and coastal elements, with adapted reduction, palette, paint and wind | © 2026 SamG-Coder and contributors | [MIT](world/nature/TreeGen-MIT.txt) | `world/nature` |
+| [blood-benchmark-crows](https://github.com/eridervishi/blood-benchmark-crows): flock rules, adapted | © 2026 Eri Dervishi | [MIT](wildlife/Bando-MIT.txt) | `wildlife/flock.gd` |
+| Shadeland: ground paint, grass and atmosphere, adapted for Godot | © 2026 Shikhar | [MIT](world/painted/LICENSE-shadeland.txt) | `world/painted` |
+| Fantasy Props MegaKit | Quaternius | [CC0 1.0](world/kit/Fantasy-Props-MegaKit-CC0.txt) | `world/kit` |
+| Universal Animation Library: base movements | Quaternius | [CC0 1.0](characters/motions/Universal-Animation-Library-CC0.txt) | `characters/motions` |
+| Voyager Vault medieval collection: 33 pieces | Voyager | CC0 1.0 | `world/painted/city/pieces`, source of each one in `catalog.json` |
+| EB Garamond | The EB Garamond Project Authors | [SIL OFL 1.1](menu/font/OFL.txt) | `menu/font` |
 
-[Universal Animation Library](https://quaternius.itch.io/universal-animation-library) and [Universal Animation Library 2](https://quaternius.itch.io/universal-animation-library-2) (Standard versions), by Quaternius, CC0. Adapted to our own character skeletons; the pack's models are not used.
+## Made for this game
+
+| Resource | How |
+|---|---|
+| The boy, his family and Caju the monkey | Hyper3D, Business plan, from original drawings. Tail, face, skirt and reduction by the team |
+| Sailor, stallholder, master, villager, apprentice, net maker, soldier and captain | Hyper3D, Business plan |
+| Music: 28 tracks | Flow Music with Lyria 4, produced by the game's owner |
+| Sound: 426 effects and 20 ambiences | 31 Flow Music recordings, edited by the team |
+| Trailer and images | Captured in the game |
 
 The boy's walk was adjusted with [walk_fit](https://github.com/syrma0001-ui/walk_fit), by syrma0001-ui, MIT. The tool is not included in the game.
 
-## Harbour art
+## Earlier village art
 
 All third-party sources below are [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
 
@@ -45,4 +60,4 @@ Quaternius, Ultimate Stylized Nature, [CC0 1.0 Universal](https://creativecommon
 
 ### Original scenery work
 
-Fabric weave, extra stains and brush strokes, coast relief, sky, sea, wind, ferns, vines, shells and lighting were written in code for this village.
+Fabric weave, extra stains and brush strokes, coast relief, sky, sea, wind, ferns, vines, shells and lighting were written in code for the village.

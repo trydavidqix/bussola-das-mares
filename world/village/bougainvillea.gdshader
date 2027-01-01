@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, specular_disabled, world_vertex_coords;
+#include "res://art/shaders/lens.gdshaderinc"
 
 uniform sampler2D petalas : source_color, filter_linear_mipmap, repeat_disable;
 varying vec3 rumo;
@@ -23,6 +24,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (tapa_lente((INV_VIEW_MATRIX * vec4(VERTEX, 1.)).xyz, FRAGCOORD.xy)) discard;
 	vec4 flor = texture(petalas,UV);
 	if (flor.a < 0.34) discard;
 	vec3 c = tinta * (.69 + .77 * flor.g);

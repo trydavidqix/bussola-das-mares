@@ -26,16 +26,29 @@ var _btn_saltar: Panel
 var _btn_agir: Panel
 
 
-## Letra ou simbolo do botao, conforme o controle ligado: "X", "Y", "B" ou os do PlayStation
+static var _ultimo_controle := -1
+
+
+static func _registrar_controle(e: InputEvent) -> void:
+	if (e is InputEventJoypadButton and e.pressed) or (e is InputEventJoypadMotion and absf(e.axis_value) > .4):
+		_ultimo_controle = e.device
+
+
+## Use o controle que deu o comando, inclusive nos painéis que pausam o jogo.
 static func rotulo(letra: String) -> String:
-	for c: int in Input.get_connected_joypads():
-		var nome := Input.get_joy_name(c).to_lower()
-		for marca: String in ["ps3", "ps4", "ps5", "playstation", "dualsense", "dualshock", "sony"]:
-			if marca in nome: return {"X": "□", "Y": "△", "B": "○", "A": "✕"}.get(letra, letra)
+	var controles := Input.get_connected_joypads()
+	if controles.is_empty(): return letra
+	var c: int = _ultimo_controle if _ultimo_controle in controles else controles[0]
+	var nome := Input.get_joy_name(c).to_lower()
+	for marca: String in ["ps3", "ps4", "ps5", "playstation", "dualsense", "dualshock", "sony"]:
+		if marca in nome: return {"X": "□", "Y": "△", "B": "○", "A": "✕", "LB": "L1"}.get(letra, letra)
 	return letra
 
 
 static func garantir_acoes() -> void:
+	var arvore := Engine.get_main_loop() as SceneTree
+	if arvore and not arvore.root.window_input.is_connected(_registrar_controle):
+		arvore.root.window_input.connect(_registrar_controle)
 	_criar_acao(&"mover_esquerda", 0.2, [
 		_tecla(KEY_A), _tecla(KEY_LEFT),
 		_eixo(JOY_AXIS_LEFT_X, -1.0), _botao_controle(JOY_BUTTON_DPAD_LEFT),
@@ -54,6 +67,12 @@ static func garantir_acoes() -> void:
 	])
 	_criar_acao(&"saltar", 0.2, [
 		_tecla(KEY_SPACE), _botao_controle(JOY_BUTTON_A),
+	])
+	_criar_acao(&"agachar", 0.35, [
+		_tecla(KEY_X), _eixo(JOY_AXIS_TRIGGER_LEFT, 1.0),
+	])
+	_criar_acao(&"rolar", 0.35, [
+		_tecla(KEY_G), _eixo(JOY_AXIS_TRIGGER_RIGHT, 1.0),
 	])
 	_criar_acao(&"correr", 0.2, [
 		_tecla(KEY_SHIFT), _botao_controle(JOY_BUTTON_B), _botao_controle(JOY_BUTTON_LEFT_STICK),

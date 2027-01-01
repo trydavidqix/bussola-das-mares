@@ -1,0 +1,854 @@
+[
+  {
+    "familia": "cais",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      0.38,
+      4.159,
+      0.38
+    ],
+    "nome": "amarra",
+    "origem": "village/quay.gd",
+    "pivo": "centro em planta, cota do piso de acesso",
+    "triangulos": 1353
+  },
+  {
+    "familia": "cais",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      4.039,
+      3.104,
+      4.129
+    ],
+    "nome": "cais",
+    "origem": "village/quay.gd",
+    "pivo": "centro em planta, cota do piso de acesso",
+    "triangulos": 2498
+  },
+  {
+    "familia": "cais",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      4.04,
+      3.104,
+      8.135
+    ],
+    "nome": "molhe",
+    "origem": "village/quay.gd",
+    "pivo": "centro em planta, cota do piso de acesso",
+    "triangulos": 3312
+  },
+  {
+    "familia": "cais",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      3.114,
+      4.619,
+      14.79
+    ],
+    "nome": "pier",
+    "origem": "village/quay.gd",
+    "pivo": "centro em planta, cota do piso de acesso",
+    "triangulos": 26160
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      11.02,
+      13.285,
+      8.815
+    ],
+    "nome": "armazem",
+    "origem": "kit/casa_6 (modelo do cais antigo)",
+    "pivo": "centro da base",
+    "triangulos": 67590
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      9.721,
+      10.072,
+      8.537
+    ],
+    "nome": "casa_01",
+    "origem": "city/city_houses.gd ancora",
+    "pivo": "centro da base",
+    "triangulos": 32015
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      8.987,
+      13.019,
+      8.736
+    ],
+    "nome": "casa_02",
+    "origem": "city/city_houses.gd barril",
+    "pivo": "centro da base",
+    "triangulos": 28701
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      8.898,
+      10.072,
+      8.338
+    ],
+    "nome": "casa_03",
+    "origem": "city/city_houses.gd jarro",
+    "pivo": "centro da base",
+    "triangulos": 21917
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      8.987,
+      13.019,
+      8.54
+    ],
+    "nome": "casa_04",
+    "origem": "city/city_houses.gd pao",
+    "pivo": "centro da base",
+    "triangulos": 28783
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      8.7,
+      10.072,
+      8.337
+    ],
+    "nome": "casa_05",
+    "origem": "city/city_houses.gd corda",
+    "pivo": "centro da base",
+    "triangulos": 19615
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      9.524,
+      12.722,
+      8.334
+    ],
+    "nome": "casa_06",
+    "origem": "city/city_houses.gd peixe",
+    "pivo": "centro da base",
+    "triangulos": 45373
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      8.387,
+      10.369,
+      8.146
+    ],
+    "nome": "casa_07",
+    "origem": "city/city_houses.gd fruta",
+    "pivo": "centro da base",
+    "triangulos": 20405
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      8.6,
+      10.072,
+      8.236
+    ],
+    "nome": "casa_08",
+    "origem": "city/city_houses.gd pao",
+    "pivo": "centro da base",
+    "triangulos": 18733
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      8.387,
+      13.019,
+      8.141
+    ],
+    "nome": "casa_09",
+    "origem": "city/city_houses.gd pano",
+    "pivo": "centro da base",
+    "triangulos": 28473
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      8.506,
+      10.072,
+      8.136
+    ],
+    "nome": "casa_10",
+    "origem": "city/city_houses.gd jarro",
+    "pivo": "centro da base",
+    "triangulos": 21953
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés e acessórios do kit existente Fantasy Props MegaKit",
+    "medidas": [
+      12.705,
+      9.331,
+      10.273
+    ],
+    "nome": "ferraria",
+    "origem": "city/city_square.gd + kit/objetos",
+    "pivo": "centro da base",
+    "triangulos": 40651
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      11.372,
+      8.253,
+      8.921
+    ],
+    "nome": "hospedaria",
+    "origem": "kit/vila_taverna",
+    "pivo": "centro da base",
+    "triangulos": 101506
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      10.702,
+      7.122,
+      7.69
+    ],
+    "nome": "oficina",
+    "origem": "kit/vila_forja",
+    "pivo": "centro da base",
+    "triangulos": 66848
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      9.849,
+      8.075,
+      8.929
+    ],
+    "nome": "vila_1",
+    "origem": "kit/casa_1",
+    "pivo": "centro da base",
+    "triangulos": 41628
+  },
+  {
+    "familia": "casas",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      9.058,
+      6.947,
+      7.659
+    ],
+    "nome": "vila_3",
+    "origem": "kit/casa_3",
+    "pivo": "centro da base",
+    "triangulos": 38034
+  },
+  {
+    "familia": "feira",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      2.329,
+      2.2,
+      1.419
+    ],
+    "nome": "banca_inclinada",
+    "origem": "Voyager Vault/market-stall-lean",
+    "pivo": "centro da base",
+    "triangulos": 11702
+  },
+  {
+    "familia": "feira",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      2.115,
+      2.4,
+      1.235
+    ],
+    "nome": "banca_listras",
+    "origem": "Voyager Vault/market-stall-striped",
+    "pivo": "centro da base",
+    "triangulos": 11967
+  },
+  {
+    "familia": "feira",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      2.115,
+      2.5,
+      1.597
+    ],
+    "nome": "banca_toldo",
+    "origem": "Voyager Vault/market-stall-canopy",
+    "pivo": "centro da base",
+    "triangulos": 12151
+  },
+  {
+    "familia": "feira",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      0.844,
+      0.95,
+      0.837
+    ],
+    "nome": "barril",
+    "origem": "Voyager Vault/barrel",
+    "pivo": "centro da base",
+    "triangulos": 10028
+  },
+  {
+    "familia": "feira",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      0.804,
+      0.9,
+      0.806
+    ],
+    "nome": "barril_aberto",
+    "origem": "Voyager Vault/barrel-open",
+    "pivo": "centro da base",
+    "triangulos": 9998
+  },
+  {
+    "familia": "feira",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      0.515,
+      0.516,
+      0.6
+    ],
+    "nome": "barrilete",
+    "origem": "Voyager Vault/keg",
+    "pivo": "centro da base",
+    "triangulos": 10180
+  },
+  {
+    "familia": "feira",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      0.71,
+      0.7,
+      0.713
+    ],
+    "nome": "caixa",
+    "origem": "Voyager Vault/crate",
+    "pivo": "centro da base",
+    "triangulos": 10160
+  },
+  {
+    "familia": "feira",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      0.6,
+      0.496,
+      0.48
+    ],
+    "nome": "caixa_macas",
+    "origem": "Voyager Vault/crate-apples",
+    "pivo": "centro da base",
+    "triangulos": 10178
+  },
+  {
+    "familia": "feira",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      1.291,
+      0.883,
+      2.0
+    ],
+    "nome": "carrinho",
+    "origem": "Voyager Vault/handcart",
+    "pivo": "centro da base",
+    "triangulos": 10062
+  },
+  {
+    "familia": "feira",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      1.548,
+      1.442,
+      3.2
+    ],
+    "nome": "carroca",
+    "origem": "Voyager Vault/hay-cart",
+    "pivo": "centro da base",
+    "triangulos": 12168
+  },
+  {
+    "familia": "feira",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      0.5,
+      0.365,
+      0.449
+    ],
+    "nome": "cesto",
+    "origem": "Voyager Vault/basket-produce",
+    "pivo": "centro da base",
+    "triangulos": 10018
+  },
+  {
+    "familia": "feira",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      0.8,
+      0.55,
+      0.705
+    ],
+    "nome": "sacos",
+    "origem": "Voyager Vault/sacks",
+    "pivo": "centro da base",
+    "triangulos": 10000
+  },
+  {
+    "familia": "muralha",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      2.4,
+      2.407,
+      5.614
+    ],
+    "nome": "escada",
+    "origem": "combat/lookout/watch.gd + village/quay.gd",
+    "pivo": "centro da base",
+    "triangulos": 2688
+  },
+  {
+    "familia": "muralha",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      4.026,
+      3.435,
+      2.078
+    ],
+    "nome": "lanco",
+    "origem": "combat/lookout/watch.gd + village/quay.gd",
+    "triangulos": 3912,
+    "pivo": "centro da base"
+  },
+  {
+    "familia": "muralha",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      4.78,
+      4.183,
+      0.96
+    ],
+    "nome": "portao",
+    "origem": "combat/lookout/watch.gd + village/quay.gd",
+    "pivo": "centro da base",
+    "triangulos": 1684
+  },
+  {
+    "familia": "muralha",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      4.07,
+      5.835,
+      4.075
+    ],
+    "nome": "torre",
+    "origem": "combat/lookout/watch.gd + village/quay.gd",
+    "pivo": "centro da base",
+    "triangulos": 14966
+  },
+  {
+    "familia": "oficio",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      1.1,
+      0.941,
+      0.8
+    ],
+    "nome": "amolador",
+    "origem": "Voyager Vault/grindstone",
+    "pivo": "centro da base",
+    "triangulos": 10082
+  },
+  {
+    "familia": "oficio",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      0.344,
+      0.45,
+      0.314
+    ],
+    "nome": "balde",
+    "origem": "Voyager Vault/bucket",
+    "pivo": "centro da base",
+    "triangulos": 10000
+  },
+  {
+    "familia": "oficio",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      1.062,
+      0.85,
+      0.993
+    ],
+    "nome": "bigorna",
+    "origem": "Voyager Vault/anvil",
+    "pivo": "centro da base",
+    "triangulos": 9900
+  },
+  {
+    "familia": "oficio",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      1.322,
+      1.4,
+      0.859
+    ],
+    "nome": "caldeirao",
+    "origem": "Voyager Vault/cauldron",
+    "pivo": "centro da base",
+    "triangulos": 10010
+  },
+  {
+    "familia": "oficio",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      0.9,
+      0.598,
+      0.596
+    ],
+    "nome": "feno",
+    "origem": "Voyager Vault/hay-bale",
+    "pivo": "centro da base",
+    "triangulos": 10032
+  },
+  {
+    "familia": "oficio",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      2.078,
+      2.2,
+      1.406
+    ],
+    "nome": "forja",
+    "origem": "Voyager Vault/forge",
+    "pivo": "centro da base",
+    "triangulos": 11342
+  },
+  {
+    "familia": "oficio",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      1.4,
+      0.668,
+      0.683
+    ],
+    "nome": "lenha",
+    "origem": "Voyager Vault/wood-pile",
+    "pivo": "centro da base",
+    "triangulos": 9780
+  },
+  {
+    "familia": "oficio",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      2.573,
+      1.6,
+      2.569
+    ],
+    "nome": "rolo",
+    "origem": "Voyager Vault/hay-bale-round",
+    "pivo": "centro da base",
+    "triangulos": 10082
+  },
+  {
+    "familia": "rua",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      9.821,
+      9.471,
+      9.665
+    ],
+    "nome": "amendoeira",
+    "origem": "vegetation/grove.gd",
+    "pivo": "centro da base",
+    "triangulos": 12669
+  },
+  {
+    "familia": "rua",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      1.178,
+      0.46,
+      0.345
+    ],
+    "nome": "banco",
+    "origem": "Voyager Vault/bench",
+    "pivo": "centro da base",
+    "triangulos": 10428
+  },
+  {
+    "familia": "rua",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      2.418,
+      3.0,
+      0.659
+    ],
+    "nome": "bandeira",
+    "origem": "Voyager Vault/banner-pole-a",
+    "pivo": "centro da base",
+    "triangulos": 10009
+  },
+  {
+    "familia": "rua",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      2.331,
+      3.2,
+      0.433
+    ],
+    "nome": "bandeirolas",
+    "origem": "Voyager Vault/bunting-pole",
+    "pivo": "centro da base",
+    "triangulos": 10019
+  },
+  {
+    "familia": "rua",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      0.493,
+      0.5,
+      0.47
+    ],
+    "nome": "banqueta",
+    "origem": "Voyager Vault/stool",
+    "pivo": "centro da base",
+    "triangulos": 10064
+  },
+  {
+    "familia": "rua",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      0.812,
+      0.774,
+      1.6
+    ],
+    "nome": "bebedouro",
+    "origem": "Voyager Vault/water-trough",
+    "pivo": "centro da base",
+    "triangulos": 10423
+  },
+  {
+    "familia": "rua",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      4.031,
+      3.025,
+      4.092
+    ],
+    "nome": "calcada",
+    "origem": "village/quay.gd",
+    "triangulos": 828,
+    "pivo": "centro em planta, cota do piso de acesso"
+  },
+  {
+    "familia": "rua",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      7.198,
+      11.762,
+      7.074
+    ],
+    "nome": "coqueiro",
+    "origem": "vegetation/grove.gd",
+    "pivo": "centro da base",
+    "triangulos": 4927
+  },
+  {
+    "familia": "rua",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      1.524,
+      3.0,
+      0.457
+    ],
+    "nome": "estandarte",
+    "origem": "Voyager Vault/banner-pole-b",
+    "pivo": "centro da base",
+    "triangulos": 10023
+  },
+  {
+    "familia": "rua",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      4.76,
+      3.06,
+      4.734
+    ],
+    "nome": "fonte",
+    "origem": "city/city_square.gd",
+    "pivo": "centro da base",
+    "triangulos": 2028
+  },
+  {
+    "familia": "rua",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      4.037,
+      3.025,
+      4.086
+    ],
+    "nome": "laje_0",
+    "origem": "village/quay.gd",
+    "triangulos": 872,
+    "pivo": "centro em planta, cota do piso de acesso"
+  },
+  {
+    "familia": "rua",
+    "licenca": "Projeto Bússola das Marés",
+    "medidas": [
+      4.036,
+      3.025,
+      4.082
+    ],
+    "nome": "laje_1",
+    "origem": "village/quay.gd",
+    "triangulos": 828,
+    "pivo": "centro em planta, cota do piso de acesso"
+  },
+  {
+    "familia": "rua",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      0.133,
+      0.4,
+      0.128
+    ],
+    "nome": "lampiao",
+    "origem": "Voyager Vault/lantern-hanging",
+    "pivo": "centro da base",
+    "triangulos": 9989
+  },
+  {
+    "familia": "rua",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      2.0,
+      0.805,
+      0.831
+    ],
+    "nome": "mesa",
+    "origem": "Voyager Vault/trestle-table",
+    "pivo": "centro da base",
+    "triangulos": 10058
+  },
+  {
+    "familia": "rua",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      1.38,
+      2.2,
+      0.543
+    ],
+    "nome": "placa",
+    "origem": "Voyager Vault/signpost",
+    "pivo": "centro da base",
+    "triangulos": 10024
+  },
+  {
+    "familia": "rua",
+    "licenca": "CC0-1.0",
+    "lod": "Simplificação automática por ImporterMesh",
+    "medidas": [
+      2.6,
+      2.49,
+      1.6
+    ],
+    "nome": "poco",
+    "origem": "Voyager Vault/well-limewash",
+    "pivo": "centro da base",
+    "triangulos": 2106
+  },
+  {
+    "familia": "rua",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      1.279,
+      2.6,
+      0.515
+    ],
+    "nome": "poste",
+    "origem": "Voyager Vault/lantern-post",
+    "pivo": "centro da base",
+    "triangulos": 10558
+  },
+  {
+    "familia": "rua",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      1.968,
+      2.6,
+      0.406
+    ],
+    "nome": "tabuleta",
+    "origem": "Voyager Vault/tavern-sign",
+    "pivo": "centro da base",
+    "triangulos": 12149
+  },
+  {
+    "familia": "rua",
+    "licenca": "CC0-1.0",
+    "lod": "original, _lod1, _lod2",
+    "medidas": [
+      0.574,
+      1.6,
+      0.557
+    ],
+    "nome": "tocha",
+    "origem": "Voyager Vault/torch",
+    "pivo": "centro da base",
+    "triangulos": 9048
+  }
+]

@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b6nqnqu4ki0cf"
-path="res://.godot/imported/vaso.glb-231f6b1efb625698197b1b51a38e0481.scn"
+path="res://.godot/imported/vaso.glb-4df240ff60142bc016466b83372566e1.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/vaso.glb"
-dest_files=["res://.godot/imported/vaso.glb-231f6b1efb625698197b1b51a38e0481.scn"]
+dest_files=["res://.godot/imported/vaso.glb-4df240ff60142bc016466b83372566e1.scn"]
 
 [params]
 

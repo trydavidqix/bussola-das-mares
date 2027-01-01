@@ -48,3 +48,5 @@ func _ready() -> void:
 	add_child(camera)
 	camera.camera.far=1500.
 	mico.camera=camera.camera
+	var efeitos_de_chao := preload("res://effects/ground.gd").new()
+	efeitos_de_chao.ligar(self, menino, mico)

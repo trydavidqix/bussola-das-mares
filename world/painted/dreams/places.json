@@ -1,0 +1,391 @@
+[
+  {
+    "id": "dreams",
+    "name": "Ilha dos Sonhos",
+    "cat": "regiao",
+    "proposta": false,
+    "x": 16.7664,
+    "z": 1.7517,
+    "altura": 5.9984
+  },
+  {
+    "id": "beach",
+    "name": "Praia de chegada",
+    "cat": "exploracao",
+    "proposta": false,
+    "x": -95.8436,
+    "z": -9.259,
+    "altura": 1.7804
+  },
+  {
+    "id": "ruins",
+    "name": "Ruína antiga",
+    "cat": "historia",
+    "proposta": false,
+    "x": -32.2815,
+    "z": 23.7732,
+    "altura": 6.0
+  },
+  {
+    "id": "catacomb",
+    "name": "Catacumba do amuleto",
+    "cat": "historia",
+    "proposta": false,
+    "x": -32.2815,
+    "z": 39.2884,
+    "altura": 6.0
+  },
+  {
+    "id": "rocks",
+    "name": "Região rochosa",
+    "cat": "exploracao",
+    "proposta": false,
+    "x": 98.8465,
+    "z": -75.824,
+    "altura": 10.0
+  },
+  {
+    "id": "shelter",
+    "name": "Abrigo natural",
+    "cat": "historia",
+    "proposta": false,
+    "x": 63.3118,
+    "z": -105.3529,
+    "altura": 10.0
+  },
+  {
+    "id": "desembarque",
+    "name": "Desembarque",
+    "cat": "historia",
+    "proposta": false,
+    "x": -99.8475,
+    "z": -8.2581,
+    "altura": 1.2363
+  },
+  {
+    "id": "porta",
+    "name": "Porta",
+    "cat": "historia",
+    "proposta": false,
+    "x": -32.2815,
+    "z": 39.2884,
+    "altura": 6.0
+  },
+  {
+    "id": "saida-catacumba",
+    "name": "Saida catacumba",
+    "cat": "historia",
+    "proposta": false,
+    "x": 113.8612,
+    "z": -39.2884,
+    "altura": 9.6895
+  },
+  {
+    "id": "arena",
+    "name": "Arena",
+    "cat": "historia",
+    "proposta": false,
+    "x": 98.8465,
+    "z": -75.824,
+    "altura": 10.0,
+    "raio": 17
+  },
+  {
+    "id": "estrangulamento",
+    "name": "Estrangulamento",
+    "cat": "historia",
+    "proposta": false,
+    "x": 118.8661,
+    "z": -13.7634,
+    "altura": 7.1345,
+    "largura": 6
+  },
+  {
+    "id": "arvore",
+    "name": "Arvore",
+    "cat": "historia",
+    "proposta": false,
+    "x": 63.3118,
+    "z": -105.3529,
+    "altura": 10.0
+  },
+  {
+    "id": "enseada",
+    "name": "Enseada",
+    "cat": "historia",
+    "proposta": false,
+    "x": 28.7781,
+    "z": -106.3539,
+    "altura": 1.0619
+  },
+  {
+    "id": "acampamento",
+    "name": "Acampamento",
+    "cat": "historia",
+    "proposta": false,
+    "x": -87.8358,
+    "z": -5.2551,
+    "altura": 2.4458
+  },
+  {
+    "id": "coqueiro-1",
+    "name": "Coqueiro 1",
+    "cat": "historia",
+    "proposta": false,
+    "x": -108.3558,
+    "z": -13.7634,
+    "altura": 1.6143
+  },
+  {
+    "id": "coqueiro-2",
+    "name": "Coqueiro 2",
+    "cat": "historia",
+    "proposta": false,
+    "x": -98.8465,
+    "z": -15.7654,
+    "altura": 2.5534
+  },
+  {
+    "id": "coqueiro-3",
+    "name": "Coqueiro 3",
+    "cat": "historia",
+    "proposta": false,
+    "x": -90.3382,
+    "z": -7.7576,
+    "altura": 2.3872
+  },
+  {
+    "id": "coqueiro-4",
+    "name": "Coqueiro 4",
+    "cat": "historia",
+    "proposta": false,
+    "x": -79.828,
+    "z": 1.2512,
+    "altura": 2.8661
+  },
+  {
+    "id": "arbusto-1",
+    "name": "Arbusto 1",
+    "cat": "historia",
+    "proposta": false,
+    "x": -66.8152,
+    "z": -26.7761,
+    "altura": 6.0
+  },
+  {
+    "id": "arbusto-2",
+    "name": "Arbusto 2",
+    "cat": "historia",
+    "proposta": false,
+    "x": -62.8113,
+    "z": 0.7507,
+    "altura": 7.4328
+  },
+  {
+    "id": "arbusto-3",
+    "name": "Arbusto 3",
+    "cat": "historia",
+    "proposta": false,
+    "x": -45.7947,
+    "z": -20.2698,
+    "altura": 7.024
+  },
+  {
+    "id": "arbusto-4",
+    "name": "Arbusto 4",
+    "cat": "historia",
+    "proposta": false,
+    "x": -36.7859,
+    "z": -3.7537,
+    "altura": 7.9394
+  },
+  {
+    "id": "arbusto-5",
+    "name": "Arbusto 5",
+    "cat": "historia",
+    "proposta": false,
+    "x": -27.7771,
+    "z": -12.262,
+    "altura": 6.9985
+  },
+  {
+    "id": "wild-coast",
+    "name": "Praia das Pegadas",
+    "cat": "exploracao",
+    "proposta": true,
+    "x": -183.9296,
+    "z": -104.8524,
+    "altura": 0.6773
+  },
+  {
+    "id": "wild-grove",
+    "name": "Bosque dos Coqueiros",
+    "cat": "atividades",
+    "proposta": true,
+    "x": -149.8964,
+    "z": -88.3363,
+    "altura": 14.8538
+  },
+  {
+    "id": "western-cliffs",
+    "name": "Mirante da Névoa",
+    "cat": "exploracao",
+    "proposta": true,
+    "x": -130.3773,
+    "z": -114.3617,
+    "altura": 18.4866
+  },
+  {
+    "id": "western-ruins",
+    "name": "Vestígios do Platô",
+    "cat": "segredos",
+    "proposta": true,
+    "x": -112.3597,
+    "z": -135.3822,
+    "altura": 19.0003
+  },
+  {
+    "id": "wild-pass",
+    "name": "Passagem das Montanhas",
+    "cat": "exploracao",
+    "proposta": true,
+    "x": -106.8543,
+    "z": -56.8055,
+    "altura": 9.4076
+  },
+  {
+    "id": "tree-bridge",
+    "name": "Travessia das Raízes",
+    "cat": "exploracao",
+    "proposta": true,
+    "x": -37.7869,
+    "z": -27.2766,
+    "altura": 6.0016
+  },
+  {
+    "id": "waterfall-north",
+    "name": "Cascata da Serra",
+    "cat": "exploracao",
+    "proposta": true,
+    "x": 9.259,
+    "z": -71.8201,
+    "altura": 7.1824
+  },
+  {
+    "id": "hidden-pool",
+    "name": "Poço da Cascata",
+    "cat": "segredos",
+    "proposta": true,
+    "x": 4.7546,
+    "z": -75.3236,
+    "altura": 2.7846
+  },
+  {
+    "id": "north-valley",
+    "name": "Vale das Pedras Lisas",
+    "cat": "exploracao",
+    "proposta": true,
+    "x": 23.2727,
+    "z": -92.8407,
+    "altura": 1.1977
+  },
+  {
+    "id": "east-summit",
+    "name": "Pico do Silêncio",
+    "cat": "exploracao",
+    "proposta": true,
+    "x": 102.35,
+    "z": -109.8573,
+    "altura": 58.2732
+  },
+  {
+    "id": "eastern-ancient",
+    "name": "Pedras dos Antepassados",
+    "cat": "segredos",
+    "proposta": true,
+    "x": 123.871,
+    "z": -51.3001,
+    "altura": 44.8811
+  },
+  {
+    "id": "east-cove",
+    "name": "Enseada dos Corais",
+    "cat": "exploracao",
+    "proposta": true,
+    "x": 168.4145,
+    "z": -77.3255,
+    "altura": 0.9096
+  },
+  {
+    "id": "dream-lake",
+    "name": "Lago das Folhagens",
+    "cat": "atividades",
+    "proposta": true,
+    "x": 41.2903,
+    "z": -2.2522,
+    "altura": 6.3842
+  },
+  {
+    "id": "root-corridor",
+    "name": "Corredor das Árvores",
+    "cat": "exploracao",
+    "proposta": true,
+    "x": 62.3109,
+    "z": 15.7654,
+    "altura": 4.5735
+  },
+  {
+    "id": "stone-circle",
+    "name": "Círculo de Pedras",
+    "cat": "segredos",
+    "proposta": true,
+    "x": 5.2551,
+    "z": 2.7527,
+    "altura": 5.0627
+  },
+  {
+    "id": "south-river",
+    "name": "Riacho da Maré",
+    "cat": "exploracao",
+    "proposta": true,
+    "x": 32.782,
+    "z": 52.3011,
+    "altura": 1.414
+  },
+  {
+    "id": "southern-mountain",
+    "name": "Montanha das Sombras",
+    "cat": "exploracao",
+    "proposta": true,
+    "x": 122.87,
+    "z": 29.7791,
+    "altura": 54.9023
+  },
+  {
+    "id": "southern-grove",
+    "name": "Bosque dos Vagalumes",
+    "cat": "atividades",
+    "proposta": true,
+    "x": 63.3118,
+    "z": 102.35,
+    "altura": 8.5666
+  },
+  {
+    "id": "south-ruins",
+    "name": "Ruínas do Extremo Sul",
+    "cat": "segredos",
+    "proposta": true,
+    "x": 111.3587,
+    "z": 127.3744,
+    "altura": 13.1204
+  },
+  {
+    "id": "hidden-beach",
+    "name": "Praia Escondida",
+    "cat": "exploracao",
+    "proposta": true,
+    "x": 159.9062,
+    "z": 115.3627,
+    "altura": 0.992
+  }
+]

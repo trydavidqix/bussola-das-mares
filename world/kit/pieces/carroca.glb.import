@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cn21fpki7q71s"
-path="res://.godot/imported/carroca.glb-f06b53b0bea4b91b9ae398cccdc4c7f1.scn"
+path="res://.godot/imported/carroca.glb-eb1fb87263db8be651613d0efea4b3c1.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/carroca.glb"
-dest_files=["res://.godot/imported/carroca.glb-f06b53b0bea4b91b9ae398cccdc4c7f1.scn"]
+dest_files=["res://.godot/imported/carroca.glb-eb1fb87263db8be651613d0efea4b3c1.scn"]
 
 [params]
 

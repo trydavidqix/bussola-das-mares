@@ -36,8 +36,10 @@ func _input(e:InputEvent) -> void:
 		else: return
 		get_viewport().set_input_as_handled()
 
+var _estilo := StyleBoxFlat.new()
+
 func _fundo(r:Rect2,tinta:Color,borda:Color) -> void:
-	var s:=StyleBoxFlat.new()
+	var s := _estilo
 	s.set_corner_radius_all(roundi(r.size.y*.5))
 	s.bg_color=tinta
 	s.set_border_width_all(3)

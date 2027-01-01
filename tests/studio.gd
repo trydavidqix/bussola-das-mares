@@ -99,7 +99,7 @@ func vila(tempo:bool):
 	root.size=Vector2i(1920,1080)
 	var p:Node3D=load("res://world/harbour.tscn").instantiate()
 	root.add_child(p)
-	var hora:=preload("res://sky/time_of_day.gd").new()
+	var hora:=preload("res://wildlife/sky/time_of_day.gd").new()
 	var v:Node3D=p.vila
 	cam=Camera3D.new()
 	cam.fov=38.

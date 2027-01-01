@@ -105,8 +105,17 @@ func preparar(p_barco: Node3D, p_camera: Camera3D, p_destino: Vector3) -> void:
 		bussola.name = "BussolaMao"
 		add_child(bussola)
 	bussola.configurar(barco, camera, destino)
+	SomDaCena.tocar("bussola")
 
 	# 3. Lanterna de oleo pendurada no mastro do barco
+	montar_lanterna(barco)
+
+	ativo = true
+	_aplicar_estado_ativo()
+	_sincronizar_entradas_atuais()
+
+
+func montar_lanterna(suporte: Node3D) -> void:
 	if lanterna == null or not is_instance_valid(lanterna):
 		lanterna = _LanternaScript.new() as Lanterna
 		lanterna.name = "LanternaMastro"
@@ -115,18 +124,18 @@ func preparar(p_barco: Node3D, p_camera: Camera3D, p_destino: Vector3) -> void:
 		if lanterna.get_parent() != null:
 			lanterna.get_parent().remove_child(lanterna)
 
-	var ancora: Node3D = _encontrar_ancora_mastro(barco)
+	var ancora: Node3D = _encontrar_ancora_mastro(suporte)
 	if ancora != null:
 		ancora.add_child(lanterna)
 		if ancora.name == "PontoLanterna" or ancora.name == "LanternaPonto" or ancora.name == "MastroLanterna":
 			lanterna.position = Vector3.ZERO
 			lanterna.configurar_haste(Vector3(0.0, 0.04, 0.24))
-		elif barco != null and barco.find_child("Caravela", true, false) != null:
+		elif suporte != null and suporte.find_child("Caravela", true, false) != null:
 			# Barco de ref/shipyard.gd: mastro em x=0.45, conves y=0.15, vela pequena em +X/+Z
 			# Pendura fora do mastro a ~1,5 m do conves, a frente/lado da vela pequena (visivel de tras e de lado)
 			lanterna.position = Vector3(0.76, 1.92, 0.72)
 			lanterna.configurar_haste(Vector3(-0.31, 0.04, -0.72))
-		elif ancora != barco:
+		elif ancora != suporte:
 			lanterna.position = Vector3(0.42, 1.92, -0.42)
 			lanterna.configurar_haste(Vector3(-0.42, 0.04, 0.42))
 		else:
@@ -135,11 +144,7 @@ func preparar(p_barco: Node3D, p_camera: Camera3D, p_destino: Vector3) -> void:
 	else:
 		add_child(lanterna)
 		lanterna.position = Vector3(0.55, 1.92, -0.58)
-	lanterna.barco = barco
-
-	ativo = true
-	_aplicar_estado_ativo()
-	_sincronizar_entradas_atuais()
+	lanterna.barco = barco if suporte == barco else null
 
 
 func atualizar_destino(novo_destino: Vector3) -> void:
@@ -163,13 +168,6 @@ func desligar() -> void:
 		return
 	ativo = false
 	_aplicar_estado_ativo()
-
-
-func definir_ativo(valor: bool) -> void:
-	if valor:
-		ligar()
-	else:
-		desligar()
 
 
 func estado() -> Dictionary:
@@ -258,7 +256,7 @@ func _processar_acoes_navegacao() -> void:
 		# Acao disparada via Input.action_press(&"lanterna") (testes ou teclado)
 		disparar_lanterna = true
 
-	if disparar_lanterna and lanterna != null and is_instance_valid(lanterna):
+	if disparar_lanterna and is_instance_valid(lanterna) and lanterna.visible:
 		lanterna.alternar()
 
 	_tecla_l_antes = tecla_l_agora
@@ -297,6 +295,7 @@ func _atualizar_dicas(dt: float) -> void:
 	if bussola != null and is_instance_valid(bussola):
 		if bussola.rumo_certo() >= 0.94:
 			_tempo_no_rumo += dt
+			if _tempo_no_rumo >= 1.2 and _tempo_no_rumo-dt < 1.2: SomDaCena.tocar("rumo",Vector3.INF,-4.0)
 			if _tempo_no_rumo >= 1.2:
 				_emitir_dica_unica(&"rumo_certo", "Boa! O barco está no rumo certo.")
 		else:
@@ -327,7 +326,7 @@ func _texto_dica_mapa() -> String:
 		APARELHO_PS:
 			return "Aperte △ para abrir o mapa."
 		APARELHO_TOQUE:
-			return "Toque no mapa para olhar as ilhas."
+			return "Abra o mapa para ver as ilhas."
 		_:
 			return "Aperte M para abrir o mapa."
 
@@ -339,7 +338,7 @@ func _texto_dica_marcar() -> String:
 		APARELHO_PS:
 			return "Aperte □ para marcar com carvão."
 		APARELHO_TOQUE:
-			return "Toque no mapa para marcar com carvão."
+			return "Marque o mapa com carvão."
 		_:
 			return "Aperte E para marcar com carvão."
 
@@ -347,11 +346,11 @@ func _texto_dica_marcar() -> String:
 func _texto_dica_lanterna() -> String:
 	match aparelho_atual:
 		APARELHO_XBOX, APARELHO_PS:
-			return "O vento apagou a luz! Aperte ↓."
+			return "A luz apagou! Aperte ↓ para acender."
 		APARELHO_TOQUE:
-			return "O vento apagou a luz! Acenda de novo."
+			return "A luz apagou! Acenda de novo."
 		_:
-			return "O vento apagou a luz! Aperte L."
+			return "A luz apagou! Aperte L para acender."
 
 
 func _aplicar_estado_ativo() -> void:

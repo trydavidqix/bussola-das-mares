@@ -94,6 +94,12 @@ func _criar_colisoes() -> void:
 	corpo.collision_mask = 0
 	add_child(corpo)
 
+	# A carga, a escotilha e os cabecos compartilham o lote do conves.
+	var carga := get_node("Acessorios") as MeshInstance3D
+	var dono := corpo.create_shape_owner(carga)
+	corpo.shape_owner_set_transform(dono, carga.transform)
+	corpo.shape_owner_add_shape(dono, carga.mesh.create_trimesh_shape())
+
 	var y_conv: float = ObraBarcoMaior.CONVES_Y
 	var y_cast: float = ObraBarcoMaior.CASTELO_Y
 

@@ -1,5 +1,5 @@
 extends SceneTree
-## godot --headless --fixed-fps 60 --path . --script res://tests/test_harbour.gd
+## godot --headless --fixed-fps 60 --path jogos/bussola --script res://tests/test_harbour.gd
 var feitos := 0
 var falhas := 0
 func ver(ok: bool, nome: String) -> void:

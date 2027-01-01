@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://0cvg2c1r7nkm"
-path="res://.godot/imported/caixote.glb-1d47c755c012699759595560ccd63eac.scn"
+path="res://.godot/imported/caixote.glb-1c28eee0dcf4aeb998cdd011422f3e89.scn"
 
 [deps]
 
 source_file="res://world/kit/pieces/caixote.glb"
-dest_files=["res://.godot/imported/caixote.glb-1d47c755c012699759595560ccd63eac.scn"]
+dest_files=["res://.godot/imported/caixote.glb-1c28eee0dcf4aeb998cdd011422f3e89.scn"]
 
 [params]
 

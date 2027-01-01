@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfmtnwlj7i6w1"
-path="res://.godot/imported/pai_acessorio_cor.jpg-3d16d4a4853a864c34ebb892d4b659e3.ctex"
+path="res://.godot/imported/pai_acessorio_cor.jpg-6f19474b883b371a32b1887c8bc2e2b9.ctex"
 metadata={
 "vram_texture": false
 }
@@ -14,7 +14,7 @@ generator_parameters={
 [deps]
 
 source_file="res://characters/pai_acessorio_cor.jpg"
-dest_files=["res://.godot/imported/pai_acessorio_cor.jpg-3d16d4a4853a864c34ebb892d4b659e3.ctex"]
+dest_files=["res://.godot/imported/pai_acessorio_cor.jpg-6f19474b883b371a32b1887c8bc2e2b9.ctex"]
 
 [params]
 

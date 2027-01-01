@@ -1,4 +1,6 @@
 extends "res://tests/test_story.gd"
+
+const Seguir := preload("res://tests/follow.gd")
 # Uma só sessão. Usa a navegação de correr_historia e o percurso de correr_volta,
 # sem avançar estados, reabrir a cena, saltar diálogos ou reposicionar personagens.
 var m: CharacterBody3D
@@ -41,19 +43,6 @@ func ate(alvo: Vector2, perto: float, limite: int, fim := func() -> bool: return
 	larga(); return k < limite
 
 
-## Atras da mamae ate a condicao
-func segue(fim: Callable, limite: int, marca := "") -> bool:
-	var k := 0
-	while not fim.call() and k < limite:
-		var a := Vector2(p.volta.mae.position.x, p.volta.mae.position.z)
-		if Vector2(m.position.x, m.position.z).distance_to(a) > 2.2: empurra(a)
-		else: larga()
-		await physics_frame; k += 1
-		if marca != "" and k == 260: await foto(marca)
-	larga(); return k < limite
-
-
-
 func _rodar():
 	caso="sem_cortes"
 	limpar_save()
@@ -66,8 +55,7 @@ func _rodar():
 	await seguir_papai_taverna()
 	await ir_ate_pier()
 	await pescar_um_peixe()
-	var pos:Vector3=p.vila.get_node("taverna").global_position
-	var rota:Array[Vector2]=[Vector2(-9.85,7),Vector2(-9.85,4),Vector2(-5.4,3.8),Vector2(pos.x,pos.z+1.6)]
+	var rota:Array[Vector2]=[p.vila.plano("dock",-10,7),p.vila.plano("dock",-10,4),Vector2(98,41),p.vila.plano("tavern",-4,2),p.vila.plano("tavern",0,1.1)]
 	await andar_rota(rota,"taverna depois do cais",.40,1800)
 	await quadros(22)
 	var f:Node3D=p.festa
@@ -106,8 +94,8 @@ func _rodar():
 	while v.modo == "encontro" and k < 1500: await physics_frame; k += 1
 	ver(v.modo == "casa" and "casa" in p.tela.alvo.text, "vamos para casa: " + p.tela.alvo.text)
 	ver("casa" in p.tela.alvo.text, "a pesca nao muda o objetivo")
-	ver(await segue(func() -> bool: return v._rota.is_empty(), 60 * 40, "2-caminho"), "chegaram a porta de casa %s" % m.position)
-	await ate(Vector2(p.vila.PORTA, -12.6), .4, 600); await ate(Vector2(p.vila.PORTA, -15.6), .3, 600, func() -> bool: return p.vila.dentro)
+	ver(await Seguir.segue(self, func() -> bool: return v._rota.is_empty(), 60 * 40, "2-caminho"), "chegaram a porta de casa %s" % m.position)
+	await ate(p.vila.plano("home",p.vila.PORTA,-12.6), .4, 600); await ate(p.vila.plano("home",p.vila.PORTA,-15.6), .3, 600, func() -> bool: return p.vila.dentro)
 	ver(p.vila.dentro and v.modo == "quarto", "entrou no quarto"); await quadros(40); ver(v._na_sala.visible and not v.mae.visible, "a mamae esta no quarto"); await foto("3-quarto")
 	ver(v.pista() == "", "sem convite enquanto fala"); await quadros(420)
 
@@ -128,7 +116,7 @@ func _rodar():
 	ver("forja" in p.tela.alvo.text, "objetivo da forja: " + p.tela.alvo.text)
 	await ate(Vector2(o.x, o.z - 2.4), .3, 700); await ate(Vector2(o.x, o.z - 4.4), .2, 700, func() -> bool: return not p.vila.dentro); await quadros(20)
 	ver(not p.vila.dentro and v.mae.visible, "a mamae espera la fora"); var foi := [0]; v.chegou_forja.connect(func() -> void: foi[0] += 1)
-	ver(await segue(func() -> bool: return v.modo == "forja", 60 * 50, "7-saida"), "chegaram a forja %s mamae %s" % [m.position, v.mae.position]); await quadros(100); await foto("8-forja"); await quadros(320)
+	ver(await Seguir.segue(self, func() -> bool: return v.modo == "forja", 60 * 50, "7-saida"), "chegaram a forja %s mamae %s" % [m.position, v.mae.position]); await quadros(100); await foto("8-forja"); await quadros(320)
 	ver(foi[0] == 1, "chegou_forja uma vez")
 	await _forja(v)
 	print("TESTES CONTINUA %d, falhas %d" % [contas, falhas]); limpar_save(); quit(1 if falhas else 0)
@@ -136,8 +124,10 @@ func _rodar():
 
 ## Da chave ao regresso, ja de noite
 func _forja(v: Node3D) -> void:
+	var ao_dormir: Array[String] = []
+	v.hora_de_dormir.connect(func() -> void: ao_dormir.append(v.modo))
 	var f: Node3D = p.oficina; ver("Abra" in p.tela.alvo.text and f.com_chave, "a mamae da a chave: " + p.tela.alvo.text); ver(p.relogio.atual > .95, "ja entardeceu (%.2f)" % p.relogio.atual)
-	await ate(Vector2(14.03, 2.0), .4, 900); await quadros(5); ver(f._pode_abrir, "pode abrir a porta %s" % m.position); await aperta(); ver(f.modo == &"porta", "a porta abre"); await quadros(90); await foto("9-chave")
+	await ate(p.vila.plano("smith",14.03,2.0), .4, 900); await quadros(5); ver(f._pode_abrir, "pode abrir a porta %s" % m.position); await aperta(); ver(f.modo == &"porta", "a porta abre"); await quadros(90); await foto("9-chave")
 	await quadros(240); ver(f.modo == &"sala" and v.modo == "busca" and v._na_forja.visible and not v.mae.visible, "dentro da oficina, com a mamae"); await foto("a-destruida")
 	await aperta(); ver(f.modo == &"sala", "nada acontece durante a fala"); await quadros(660); ver("0 de 2" in p.tela.alvo.text, "procurar: " + p.tela.alvo.text)
 	ver(not p.pesca.can_process(), "sem caderno na oficina")
@@ -147,10 +137,13 @@ func _forja(v: Node3D) -> void:
 		await ate(Vector2(alvo.x, alvo.z), 1.6, 500); await quadros(4); ver(f._proxima() == id, "perto da pista %s" % id); await aperta(); await quadros(110); ver(f.modo == &"olhar", "olha a pista"); await foto("b-" + id); await quadros(480)
 		ver(f.feitas.has(id) and not f.get_node(NodePath(id)).visible, "pista guardada")
 	await quadros(500); ver(v.modo == "noite" and v.pistas == 2, "as duas pistas: " + p.tela.alvo.text); await sair_da_oficina(); await quadros(30); ver(p.relogio.atual > 1.95, "ja e noite (%.2f)" % p.relogio.atual); await foto("c-noite")
-	ver(await segue(func() -> bool: return v._rota.is_empty(), 60 * 45, "d-regresso"), "de volta a casa %s" % m.position)
-	await ate(Vector2(p.vila.PORTA, -12.6), .4, 600); await ate(Vector2(p.vila.PORTA, -15.6), .3, 600, func() -> bool: return p.vila.dentro); await quadros(60); await foto("e-boa-noite"); await quadros(420)
-	ver(p.vila.dentro and v.modo == "fim", "em casa, hora de dormir")
-
+	ver(await Seguir.segue(self, func() -> bool: return v._rota.is_empty(), 60 * 45, "d-regresso"), "de volta a casa %s" % m.position)
+	await ate(p.vila.plano("home",p.vila.PORTA,-12.6), .4, 600); await ate(p.vila.plano("home",p.vila.PORTA,-15.6), .3, 600, func() -> bool: return p.vila.dentro); await quadros(60); await foto("e-boa-noite"); await quadros(420)
+	# Conferir "fim" no sinal. Ao assumir a cena, Noite desativa Volta.
+	ver(p.vila.dentro and ao_dormir == ["fim"], "em casa, hora de dormir, uma vez")
+	ver(p.noite != null and p.mar != null and v.modo == "acabou", "a história precisa entrar na noite")
+	if p.noite != null:
+		ver(p.noite.completa() and p.noite.modo == "vozes", "os dois interiores e a conversa no quarto")
 
 
 func sair_da_oficina():

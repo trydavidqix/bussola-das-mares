@@ -16,7 +16,7 @@ func montar(cena) -> void:
 	rng.seed=417
 	var topo:=Vector3(24,vla.relevo(24,-28),-28)
 	preload("res://world/kit/village_kit.gd").farol(cena,topo)
-	vla.caixa(topo+Y*4,Vector3(2.56,8,2.56))
+	vla.caixa(topo+Y*4,Vector3(3.02,8,3.02))
 	var n_casa:=0
 	for q:Array in [[-18,-20,.4,.87],[-6.3,-22,-.44,.74],[-1.3,-19,.23,.99],[5,-15,-.38,.833],[10.9,-18,.32,.72],[16.4,-12,.22,.924],[21,-8,-.39,.718],[-14,-28,.15,.861],[-24,-14,1.3,.892],[1.5,-28,-.43,.93],[9,-27,.13,.915],[13.3,-29,-.26,.804]]:
 		var y:float=vla.altura(q[0],q[1])
@@ -31,8 +31,8 @@ func montar(cena) -> void:
 		local(pos,q[2])
 		caixa(-Y*.62,Vector3(corpo.x*e_casa*.98,1.3,corpo.y*e_casa*.98),"9c8271",.05)
 		volta()
-		vla.caixa(pos+Y,Vector3(4.14*q[3],4,3.71*q[3]))
-		vla.solido.get_child(-1).rotation.y=q[2]
+		_caixa_da_parede(casa_nova,pos)
+		vla.solido.get_child(-1).rotation.y=casa_nova.rotation.y
 	juntar(cena,"AlicercesCasario",120)
 	pedreiras()
 	jardim()
@@ -97,11 +97,18 @@ func pedra(p:Vector3,l:float,h:float,verde:=false,escarpa:=false) -> void:
 		a=b
 	if not pts.is_empty(): vla.convexo(pts)
 	sorte(MATA if verde else MINERAL)
-	var qual:=1+int(absf(p.x*7.3+p.z*3.1))%5
-	var chave:="%d%d"%[qual,0 if absf(p.x)<30 and p.z>-32 else 1]
-	var medida:Vector3=(Kit.ler("rocha_grande_%d"%qual)[0] as Mesh).get_aabb().size
-	if not penedos.has(chave): penedos[chave]=[] as Array[Transform3D]
-	penedos[chave].append(Transform3D(origem.basis*Basis.from_scale(Vector3(l*2.35/medida.x,h*1.03/medida.y,l*2.35/medida.z)),origem.origin))
+	var rochedo_longe:bool=p.z>42.0 or absf(p.x)>55.0 or (escarpa and p.x>34.0)
+	if rochedo_longe:
+		var qual_n:int=1+int(absf(floor(p.x*11.7)*3.0+floor(p.z*13.3)*5.0+h*7.1))%5
+		var chave_n:String="n%d"%qual_n
+		if not penedos.has(chave_n): penedos[chave_n]=[] as Array[Transform3D]
+		penedos[chave_n].append(Transform3D(origem.basis*Basis.from_scale(Vector3(l,h,l)),origem.origin))
+	else:
+		var qual:int=1+int(absf(p.x*7.3+p.z*3.1))%5
+		var chave:String="%d%d"%[qual,0 if absf(p.x)<30 and p.z>-32 else 1]
+		var medida:Vector3=(Kit.ler("rocha_grande_%d"%qual)[0] as Mesh).get_aabb().size
+		if not penedos.has(chave): penedos[chave]=[] as Array[Transform3D]
+		penedos[chave].append(Transform3D(origem.basis*Basis.from_scale(Vector3(l*2.35/medida.x,h*1.03/medida.y,l*2.35/medida.z)),origem.origin))
 	if verde:
 		for i in 8:
 			var raiz:Vector3=origem*(a[i]*.81+a[(i+4)%8]*.19)
@@ -283,7 +290,7 @@ func costa() -> void:
 			dupla([meio-Z*.067,meio+Z*.1,meio+Vector3(.626*j,.06,0)],PANO)
 		bola(p,Vector3(.138,.111,.276),PANO)
 	juntar(vla,"Costoes",140,false)
-	for chave:String in penedos: Casario.lote(vla,"Penedos_"+chave,Kit.ler("rocha_grande_"+chave[0])[int(chave[1])],penedos[chave],true,Casario.tom(0))
+	preload("res://world/village/crag.gd").lotes(vla,Kit,Casario,penedos)
 
 # Quatro tufos diferentes por copa, com folhas orientadas para fora.
 # A silhueta e o vento vêm do mesmo material da mata da praia.
@@ -323,7 +330,8 @@ func folhagem(n:int,perto:bool) -> ArrayMesh:
 	return m
 
 func falesia() -> void:
-	# Ombros escalonados e contrafortes fendidos de basalto cor de ardósia.
+	# Ombros escalonados e contrafortes fendidos com o mesmo material das rochas da vila.
+	var paredao_blocos:Array=[]
 	for i in 35:
 		var x:=13.5+1.79*i
 		var z:=-17.4-.31*(x-13.5)+sin(i*1.41)*1.773
@@ -337,27 +345,7 @@ func falesia() -> void:
 			var pe:=Vector3(x+lado*.66,-.3,z+largura)
 			var alto:=Vector3(x+lado*.497,h-rng.randf_range(.56,2.19),z+largura*.76)
 			var dobra:=pe.lerp(alto,rng.randf_range(.47,.67))+Z*.56+X*.373*sin(i*.735)
-			var pontos:=[pe-X*.718,pe+Z*.66,pe+X*.578,dobra-X*.52,dobra+Z*.42,dobra+X*.424,alto-X*.35,alto+Z*.141,alto+X*.47]
-			for k in 9:
-				var angulo:float=1.44*i+lado*.376+k*1.38
-				pontos[k]+=Vector3(.39*cos(angulo),.68*sin(angulo),.35*sin(angulo*.74))
-			camada=8
-			for j in [0,3]:
-				for k in 2:
-					var f:int=j+k
-					var p0:Vector3=pontos[f]
-					var p1:Vector3=pontos[f+1]
-					var p2:Vector3=pontos[f+4]
-					var p3:Vector3=pontos[f+3]
-					var t:float=.36+.14*sin(x*.553+j)
-					var a:=p0.lerp(p3,t)+Z*.18
-					var b0:=p1.lerp(p2,t)+Z*.18
-					var vinco:=Vector3(.097,.181,-.163)
-					var mineral:String=tom if k==0 else "989581"
-					face([p0,p1,b0,a],mineral,Z)
-					face([a,b0,b0+vinco,a+vinco],"aca78d",Y+Z)
-					face([a+vinco,b0+vinco,p2,p3],variar(mineral,.88),Z)
-			camada=-1
+			paredao_blocos.append([pe,dobra,alto,largura,tom,i,lado])
 			moita(Vector3(alto.x,h-.464,z+.423),largura+.181,.968)
 		if i%3!=0:
 			var nivel:=h*rng.randf_range(.49,.72)
@@ -384,3 +372,27 @@ func falesia() -> void:
 		var base:float=vla.relevo(x,z)
 		if base<3: continue
 		moita(Vector3(x,base+2.693,z),3.88,2.656)
+	preload("res://world/village/crag.gd").paredao(vla,paredao_blocos)
+
+## Caixa no tamanho da parede visível, na faixa em que o menino bate.
+func _caixa_da_parede(casa:Node3D,pos:Vector3) -> void:
+	var lod:=casa.get_node("LOD0") as MeshInstance3D
+	var mn:=Vector3(INF,INF,INF)
+	var mx:=Vector3(-INF,-INF,-INF)
+	var achou:=false
+	if lod and lod.mesh:
+		for s in lod.mesh.get_surface_count():
+			var arr:Array=lod.mesh.surface_get_arrays(s)
+			for v:Vector3 in arr[Mesh.ARRAY_VERTEX]:
+				if v.y<0.15 or v.y>1.7: continue
+				mn=mn.min(v)
+				mx=mx.max(v)
+				achou=true
+	if not achou:
+		vla.caixa(pos+Y,Vector3(4,4,4))
+		return
+	var e:float=casa.scale.x
+	var meio:=(mn+mx)*0.5
+	var giro:=casa.global_transform.basis.orthonormalized()
+	var centro:Vector3=casa.global_position+giro*Vector3(meio.x*e,0,meio.z*e)
+	vla.caixa(Vector3(centro.x,pos.y+1.0,centro.z),Vector3((mx.x-mn.x)*e,4,(mx.z-mn.z)*e))

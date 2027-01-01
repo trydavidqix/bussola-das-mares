@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, specular_disabled;
+#include "res://art/shaders/lens.gdshaderinc"
 #include "wind.gdshaderinc"
 uniform sampler2D pincel : filter_linear_mipmap, repeat_disable;
 varying float passagem;
@@ -17,6 +18,7 @@ void vertex(){
 	passagem = ar.z;
 }
 void fragment(){
+	if (tapa_lente((INV_VIEW_MATRIX * vec4(VERTEX, 1.)).xyz, FRAGCOORD.xy)) discard;
 	vec4 folha = texture(pincel,UV);
 	ALPHA = folha.a;
 	ALPHA_SCISSOR_THRESHOLD = .38;

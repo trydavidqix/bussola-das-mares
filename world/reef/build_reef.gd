@@ -2,13 +2,11 @@ extends "res://world/village/painter.gd"
 ## Construtor geometrico do recife subaquatico (90 x 70 m): areia, bordas, arco,
 ## gruta de duas saidas, naufragio de 14 m tombado 25 graus, cortina de algas e jardim de corais.
 
-const ShaderAgua = preload("deep_water.gdshader")
-const ShaderAlgas = preload("seaweed_sway.gdshader")
-const ShaderSuperficie = preload("water_surface.gdshader")
-const ShaderRaios = preload("light_rays.gdshader")
+const ShaderAgua = preload("res://world/reef/deep_water.gdshader")
+const ShaderAlgas = preload("res://world/reef/seaweed_sway.gdshader")
+const ShaderSuperficie = preload("res://world/reef/water_surface.gdshader")
+const ShaderRaios = preload("res://world/reef/light_rays.gdshader")
 
-const BACIA_MEIA_X := 45.0
-const BACIA_MEIA_Z := 35.0
 
 const ARCO_POS := Vector3(-4.0, -11.4, 3.0)
 const ARCO_ANG := -0.52
@@ -148,43 +146,48 @@ static func _tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, n_guia: Ve
 		st.set_normal(nc); st.set_color(cc); st.set_uv(uvc); st.add_vertex(c)
 
 func montar(pai: Node3D) -> Dictionary:
-	rng.seed = 9413
-	var colisoes: Array = []
+	var refs := {"colisoes": []}
+	for passo in ETAPAS:
+		montar_parte(pai, refs, passo)
+	return refs
 
-	var m_areia: MeshInstance3D = _construir_areia(pai)
-	colisoes.append(m_areia)
+const ETAPAS := 8
+func montar_parte(pai: Node3D, refs: Dictionary, passo: int) -> void:
+	var colisoes: Array = refs["colisoes"]
+	match passo:
+		0:
+			rng.seed = 9413
+			var m_areia: MeshInstance3D = _construir_areia(pai)
+			colisoes.append(m_areia)
+		1:
+			var m_bordas: MeshInstance3D = _construir_bordas_rocha(pai)
+			colisoes.append(m_bordas)
+		2:
+			var m_arco_gruta: MeshInstance3D = _construir_arco_e_gruta(pai)
+			colisoes.append(m_arco_gruta)
+		3:
+			var m_pedras: MeshInstance3D = _construir_pedras_recife(pai)
+			colisoes.append(m_pedras)
+		4:
+			var nauf_pivo := Node3D.new()
+			nauf_pivo.name = "NaufragioPivo"
+			nauf_pivo.transform = transform_naufragio()
+			pai.add_child(nauf_pivo)
+			var m_casco: MeshInstance3D = _construir_naufragio_casco(nauf_pivo)
+			colisoes.append(m_casco)
+			var m_mastro: MeshInstance3D = _construir_naufragio_mastro_e_acessorios(pai, nauf_pivo)
+			colisoes.append(m_mastro)
+			# Corais pequenos, algas e anemonas SEM colisao para o peixe nadar livre.
+		5:
+			_construir_corais(pai)
+		6:
+			_construir_algas_e_leques(pai)
+		7:
+			_construir_anemonas(pai)
+			_construir_superficie_agua(pai)
+			_construir_raios_luz(pai)
+			refs["bolhas"] = _construir_bolhas_correntes(pai)
 
-	var m_bordas: MeshInstance3D = _construir_bordas_rocha(pai)
-	colisoes.append(m_bordas)
-
-	var m_arco_gruta: MeshInstance3D = _construir_arco_e_gruta(pai)
-	colisoes.append(m_arco_gruta)
-
-	var m_pedras: MeshInstance3D = _construir_pedras_recife(pai)
-	colisoes.append(m_pedras)
-
-	var nauf_pivo := Node3D.new()
-	nauf_pivo.name = "NaufragioPivo"
-	nauf_pivo.transform = transform_naufragio()
-	pai.add_child(nauf_pivo)
-	var m_casco: MeshInstance3D = _construir_naufragio_casco(nauf_pivo)
-	colisoes.append(m_casco)
-
-	var m_mastro: MeshInstance3D = _construir_naufragio_mastro_e_acessorios(pai, nauf_pivo)
-	colisoes.append(m_mastro)
-
-	# Corais pequenos, algas e anemonas SEM colisao para o peixe nadar livre.
-	_construir_corais(pai)
-	_construir_algas_e_leques(pai)
-	_construir_anemonas(pai)
-	_construir_superficie_agua(pai)
-	_construir_raios_luz(pai)
-	var bolhas_mm: MultiMesh = _construir_bolhas_correntes(pai)
-
-	return {
-		"colisoes": colisoes,
-		"bolhas": bolhas_mm,
-	}
 
 func _construir_areia(pai: Node3D) -> MeshInstance3D:
 	var nx: int = 72

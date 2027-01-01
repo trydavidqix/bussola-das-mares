@@ -1,5 +1,8 @@
 extends SceneTree
+# O menino também é medido com limites mais apertados em test_ual.gd.
 # Pontos locais solidários à sola, amostrados depois de todos os modificadores.
+# Máximos em mm medidos no mico aprovado, por alvo de dobra.
+const DOBRAS_MM := {"bracoE": 4.6541, "antebracoE": 8.0, "coxaE": 27.3672, "canelaE": 8.998, "bracoD": 4.7414, "antebracoD": 8.0, "coxaD": 25.9302, "canelaD": 8.9979}
 const OSSOS="raiz quadril coluna peito ombroD bracoD antebracoD maoD dedosD anelar1D anelar2D indicador1D indicador2D medio1D medio2D minimo1D minimo2D polegar1D polegar2D ombroE bracoE antebracoE maoE dedosE anelar1E anelar2E indicador1E indicador2E medio1E medio2E minimo1E minimo2E polegar1E polegar2E pescoco cabeca coxaD canelaD peD bicoD coxaE canelaE peE bicoE"
 const CLIPES="acenar acordar andar boiar cair comer conversar correr costas dancar escalar levar nadar nao parado pegar planar pousar saltar sentado sentar sim trotar"
 const CARAS="neutro feliz rir surpreso assustado triste zangado sono piscar A O E I U MBP FV L"
@@ -17,17 +20,42 @@ func _initialize():
 
 func iniciar():
 	for id in ["menino","mico"]:
-		var corpo:=CharacterBody3D.new()
-		root.add_child(corpo)
+		var recurso:="res://characters/"+String(id)+".glb"
+		if not FileAccess.file_exists(recurso) or not ResourceLoader.exists(recurso):
+			ver(false,"modelo ausente: "+recurso)
+			continue
+		var modelo:=load(recurso) as PackedScene
+		if modelo==null or not modelo.can_instantiate():
+			ver(false,"modelo inválido: "+recurso)
+			continue
+		var corpo:CharacterBody3D=Jogador.new() if id=="menino" else CharacterBody3D.new()
 		var m:=ModeloPersonagem.new()
 		m.name="Corpo"
-		m.modelo=load("res://characters/"+id+".glb")
+		m.modelo=modelo
 		corpo.add_child(m)
+		root.add_child(corpo)
+		corpo.set_physics_process(false)
 		preload("res://tests/identity.gd").new().avaliar(id,m,ver)
 		var s:=m.esqueleto
-		for osso in OSSOS.split(" "): ver(s.find_bone(osso)>=0,osso)
+		if s==null:
+			ver(false,id+" sem esqueleto")
+			corpo.free()
+			continue
+		var ual:=OssosBussola.ual(s)
+		var total:=65 if id=="menino" else 75 # Caju também tem dez ossos de cauda.
+		var validos:bool=ual and s.get_bone_count()==total
+		ver(validos,id+" esqueleto UAL com "+str(total)+" ossos")
+		var nomes:=OSSOS.split(" ")
 		if id=="mico":
-			for i in 10: ver(s.find_bone("cauda"+str(i+1))>=0,"cauda")
+			for i in 10: nomes.append("cauda"+str(i+1))
+		for osso in nomes:
+			var indice:=OssosBussola.id(s,osso)
+			var existe:=indice>=0 and indice<s.get_bone_count()
+			ver(existe,id+" osso ausente: "+osso)
+			if not existe: validos=false
+		if not validos:
+			corpo.free()
+			continue
 		ver(s.get_bone_count()<=80,id+" ossos")
 		var anim:=Animador.new()
 		corpo.add_child(anim)
@@ -59,14 +87,28 @@ func iniciar():
 				var lado_certo:=true
 				var ossos:PackedInt32Array=dados[Mesh.ARRAY_BONES]
 				var verts:PackedVector3Array=dados[0]
+				if not ok or ossos.size()!=w.size() or malha.skin==null:
+					ver(false,id+" pesos ou pele inválidos")
+					validos=false
+					continue
+				for ix in ossos:
+					if ix<0 or ix>=malha.skin.get_bind_count():
+						validos=false
+						ver(false,id+" índice inválido na pele")
+						break
+				if not validos: continue
 				for v in verts.size():
 					var ponto:=verts[v]
 					if absf(ponto.x)<.09 and id=="menino" or absf(ponto.x)<.050 and id=="mico": continue
 					for j in 4:
 						if w[4*v+j]<.33: continue
 						var osso:=String(malha.skin.get_bind_name(ossos[4*v+j]))
-						if osso.ends_with("E" if ponto.x<0 else "D"): lado_certo=false
+						var oposto:=("_l" if ponto.x<0 else "_r") if ual else ("E" if ponto.x<0 else "D")
+						if osso.ends_with(oposto): lado_certo=false
 				ver(lado_certo,id+" pesos do outro lado")
+		if not validos:
+			corpo.free()
+			continue
 		print(id," ",tris," tri, ",superf," superficies")
 		ver(baixos>0,id+" LOD de distância")
 		ver(tris<= (70000 if id=="menino" else 60000) and superf<=4 and tris>0,id+" orcamento")
@@ -77,7 +119,14 @@ func iniciar():
 				if nome=="neutro": continue
 				var k:=face.find_blend_shape_by_name(nome)
 				ver(k>=0 and face.get_blend_shape_value(k)>.99,id+" "+nome)
-				if k>=0:
+				if m.cara._pintado:
+					var tinta:=face.material_override as ShaderMaterial
+					var boca:=float(m.cara.ABRE.get(StringName(nome),0.))
+					var olho:=1. if nome=="piscar" else 0.
+					ver(tinta!=null and tinta.get_shader_parameter(&"rosto_pintado")==true
+						and is_equal_approx(tinta.get_shader_parameter(&"abre_boca"),boca)
+						and is_equal_approx(tinta.get_shader_parameter(&"fecha_olhos"),olho),id+" pintura "+nome)
+				elif k>=0:
 					var f:PackedVector3Array=face.mesh.surface_get_blend_shape_arrays(0)[k][0]
 					var base:PackedVector3Array=face.mesh.surface_get_arrays(0)[0]
 					var dif:=0
@@ -87,14 +136,19 @@ func iniciar():
 			m.cara.expressao(&"neutro",0.)
 			m.cara.falar("Oi, vamos!",1.)
 			var mudou:=false
+			var boca:=face.find_blend_shape_by_name("O")
 			for i in 12:
 				m.cara._atualizar(.1)
-				if face.get_blend_shape_value(face.find_blend_shape_by_name("O"))>.2:mudou=true
-			ver(mudou and face.get_blend_shape_value(face.find_blend_shape_by_name("O"))<.001,id+" termina a fala")
+				if boca>=0 and face.get_blend_shape_value(boca)>.2:mudou=true
+			ver(mudou and face.get_blend_shape_value(boca)<.001,id+" termina a fala")
 			m.cara.olhar(Vector2.LEFT)
 			m.cara._atualizar(.25)
-			ver(face.get_blend_shape_value(face.find_blend_shape_by_name("direita"))>.9,id+" olhar")
-		ver(dobras!=null,id+" apoios de volume nas dobras")
+			var olhar:=face.find_blend_shape_by_name("direita")
+			ver(olhar>=0 and face.get_blend_shape_value(olhar)>.9,id+" olhar")
+		if ual:
+			ver(dobras==null and face!=null and face.get_blend_shape_count()==20,id+" com 20 formas UAL, sem as dobras antigas")
+		else:
+			ver(dobras!=null,id+" apoios de volume nas dobras")
 		if dobras:
 			var base:PackedVector3Array=dobras.mesh.surface_get_arrays(0)[0]
 			var formas:=dobras.mesh.surface_get_blend_shape_arrays(0)
@@ -107,12 +161,13 @@ func iniciar():
 					var vv:PackedVector3Array=formas[k][0]
 					var maior:=0.
 					for j in vv.size():maior=maxf(maior,base[j].distance_to(vv[j]))
-					ver(maior>.00045 and maior<.007,id+" volume "+osso+" em mm "+str(1000*maior))
+					ver(absf(1000*maior-DOBRAS_MM[osso])<.05,id+" volume "+osso+" em mm "+str(1000*maior))
 			ap.play("sentado",0.)
 			ap.seek(ap.current_animation_length*.46,true)
 			await process_frame
 			await process_frame
-			ver(dobras.get_blend_shape_value(dobras.find_blend_shape_by_name("dobra_canelaD"))>.18,id+" joelho em flexão")
+			var joelho:=dobras.find_blend_shape_by_name("dobra_canelaD")
+			ver(joelho>=0 and dobras.get_blend_shape_value(joelho)>.18,id+" joelho em flexão")
 		for c in ESFORCO:
 			ap.play(c)
 			ap.seek(ap.current_animation_length*.46,true)
@@ -124,15 +179,15 @@ func iniciar():
 			# Testemunhas anatômicas de interpenetração profunda. Não substituem
 			# a inspeção dos contornos nas imagens de cada pose.
 			for letra in ["E","D"]:
-				var a:=s.get_bone_global_pose(s.find_bone("mao"+letra)).origin
-				var cab:=s.get_bone_global_pose(s.find_bone("cabeca"))
-				var rest:=s.get_bone_global_rest(s.find_bone("cabeca"))
+				var a:=s.get_bone_global_pose(OssosBussola.id(s,"mao"+letra)).origin
+				var cab:=s.get_bone_global_pose(OssosBussola.id(s,"cabeca"))
+				var rest:=s.get_bone_global_rest(OssosBussola.id(s,"cabeca"))
 				var q:=rest*cab.affine_inverse()*a
 				var centro:=Vector3(0,1.076,-.023) if id=="menino" else Vector3(0,.50,-.012)
 				ver(q.distance_to(centro)>(.061 if id=="menino" else .042),id+" mão dentro da cabeça "+c)
 			for osso in ["canela","pe","mao"]:
-				var e:=s.get_bone_global_pose(s.find_bone(osso+"E")).origin
-				var d:=s.get_bone_global_pose(s.find_bone(osso+"D")).origin
+				var e:=s.get_bone_global_pose(OssosBussola.id(s,osso+"E")).origin
+				var d:=s.get_bone_global_pose(OssosBussola.id(s,osso+"D")).origin
 				var folga:float={"canela":.070,"pe":.06,"mao":.038}[osso]
 				ver(e.distance_to(d)>folga*(.50 if id=="mico" else 1.),id+" colisão "+osso+" "+c)
 		for c in ["andar","correr"]:
@@ -150,7 +205,13 @@ func medir(id:String,corpo:CharacterBody3D,s:Skeleton3D,anim:Animador,c:String,r
 	var vel:float=(1.1 if id=="menino" else .70) if c=="andar" else (5.0 if id=="menino" else 3.1)
 	if ritmo>0.:vel=ritmo
 	corpo.velocity=Vector3.FORWARD*vel
-	anim._atualizar_reproducao(c,vel)
+	if id=="menino":
+		corpo.set("estado",Jogador.Estado.CORRENDO if c=="correr" else Jogador.Estado.ANDANDO)
+		corpo.set("velocidade_plana",vel)
+		anim._process(1./60.)
+		ver(anim.clipe_logico==c,"marcha real "+c)
+	else:
+		anim._atualizar_reproducao(c,vel)
 	ap.play(c,0.,1.)
 	ap.seek(0,true)
 	var dur:=ap.current_animation_length
@@ -162,7 +223,7 @@ func medir(id:String,corpo:CharacterBody3D,s:Skeleton3D,anim:Animador,c:String,r
 	var mc:MeshInstance3D=corpo.find_children("*","MeshInstance3D",true,false)[0]
 	var dados:=mc.mesh.surface_get_arrays(0)
 	for k in 2:
-		var b:=s.find_bone(["bicoE","bicoD"][k])
+		var b:=OssosBussola.id(s,["bicoE","bicoD"][k])
 		var ponto:=s.get_bone_global_rest(b).origin
 		ponto.y=0.
 		var melhor:=INF
@@ -171,6 +232,9 @@ func medir(id:String,corpo:CharacterBody3D,s:Skeleton3D,anim:Animador,c:String,r
 		for i in pts.size():
 			var d:=ponto.distance_to(pts[i])
 			if d<melhor: v=i;melhor=d
+		if v<0:
+			ver(false,id+" sem vértice da sola")
+			return
 		for i in 4:
 			var j:int=4*v+i
 			var w:float=dados[Mesh.ARRAY_WEIGHTS][j]
@@ -178,6 +242,9 @@ func medir(id:String,corpo:CharacterBody3D,s:Skeleton3D,anim:Animador,c:String,r
 			var ix:int=dados[Mesh.ARRAY_BONES][j]
 			var bone:=s.find_bone(mc.skin.get_bind_name(ix))
 			if bone<0: bone=mc.skin.get_bind_bone(ix)
+			if bone<0 or bone>=s.get_bone_count():
+				ver(false,id+" osso inválido na sola")
+				return
 			contato[k].append([bone,mc.skin.get_bind_pose(ix)*pts[v],w])
 	var ps:=[0,0]
 	var pior:=0.
@@ -185,7 +252,7 @@ func medir(id:String,corpo:CharacterBody3D,s:Skeleton3D,anim:Animador,c:String,r
 	var alto:=-INF
 	var apoios:=0
 	for k in 2:
-		var b:=s.find_bone(["bicoE","bicoD"][k])
+		var b:=OssosBussola.id(s,["bicoE","bicoD"][k])
 		ps[k]=b
 	var ultimos:=[Transform3D.IDENTITY,Transform3D.IDENTITY]
 	var vezes:=[0]
@@ -199,8 +266,9 @@ func medir(id:String,corpo:CharacterBody3D,s:Skeleton3D,anim:Animador,c:String,r
 			reais[k]=s.global_transform*p
 	s.skeleton_updated.connect(observar)
 	s.modifier_callback_mode_process=Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_MANUAL
+	var dt:=dur/(240.*ap.speed_scale)
 	for j in 961:
-		var dt:=dur/(240.*ap.speed_scale)
+		if id=="menino": anim._process(dt)
 		corpo.position+=corpo.velocity*dt
 		ap.advance(dt)
 		s.advance(dt)
@@ -233,6 +301,11 @@ func medir(id:String,corpo:CharacterBody3D,s:Skeleton3D,anim:Animador,c:String,r
 	ver(vezes[0]>=960,"modificadores avaliados "+str(vezes[0]))
 	print("%s %s %.2f m/s: %.3f cm (%s apoios) altura %.1f..%.1f mm"%[id,c,vel,pior*100.,apoios,baixo*1000.,alto*1000.])
 	print("  vertice real da sola %.3f cm"%(pico_real*100.))
-	ver(pico_real<.015,id+" superficie material "+c)
-	ver(apoios>=6 and pior<.015,id+" sola "+c)
+	if id=="menino":
+		ver(baixo>=-.001 and alto<=.003,"altura do apoio "+c)
+		ver(pico_real<=.010,id+" superficie material "+c)
+		ver(apoios>=6 and pior<=.010,id+" sola "+c)
+	else:
+		ver(pico_real<.015,id+" superficie material "+c)
+		ver(apoios>=6 and pior<.015,id+" sola "+c)
 	await process_frame

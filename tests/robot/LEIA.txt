@@ -1,0 +1,8 @@
+Na pasta robo-demo, escolha um identificador novo no lugar de viagem01 e execute
+python -I -X utf8 ../prova.py robo-demo viagem01 --com integrador,demo --suites nenhuma --fotos --extra sobre/testes/robo/fila
+Aguarde nuvem/viagem01-gpu/FEITO.txt. Em saida/, leia RESULTADO.txt e extra.txt.
+Sementes 795, 740 e 829 a 30, 60 e 144 fps respectivamente, cada uma com teclado e comando. Também 101 teclado a 60 fps. O controle fica imóvel de propósito.
+Cada pasta contém jogo.log com INPUT (pressão e soltura), ETAPA, RESULTADO e fotos JPG.
+min conta passos de 1/60 s desde o menu, jogavel_min após a carta. parede_s mede a execução com carga.
+A saída 1 do robô marca interrupção. Veja parou.jpg, objetivo, posição e últimas entradas.
+auditoria.txt lista chamadas e atribuições para conferência. Os perfis de gravação são separados.

@@ -10,7 +10,7 @@ Thanks for your interest in Tide Compass.
 4. Run the game and the tests.
 5. Open the pull request against `main`. For visual changes, add one image from before and one from after.
 
-The [README](README.md#run-it) explains how to run the game.
+The [README](README.md#play-it) explains how to run the game.
 
 ## Tests
 
@@ -21,11 +21,21 @@ godot --headless --path . --import
 godot --headless --path . --script res://tests/test_core.gd
 ```
 
-Each `tests/test_*.gd` file covers one part of the game: `test_fishing.gd` is fishing, `test_village.gd` is the village, and so on. Run the one for the part you changed. GitHub runs all of them on your pull request.
+Each `tests/test_*.gd` file covers one part of the game: `test_fishing.gd` is fishing, `test_village.gd` is the village, and so on. Run the one for the part you changed, then the code checks:
+
+```sh
+python tools/check_duplicates.py .
+python tools/check_paths.py .
+godot --headless --path . --script res://tools/compile_all.gd
+```
+
+GitHub runs all of it on your pull request.
 
 ## Code
 
 - GDScript with explicit types.
+- A function lives in one place. What several islands, fights or rooms share goes in their common base (`island_base.gd`, `fight_base.gd`, `solid_room.gd`).
+- Write paths between folders in full, starting with `res://`.
 - Use English for new names and comments. Older variables and comments are in Portuguese; you do not need to translate them.
 - New features come with a test.
 - AI tools are fine, as long as you understand, test and can explain what you send.

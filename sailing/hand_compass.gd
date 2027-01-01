@@ -106,10 +106,6 @@ func angulo_destino() -> float:
 	return _angulo_para_direcao(ref, _direcao_destino(ref))
 
 
-func angulo_rosa() -> float:
-	return _ang_rosa
-
-
 func erro_agulha_graus() -> float:
 	return rad_to_deg(absf(angle_difference(_ang_agulha, angulo_destino())))
 
@@ -168,6 +164,9 @@ func _y_letra_rosa(nome: String, padrao: float) -> float:
 	if lbl == null:
 		return padrao
 	return _rosa.position.y + lbl.position.y
+
+
+func _enter_tree() -> void: physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 
 
 func _process(delta: float) -> void:
@@ -285,7 +284,8 @@ func _atualizar_pose_camera(dt: float) -> void:
 		cy * meia_alt - _balanco_x * 0.020,
 		-distancia_camera
 	)
-	var base_cam: Transform3D = camera.global_transform
+	# A lente e desenhada entre dois passos da fisica: seguir a pose desenhada, senao a bussola foge do canto ao virar
+	var base_cam: Transform3D = camera.get_global_transform_interpolated()
 	# Virada ~60 graus para a camera (1.047 rad em X) para leitura imediata
 	var rot_local: Basis = Basis(Vector3.UP, -0.14 + _balanco_z * 0.20) \
 		* Basis(Vector3.RIGHT, deg_to_rad(60.0) + _balanco_x * 0.35) \
@@ -392,22 +392,10 @@ func _construir_modelo() -> void:
 		0.025, 0.168,
 		0.075, 0.166,
 		Y_FUNDO_CAIXA, 0.156,
-	], COR_BRONZE, 28)
+	], COR_BRONZE, 96)
 	# Parede lateral externa subindo ate o aro de latao (anel oco, sem tampar o mostrador!)
-	_anel_parede(Y_FUNDO_CAIXA, 0.128, 0.140, 0.164, COR_BRONZE, COR_BRONZE_ESC, 28)
-	# Aro grosso de latao amassado num ponto (i == 3 e 4 faltam, pontas amassadas para dentro)
-	for i: int in 24:
-		if i == 3 or i == 4:
-			continue
-		var a: float = TAU * float(i) / 24.0
-		var b: float = TAU * float(i + 1) / 24.0
-		var r_a: float = 0.141 if i == 5 else 0.152
-		var r_b: float = 0.141 if i == 2 else 0.152
-		_tubo(
-			Vector3(sin(a) * r_a, 0.130, cos(a) * r_a),
-			Vector3(sin(b) * r_b, 0.130, cos(b) * r_b),
-			0.017, COR_ARO, 8
-		)
+	_anel_parede(Y_FUNDO_CAIXA, 0.128, 0.140, 0.164, COR_BRONZE, COR_BRONZE_ESC, 96)
+	_aro_latao()
 	# Haste de fixacao no barco
 	_torno(Vector3(0.0, -0.055, 0.0), [0.0, 0.048, 0.042, 0.036, 0.062, 0.064], COR_BRONZE, 14)
 	_tubo(Vector3(0.0, -0.055, 0.0), Vector3(0.0, -0.18, 0.035), 0.022, COR_FERRO, 8)
@@ -421,7 +409,7 @@ func _construir_modelo() -> void:
 
 	# 2. Mostrador creme liso (disco plano de y = 0.100 ate Y_MOSTRADOR = 0.104)
 	_limpar_buffers()
-	_tubo(Vector3(0.0, 0.100, 0.0), Vector3(0.0, Y_MOSTRADOR, 0.0), 0.138, COR_MOSTRADOR, 32)
+	_tubo(Vector3(0.0, 0.100, 0.0), Vector3(0.0, Y_MOSTRADOR, 0.0), 0.138, COR_MOSTRADOR, 96)
 	_juntar(_suporte, "FundoMostrador", _mat_mostrador)
 
 	# 3. Rosa dos ventos azul-anil de 8 pontas + riscos da borda (em Y_ROSA = 0.112, +8 mm do mostrador)
@@ -525,6 +513,35 @@ func _racha_plana(p0: Vector2, p1: Vector2, p2: Vector2, y_alt: float, meia_larg
 			Vector3(b.x + n.x, y_alt, b.y + n.y),
 			Vector3(a.x + n.x, y_alt, a.y + n.y),
 		], COR_VIDRO, Vector3.UP)
+
+
+# Perfil torneado com friso alto e sulco escurecido. Só as duas
+# extremidades da fratura têm tampas, ambas recuadas para dentro.
+func _aro_latao() -> void:
+	var perfil := [Vector2(.017,0),Vector2(.016,.006),Vector2(.012,.012),
+		Vector2(.007,.015),Vector2(.005,.013),Vector2(.003,.017),
+		Vector2(-.003,.017),Vector2(-.005,.013),Vector2(-.009,.014),
+		Vector2(-.014,.009),Vector2(-.017,0),Vector2(0,-.017)]
+	var anterior := []
+	for i in range(20,109):
+		var a := TAU*i/96.0
+		var d := Vector3(sin(a),0,cos(a))
+		var tangente := Vector3(cos(a),0,-sin(a))
+		var raio := .141+.011*smoothstep(0.0,4.0,float(mini(i-20,108-i)))
+		var centro := d*raio+Vector3.UP*.130
+		var atual := []
+		for p:Vector2 in perfil:
+			atual.append(centro+d*p.x+Vector3.UP*p.y)
+		if i==20:
+			_face(atual,COR_BRONZE,-tangente)
+		else:
+			for j in perfil.size():
+				var k := (j+1)%perfil.size()
+				var tom := COR_BRONZE if j==3 or j==6 else COR_ARO
+				var segmento:Vector2 = perfil[k]-perfil[j]
+				_face([anterior[j],atual[j],atual[k],anterior[k]],tom,d*segmento.y-Vector3.UP*segmento.x)
+		if i==108: _face(atual,COR_BRONZE,tangente)
+		anterior=atual
 
 
 func _anel_parede(y0: float, y1: float, r_in: float, r_out: float, c_ext: String, c_int: String, n: int) -> void:
@@ -694,14 +711,6 @@ func _caixa(p: Vector3, t: Vector3, c_hex: String) -> void:
 	_faixa(a, b, c_hex)
 	_face(a, c_hex, Vector3.DOWN)
 	_face(b, c_hex, Vector3.UP)
-	_volta()
-
-
-func _viga(a: Vector3, b: Vector3, larg: float, c_hex: String, prof: float = 0.0) -> void:
-	if a.distance_squared_to(b) < 0.000001:
-		return
-	_local((a + b) * 0.5, _eixo(b - a))
-	_caixa(Vector3.ZERO, Vector3(larg, b.distance_to(a), prof if prof > 0.0 else larg), c_hex)
 	_volta()
 
 

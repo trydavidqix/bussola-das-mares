@@ -1,0 +1,33 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource path="res://party/night.gd" type="Script" id="1"]
+
+[node name="TavernaNoite" type="Node3D"]
+script = ExtResource("1")
+
+[node name="entra_menino" type="Marker3D" parent="."]
+position = Vector3(0, 0, 5.57)
+
+[node name="entra_mico" type="Marker3D" parent="."]
+position = Vector3(0.76, 0, 5.46)
+
+[node name="saida" type="Marker3D" parent="."]
+position = Vector3(0, 0, 6.29)
+
+[node name="item_mochila" type="Marker3D" parent="."]
+position = Vector3(-1.88, 0.467, 2.62)
+
+[node name="item_faixa" type="Marker3D" parent="."]
+position = Vector3(1.88, 0.467, 2.62)
+
+[node name="item_lanterna" type="Marker3D" parent="."]
+position = Vector3(-1.88, 0.467, -1.58)
+
+[node name="item_corda" type="Marker3D" parent="."]
+position = Vector3(1.88, 0.467, -1.58)
+
+[node name="item_luneta" type="Marker3D" parent="."]
+position = Vector3(-2.995, 2.54, 6.23)
+
+[node name="item_comida" type="Marker3D" parent="."]
+position = Vector3(2.995, 2.73, 6.23)

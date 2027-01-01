@@ -84,6 +84,7 @@ func apanha() -> void:
 		aberta = true
 		_perto_manual = true
 	apanhada.emit()
+	SomDaCena.tocar("pegar",global_position)
 
 func _process(delta: float) -> void:
 	_tempo += delta

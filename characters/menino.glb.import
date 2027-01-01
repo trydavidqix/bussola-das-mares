@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://brlvf3d4qhyph"
-path="res://.godot/imported/menino.glb-5c055bff8412da02078cbf217cd95c70.scn"
+path="res://.godot/imported/menino.glb-8ba532fec5523d1e5d7362835203bff2.scn"
 
 [deps]
 
 source_file="res://characters/menino.glb"
-dest_files=["res://.godot/imported/menino.glb-5c055bff8412da02078cbf217cd95c70.scn"]
+dest_files=["res://.godot/imported/menino.glb-8ba532fec5523d1e5d7362835203bff2.scn"]
 
 [params]
 
