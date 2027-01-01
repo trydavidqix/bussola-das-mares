@@ -10,8 +10,8 @@ var catalogo := {}
 var luzes: Array[OmniLight3D] = []
 
 func montar():
-	for lugar in ["cidade","sonhos"]:
-		var pasta = PIN+lugar+"/pecas/"
+	for lugar in ["city","dreams"]:
+		var pasta = PIN+lugar+"/pieces/"
 		for p in JSON.parse_string(FileAccess.get_file_as_string(pasta+"catalog.json")):
 			if not catalogo.has(p.nome):
 				catalogo[p.nome] = pasta+p.familia+"/"+p.nome+".scn"
